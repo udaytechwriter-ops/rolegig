@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Ten Days: a free 10-minute-a-day AI course</title>
+<meta name="description" content="Ten short lessons, one a day, with a prompt to copy and examples for everyday life, office work and tech work. Free, no sign-up.">
+<link rel="canonical" href="https://rolegig.com/ai-in-ten-days/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI in Ten Days: a free 10-minute-a-day AI course">
+<meta property="og:description" content="Ten short lessons, one a day, with a prompt to copy and examples for everyday life, office work and tech work. Free, no sign-up.">
+<meta property="og:url" content="https://rolegig.com/ai-in-ten-days/">
+<meta property="og:image" content="https://rolegig.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, friendly and plain, for friends and colleagues
+   IDEA a ten-day course card: ten numbered day tiles you fill in as you go
+   PICTURE the day strip itself, large, filled tiles joining into a ribbon of progress
+   COLOUR deep sea #0a2540 ground in both themes, sky #8fd3ff, white, signal pink #ff5c8a
+   TYPE Hanken Grotesk 300 very large for titles + Hanken Grotesk for text
+   LAYOUT laptop: title and audience switch on top, day strip full width, lesson below with directory band after; phone: title, strip (2 columns), switch, lesson */
+:root{color-scheme:dark;--bg:#0a2540;--panel:#103257;--line:#24507d;--ink:#ffffff;--soft:#b9cbe0;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(40px,6vw,64px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+h3{font-size:19px;margin:22px 0 6px;font-weight:700}
+.lead{color:var(--soft);max-width:62ch;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
+.aud{display:flex;flex-wrap:wrap;gap:8px}
+.aud button,.nav button,.filters button{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+.aud button[aria-pressed=true],.filters button[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:700}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.day{position:relative;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:14px 14px 16px;min-height:118px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.day:hover{transform:translateY(-2px)}
+.day .n{font-weight:300;font-size:40px;line-height:1}
+.day .t{font-size:15px;font-weight:600;line-height:1.3}
+.day.done{background:var(--pink);border-color:var(--pink);color:#2a0612}
+.day.cur{border-color:var(--sky);box-shadow:inset 0 0 0 2px var(--sky)}
+.day.done .tick{position:absolute;top:12px;right:14px;font-weight:700}
+.meter{display:flex;align-items:center;gap:14px;margin-top:16px;color:var(--soft)}
+.meter .bar{flex:1;height:8px;background:var(--panel);border-radius:9px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--pink);width:0;transition:width .3s}
+.meter b{color:var(--ink);white-space:nowrap}
+.lesson{background:var(--panel);border-radius:18px;padding:clamp(20px,3.5vw,40px)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.lesson .kicker{color:var(--sky);font-weight:600}
+ol.steps{padding-left:22px;margin:6px 0}
+ol.steps li{margin-bottom:6px}
+.ex{border-left:3px solid var(--pink);padding:2px 0 2px 14px;margin:8px 0 0}
+.prompt{position:relative;background:#081d33;border:1px solid var(--line);border-radius:12px;padding:14px 16px 52px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px}
+.copy{position:absolute;right:10px;bottom:10px;font:inherit;font-size:15px;background:var(--sky);color:#0a2540;border:0;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:700;cursor:pointer}
+.check{color:var(--soft)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:center}
+.nav .mark{background:var(--pink);border-color:var(--pink);color:#2a0612;font-weight:700}
+.nav .mark[aria-pressed=true]{background:transparent;color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.card h4{margin:0;font-size:17.5px;line-height:1.3}
+.card h4 a{color:var(--ink);text-decoration-color:var(--sky)}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13.5px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.card p{margin:0;color:var(--soft);font-size:15.5px}
+.card .free{font-size:14px;color:var(--sky)}
+.empty{color:var(--soft)}
+footer{color:var(--soft);font-size:15px}
+@media(max-width:760px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:96px}.day .n{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.day,.meter .bar i{transition:none}.day:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>AI in Ten Days</h1>
+    <p class="lead">Ten short lessons, ten minutes each, one a day. Learn to work with ChatGPT, Claude, Gemini or Copilot so they actually save you time. Free, no sign-up.</p>
+   </div>
+   <div>
+    <p style="margin:0 0 8px;color:var(--soft)">Show examples for</p>
+    <div class="aud" id="aud">
+     <button type="button" data-a="everyday">Everyday</button>
+     <button type="button" data-a="office">Office work</button>
+     <button type="button" data-a="tech">Tech work</button>
+    </div>
+   </div>
+  </div>
+  <div class="strip" id="strip" aria-label="Ten lessons"></div>
+  <div class="meter"><b id="count">0 of 10 done</b><span class="bar"><i id="fill"></i></span></div>
+ </div>
+</header>
+
+<main>
+ <section class="band" style="padding-top:0">
+  <div class="wrap"><article class="lesson" id="lesson" aria-live="polite"></article></div>
+ </section>
+
+ <section class="band" id="more" style="background:#081d33">
+  <div class="wrap">
+   <h2>Free courses worth your time</h2>
+   <p class="lead">Once you finish the ten days, go deeper with these. Each one was checked on the provider's own site: free to take, and the link works. Certificates sometimes cost extra; that is noted on the card.</p>
+   <div class="filters" id="filters">
+    <button type="button" data-f="all">All</button>
+    <button type="button" data-f="everyday">Everyday</button>
+    <button type="button" data-f="office">Office work</button>
+    <button type="button" data-f="tech">Tech work</button>
+   </div>
+   <div class="list" id="list"></div>
+  </div>
+ </section>
+</main>
+
+<footer class="band">
+ <div class="wrap">Put together by Udaay Alney. More free courses in the <a href="/ai-courses/">AI Course Atlas</a>. Part of <a href="/">RoleGig</a>. Your ticks are saved only in this browser. Course details checked December 2026; providers can change them.</div>
+</footer>
+
+<script>
+{
+const L=[
+{t:"What AI chat is, and isn't",goal:"Know what you're talking to, so you trust it the right amount.",
+why:"These tools predict likely next words from huge amounts of text. That makes them fluent and fast, and also able to state wrong things with total confidence.",
+steps:["Open any AI chat and ask it a question you already know the answer to.","Ask it something very recent or very local, like yesterday's match score or a shop near your house.","Compare the two answers. Notice where it sounds sure but is wrong or vague."],
+ex:{everyday:"Ask it to explain your electricity bill's fixed charge. Then ask what today's weather is without search on. See the difference.",office:"Ask it to summarise a policy you know well. Spot what it added that isn't in the policy.",tech:"Ask about a library version released this month. Note how it answers from older training data."},
+p:"Explain in 5 short points what you are, how you produce answers, and the 3 kinds of mistakes you most often make. Plain English, no jargon.",
+c:"Can you say in one sentence why a confident answer can still be wrong?"},
+{t:"Pick your tool and set it up",goal:"Choose one assistant and set it up safely in ten minutes.",
+why:"ChatGPT, Claude, Gemini and Microsoft Copilot all have free versions that are good enough to learn on. Sticking to one for the ten days helps more than switching around.",
+steps:["Make an account on one tool. If your company provides one, use that for work.","Open settings. Find the option about using your chats to train models and decide whether to turn it off.","Find 'custom instructions', 'personalisation' or 'about you'. Add two lines on who you are and how you like answers."],
+ex:{everyday:"About me: 'I live in Hyderabad, I like short answers with steps, explain any technical word.'",office:"About me: 'I work in finance operations. Answer in short bullet points, British spelling, no sales tone.'",tech:"About me: 'Backend developer, Python and SQL. Show code first, then a short explanation. Say if you're unsure.'"},
+p:"Here is how I want you to answer from now on: [your 2 lines]. Repeat back what you understood and ask me one question to make it better.",
+c:"Is your personal setting saved, and do you know where your privacy switch is?"},
+{t:"Ask well: context, task, format",goal:"Get a useful answer on the first try more often.",
+why:"Vague questions get generic answers. Three things fix most of it: who you are and what's going on (context), exactly what you want (task), and how the answer should look (format).",
+steps:["Take a question you'd normally type in one line.","Rewrite it with one line each of context, task and format.","Send both versions and compare the answers."],
+ex:{everyday:"Context: family of 4, two kids under 10, ₹3,000 budget. Task: plan a Sunday in Hyderabad. Format: a timeline with costs.",office:"Context: I manage 6 people, one keeps missing deadlines. Task: draft how I open the conversation. Format: 4 sentences, kind but direct.",tech:"Context: Postgres 15, a 40M-row orders table, query takes 9 seconds. Task: suggest indexes. Format: SQL plus one line of reasoning each."},
+p:"Context: [who you are, the situation]\nTask: [exactly what you want]\nFormat: [list / table / email / word limit]\nBefore answering, ask me up to 3 questions if anything important is missing.",
+c:"Did the structured version need fewer follow-ups?"},
+{t:"Give it your material",goal:"Make it work from your facts, not from guesses.",
+why:"Most bad answers come from the tool filling gaps with something that sounds plausible. Paste or upload the real document and tell it to stay inside it.",
+steps:["Pick a document you're allowed to share (see Day 7 on what not to paste).","Paste or upload it and ask a specific question about it.","Add: 'Only use the text above. If it's not there, say so.'"],
+ex:{everyday:"Upload your phone plan's terms and ask what happens if you go over your data limit.",office:"Paste meeting notes and ask for decisions, owners and dates as a table.",tech:"Paste an error log and the function it points to. Ask for the most likely cause, citing line numbers."},
+p:"Using only the text I've pasted below, answer: [your question].\nQuote the exact sentence you relied on. If the text doesn't answer it, say 'not in the document'.\n\n[paste here]",
+c:"Did it quote the source? Did it admit when something wasn't there?"},
+{t:"Push back and improve it",goal:"Treat the first answer as a draft, not the final word.",
+why:"The biggest gap between casual and skilled users is follow-up. Skilled users challenge, ask for options and make the tool critique its own work.",
+steps:["Ask for something, then reply: 'What's weak about this answer?'","Ask for three different versions with different approaches.","Pick the best parts and ask it to combine them."],
+ex:{everyday:"Get a gift idea list, then: 'These are generic. My sister loves trekking and hates clutter. Try again.'",office:"Get a project update email, then: 'Critique this as my director would. Then fix it.'",tech:"Get a function, then: 'List edge cases this misses, then rewrite it to handle them with tests.'"},
+p:"Review your previous answer as a strict expert would. List its 3 biggest weaknesses, then give an improved version that fixes them.",
+c:"Was the third version clearly better than the first?"},
+{t:"Check before you trust",goal:"Catch made-up facts, numbers and sources.",
+why:"AI can invent statistics, quotes, laws and links that look real. Anything you'll repeat to others, sign or act on needs checking against a real source.",
+steps:["Ask a factual question with a number in the answer.","Ask: 'How confident are you, and how would I verify this?'","Check one claim yourself in an official source or a search."],
+ex:{everyday:"Before following medical, legal or money advice, check the official site (e.g. the bank, the government portal) or ask a professional.",office:"Before putting a figure in a report, find it in the original spreadsheet or source, not the AI summary.",tech:"Run the code, read the official docs for the API it used, and check the function actually exists in your version."},
+p:"For each factual claim in your last answer, rate your confidence (high / medium / low) and tell me exactly where I could check it.",
+c:"Did you find at least one thing that needed correcting or a caveat?"},
+{t:"Privacy and safety",goal:"Know what never to paste in, and protect yourself from scams.",
+why:"What you type may be stored and, on some settings, used for training. And AI makes scam messages and fake voices more convincing.",
+steps:["Never paste passwords, OTPs, card or bank numbers, Aadhaar/PAN, or health records of others.","For work, follow your company's AI policy. Use the company-approved tool for company data.","Replace names and numbers with placeholders when you need help with a sensitive text."],
+ex:{everyday:"If a 'relative' calls in a panic asking for money, hang up and call them back on the number you already have.",office:"Swap client names for 'Client A' before asking for help with an email. Put them back after.",tech:"Strip API keys, tokens and customer data from code and logs before pasting. Rotate any key you pasted by mistake."},
+p:"Here is a text I want help with. First, list anything in it that looks personal or confidential so I can remove it before we continue:\n\n[paste]",
+c:"Can you name three things you'll never paste into a chat?"},
+{t:"Write and rewrite in your voice",goal:"Use AI for drafts that still sound like you.",
+why:"Writing is where these tools save the most time. Without guidance, the output sounds bland and obviously machine-written.",
+steps:["Paste 2 or 3 short things you've written before.","Ask it to describe your style in 5 points.","Ask for a new draft in that style, then edit it yourself."],
+ex:{everyday:"A birthday message for an old friend, in your own casual style, under 60 words.",office:"A polite reminder to a client about an overdue invoice, firm but warm.",tech:"A pull request description or release note from your bullet points."},
+p:"Here are samples of my writing: [paste].\nDescribe my style in 5 points. Then write [what you need] in that style. Avoid words like 'delve', 'leverage', 'robust'. Keep it short.",
+c:"Would someone who knows you believe you wrote it?"},
+{t:"Think and learn with it",goal:"Use AI as a tutor and a thinking partner, not just a writer.",
+why:"It's good at explaining at your level, quizzing you, and laying out options for a decision. You stay the one who decides.",
+steps:["Pick something you want to learn or a decision you're stuck on.","Ask it to teach you step by step and quiz you after each step.","For a decision, ask for options with pros, cons and what would change its mind."],
+ex:{everyday:"'Teach me how SIPs and mutual funds work. Quiz me with one question after each part.' Then confirm with a licensed adviser before investing.",office:"'Help me decide between two vendors. Make a comparison table on cost, risk and support, then ask me what matters most.'",tech:"'Explain Kubernetes to me as someone who knows Docker. Give a tiny exercise after each concept.'"},
+p:"I want to learn [topic]. I already know [what you know]. Teach me in small steps. After each step, ask me one question and wait for my answer before moving on.",
+c:"Did you answer its quiz questions correctly?"},
+{t:"Make it a habit",goal:"Turn what you learned into a few saved routines.",
+why:"People who get the most from AI reuse what works. Five good saved prompts beat starting from zero every day.",
+steps:["Look back at days 3 to 9. Copy the 3 to 5 prompts that worked best into a note.","Name each one for the job it does (e.g. 'meeting notes to actions').","Pick one task this week to always start with AI, and time how long it takes."],
+ex:{everyday:"Weekly meal plan plus shopping list, every Sunday, from what's already in the fridge.",office:"Every meeting: paste notes, get decisions, owners and dates. Two minutes instead of fifteen.",tech:"A saved code-review prompt you run on every change before asking a colleague."},
+p:"Here are prompts that worked well for me: [paste].\nTurn each into a reusable template with blanks in [brackets], a name, and one line on when to use it.",
+c:"Do you have at least three saved prompts you'll use next week?"}
+];
+
+// checked on providers' own pages, Dec 2026; durations are the provider's own figures
+const C=[
+{title:"Elements of AI: Introduction to AI",provider:"University of Helsinki",url:"https://course.elementsofai.com",free_note:"Free. Self-paced.",level:"Beginner",duration:"Self-paced",audience:["everyday","office"],one_line:"What AI is and isn't. No maths or coding."},
+{title:"AI Fluency: Framework and Foundations",provider:"Anthropic Academy",url:"https://academy.claude.com/courses/ai-fluency-framework-foundations",free_note:"Free, with a completion badge.",level:"Beginner",duration:"About 4 hr",audience:["everyday","office"],one_line:"How to delegate to AI, describe tasks, judge the results and use it responsibly."},
+{title:"AI Capabilities and Limitations",provider:"Anthropic Academy",url:"https://academy.claude.com/courses/ai-capabilities-and-limitations",free_note:"Free.",level:"Beginner",duration:"About 3.5 hr",audience:["everyday","office"],one_line:"What today's AI does well, where it fails, and how to tell the difference."},
+{title:"AI Foundations",provider:"OpenAI Academy",url:"https://academy.openai.com/",free_note:"Free. Needs a ChatGPT account.",level:"Beginner",duration:"60 to 75 min",audience:["everyday","office"],one_line:"Core habits for prompting and checking AI output at work."},
+{title:"Introduction to Generative AI",provider:"Google Skills",url:"https://www.skills.google/course_templates/536",free_note:"Free. First of three courses toward a free badge.",level:"Beginner",duration:"45 min",audience:["everyday","office"],one_line:"What generative AI is, how it differs from older machine learning, and where it's used."},
+{title:"Artificial Intelligence Fundamentals",provider:"IBM SkillsBuild",url:"https://skillsbuild.org/college-students/course-catalog/artificial-intelligence-fundamentals",free_note:"Free with a digital badge. Needs a free account.",level:"Beginner",duration:"About 10 hr",audience:["everyday","office"],one_line:"AI basics, machine learning, language AI, ethics and AI careers."},
+{title:"ChatGPT Prompt Engineering for Developers",provider:"DeepLearning.AI and OpenAI",url:"https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/",free_note:"Free during the platform beta. Graded assignment is paid.",level:"Beginner",duration:"1 hr 40 min",audience:["tech"],one_line:"Prompts that reliably summarise, transform and extract text through the API."},
+{title:"Generative AI for Beginners",provider:"Microsoft (GitHub)",url:"https://github.com/microsoft/generative-ai-for-beginners",free_note:"Free lessons. API calls in the exercises may cost money.",level:"Beginner",duration:"21 lessons",audience:["tech"],one_line:"Build generative AI apps in Python or TypeScript, step by step."},
+{title:"Get started with AI applications and agents on Azure",provider:"Microsoft Learn",url:"https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/",free_note:"Free. The optional exam is paid.",level:"Beginner",duration:"8 modules",audience:["tech"],one_line:"Generative AI, agents, speech, vision and text on Azure. Needs basic Python."},
+{title:"Intro to Machine Learning",provider:"Kaggle Learn",url:"https://www.kaggle.com/learn/intro-to-machine-learning",free_note:"Free with a certificate (check on the page).",level:"Beginner",duration:"About 3 hr",audience:["tech"],one_line:"Your first decision tree and random forest models in short notebook exercises."},
+{title:"Machine Learning Crash Course",provider:"Google for Developers",url:"https://developers.google.com/machine-learning/crash-course",free_note:"Free. Module quizzes earn badges.",level:"Intermediate",duration:"12 modules",audience:["tech"],one_line:"From linear regression to large language models, with in-browser exercises."},
+{title:"CS50's Introduction to AI with Python",provider:"Harvard CS50",url:"https://cs50.harvard.edu/ai/",free_note:"Free. Certificates are paid.",level:"Intermediate",duration:"7 weeks",audience:["tech"],one_line:"Search, logic, probability and neural networks through Python projects."},
+{title:"Practical Deep Learning for Coders",provider:"fast.ai",url:"https://course.fast.ai/",free_note:"Free.",level:"Intermediate",duration:"9 lessons, about 90 min each",audience:["tech"],one_line:"Train real deep learning models from the first lesson. Needs some coding."},
+{title:"AI Agents Course",provider:"Hugging Face",url:"https://huggingface.co/learn/agents-course/unit0/introduction",free_note:"Free, certificates included. Needs a free account.",level:"Intermediate",duration:"3 to 4 hr a week per unit",audience:["tech"],one_line:"Build and deploy AI agents with popular frameworks."},
+{title:"MIT Introduction to Deep Learning (6.S191)",provider:"MIT",url:"https://introtodeeplearning.com/",free_note:"Free, open materials.",level:"Intermediate",duration:"10 lectures and 3 labs",audience:["tech"],one_line:"MIT's one-week deep learning bootcamp, with videos and labs."},
+{title:"LLM Course",provider:"Hugging Face",url:"https://huggingface.co/learn/llm-course/chapter1/1",free_note:"Free, no ads.",level:"Advanced",duration:"12 chapters, 6 to 8 hr a week",audience:["tech"],one_line:"Transformers, fine-tuning, datasets and reasoning models. Needs good Python."}
+];
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let done=get("ai10-done",[]),aud=get("ai10-aud","everyday"),cur=get("ai10-cur",0),flt="all";
+if(!Array.isArray(done))done=[];
+if(!["everyday","office","tech"].includes(aud))aud="everyday";
+if(!(cur>=0&&cur<L.length))cur=0;
+
+function strip(){
+ $("#strip").innerHTML=L.map((l,i)=>`<button type="button" class="day${done.includes(i)?" done":""}${i===cur?" cur":""}" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span>${done.includes(i)?'<span class="tick" aria-label="done">✓</span>':""}<span class="t">${esc(l.t)}</span></button>`).join("");
+ $("#count").textContent=`${done.length} of 10 done`;
+ $("#fill").style.width=done.length*10+"%";
+}
+function lesson(){
+ const l=L[cur],d=done.includes(cur);
+ $("#lesson").innerHTML=`<div class="lgrid"><div>
+  <div class="kicker">Day ${cur+1} of 10 · about 10 minutes</div>
+  <h2>${esc(l.t)}</h2>
+  <p style="margin:0;font-size:18px">${esc(l.goal)}</p>
+  <h3>Why it matters</h3><p style="margin:0">${esc(l.why)}</p>
+  <h3>Do this</h3><ol class="steps">${l.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+  <h3>Example for ${{everyday:"everyday life",office:"office work",tech:"tech work"}[aud]}</h3><p class="ex">${esc(l.ex[aud])}</p>
+ </div><div>
+  <h3 style="margin-top:0">Try this prompt</h3>
+  <div class="prompt" id="pr">${esc(l.p)}<button type="button" class="copy" id="cp">Copy</button></div>
+  <h3>Check yourself</h3><p class="check" style="margin:0">${esc(l.c)}</p>
+  <div class="nav">
+   <button type="button" id="prev" ${cur===0?"disabled":""}>Previous</button>
+   <button type="button" class="mark" id="mk" aria-pressed="${d}">${d?"Done ✓ (undo)":"Mark day "+(cur+1)+" done"}</button>
+   <button type="button" id="next" ${cur===L.length-1?"disabled":""}>Next</button>
+  </div>
+ </div></div>`;
+}
+function list(){
+ const rows=C.filter(c=>flt==="all"||c.audience.includes(flt));
+ $("#list").innerHTML=rows.length?rows.map(c=>`<div class="card"><h4><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a></h4>
+  <div class="meta"><span class="tag">${esc(c.provider)}</span><span class="tag">${esc(c.level)}</span>${c.duration&&c.duration!=="not stated"?`<span class="tag">${esc(c.duration)}</span>`:""}</div>
+  <p>${esc(c.one_line)}</p><span class="free">${esc(c.free_note)}</span></div>`).join(""):'<p class="empty">No courses for this filter yet.</p>';
+ document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===flt));
+}
+function audBtns(){document.querySelectorAll("#aud button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===aud))}
+function all(){strip();lesson();audBtns()}
+
+$("#strip").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;cur=+b.dataset.i;put("ai10-cur",cur);all();$("#lesson").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+$("#aud").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;aud=b.dataset.a;put("ai10-aud",aud);all()});
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;flt=b.dataset.f;list()});
+$("#lesson").addEventListener("click",async e=>{
+ const id=e.target.id;
+ if(id==="prev"&&cur>0)cur--;
+ else if(id==="next"&&cur<L.length-1)cur++;
+ else if(id==="mk"){done=done.includes(cur)?done.filter(x=>x!==cur):[...done,cur];put("ai10-done",done)}
+ else if(id==="cp"){const b=e.target;try{await navigator.clipboard.writeText(L[cur].p);b.textContent="Copied"}catch(err){const r=document.createRange();r.selectNodeContents($("#pr").firstChild);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected, press Ctrl+C"}setTimeout(()=>{b.textContent="Copy"},1800);return}
+ else return;
+ put("ai10-cur",cur);all();
+});
+all();list();
+}
+</script>
+</body>
+</html>
