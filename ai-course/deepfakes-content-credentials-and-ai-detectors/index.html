@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepfakes, Content Credentials and AI detectors | AI, Start to Finish, lesson 17 | RoleGig</title>
+<meta name="description" content="Check a surprising video, photo or voice message before acting on it, and treat AI detector scores with caution. A free 10-minute interactive lesson from AI, Start to Finish, with a quiz and a prompt to copy.">
+<link rel="canonical" href="https://rolegig.com/ai-course/deepfakes-content-credentials-and-ai-detectors/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B6E4F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoleGig">
+<meta property="og:title" content="Deepfakes, Content Credentials and AI detectors | AI, Start to Finish, lesson 17 | RoleGig">
+<meta property="og:description" content="Check a surprising video, photo or voice message before acting on it, and treat AI detector scores with caution. A free 10-minute interactive lesson from AI, Start to Finish, with a quiz and a prompt to copy.">
+<meta property="og:url" content="https://rolegig.com/ai-course/deepfakes-content-credentials-and-ai-detectors/">
+<meta property="og:image" content="https://rolegig.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoleGig: weekly job lists by role">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Outfit:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../styles.css?v=927c042f">
+<style>.c-kick{font:500 13px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.c-h2s{font-size:24px}
+.c-fine{font-size:13.5px;color:var(--muted);margin-top:16px}
+.c-link{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.c-intro{color:var(--body)}
+.c-mast h1{max-width:22ch}
+.c-start{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;margin-top:28px}
+.c-audpick{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:15px;color:var(--muted)}
+[role=tablist]{display:flex;gap:4px;flex-wrap:wrap}
+[role=tab]{font:500 15px var(--sans);color:var(--body);background:none;border:0;border-bottom:2px solid transparent;padding:8px 6px;min-height:40px;cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+[role=tab]:hover{color:var(--ink)}
+/* dashboard */
+.c-dash{padding-bottom:40px}
+.c-dgrid{display:grid;grid-template-columns:150px minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:22px}
+.c-ring{position:relative;width:150px;height:150px}
+.c-ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.c-ring circle{fill:none;stroke:var(--line);stroke-width:10}
+.c-ring .c-ring-v{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1s ease}
+.c-ring p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.c-ring b{font:600 30px var(--serif);color:var(--ink)}
+.c-ring span{font-size:13px;color:var(--muted)}
+.c-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.c-stats div{border-top:1px solid var(--line);padding-top:10px}
+.c-stats dt{font-size:13.5px;color:var(--muted)}
+.c-stats dd{font:600 20px/1.3 var(--serif);color:var(--ink);margin-top:2px}
+.c-next{border-left:2px solid var(--accent);padding-left:20px}
+.c-next-t{font:600 21px/1.25 var(--serif);color:var(--ink);margin:6px 0 14px}
+/* course map */
+.c-map{border-top:1px solid var(--line)}
+.c-maph{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.c-filter{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:15px}
+.c-filter label{display:flex;align-items:center;gap:8px}
+.c-filter select,.c-filter input,.c-w select,.c-w input,.c-w textarea,.c-name input{font:400 16px var(--sans);color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:9px 12px;min-height:44px}
+.c-search input{width:min(320px,100%)}
+.c-search{flex:1 1 220px}
+.c-empty{margin-top:24px;color:var(--muted)}
+.c-part{margin-top:44px}
+.c-part-h{display:grid;grid-template-columns:76px minmax(0,1fr);gap:20px;align-items:start}
+.c-part-h h2{font-size:28px;margin-top:4px}
+.c-part-h p:not(.c-kick){margin-top:6px;color:var(--body)}
+.c-art{width:76px;height:72px;color:var(--accent)}
+.c-art path,.c-art circle{stroke-dasharray:100;stroke-dashoffset:0}
+.c-art.draw path,.c-art.draw circle{animation:c-draw 1.4s ease forwards}
+@keyframes c-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.c-pbar{height:3px;background:var(--line);margin-top:14px;max-width:320px;border-radius:2px;overflow:hidden}
+.c-pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .8s ease}
+.c-list{list-style:none;padding:0;margin:18px 0 0 96px;border-top:1px solid var(--line)}
+.c-list li{border-bottom:1px solid var(--line)}
+.c-list a{display:grid;grid-template-columns:36px minmax(0,1fr) auto 24px;gap:14px;align-items:baseline;padding:14px 0;text-decoration:none;color:var(--ink)}
+.c-list a:hover .c-t{text-decoration:underline}
+.c-n{font:500 14px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.c-t{font-weight:500}
+.c-t small{display:block;font-weight:400;font-size:14.5px;color:var(--muted);margin-top:2px}
+.c-m{font-size:14px;color:var(--muted);white-space:nowrap}
+.c-tick{width:20px;height:20px;border:1.5px solid #BFC8C3;border-radius:50%;align-self:center}
+.c-list li.done .c-tick{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--accent)}
+.c-name{display:grid;gap:6px;max-width:420px;margin-top:20px;font-size:15px}
+/* lesson page */
+.c-read{position:sticky;top:60px;z-index:9;height:3px;background:transparent}
+.c-read i{display:block;height:3px;width:0;background:var(--accent)}
+.c-lesson{padding:36px 0 64px}
+.c-col{max-width:760px}
+.c-lh{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:20px;align-items:start;margin:16px 0 8px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.c-lh>div{grid-row:1;grid-column:1}
+.c-art-s{grid-column:2;width:64px;height:60px}
+.c-lh h1{font-size:40px;line-height:1.12;letter-spacing:-.5px;margin-top:8px}
+.c-goal{font-size:19px;margin-top:12px;color:var(--ink)}
+.c-text,.c-steps,.c-ex,.c-prompt,.c-note,.c-w,.c-quiz{margin-top:30px}
+.c-text p+p,.c-text p+ul,.c-text ul+p{margin-top:14px}
+.c-text ul,.c-note ul{padding-left:22px}
+.c-text li{margin-top:6px}
+.c-steps{padding-left:0;list-style:none;counter-reset:s}
+.c-steps li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line)}
+.c-steps li:last-child{border-bottom:1px solid var(--line)}
+.c-steps li::before{content:counter(s);position:absolute;left:0;top:10px;font:600 22px var(--serif);color:var(--accent)}
+.c-note{border-left:2px solid var(--accent);padding:2px 0 2px 18px;color:var(--ink)}
+.c-ex{border-top:1px solid var(--line);padding-top:12px}
+.c-ex-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.c-ex>p{margin-top:8px;font-size:17px;color:var(--ink)}
+.c-ex>p[hidden]{display:none}
+.c-prompt{margin-left:0;margin-right:0;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.c-prompt figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px 0 16px;font-size:14px;font-weight:500;color:var(--muted)}
+.c-prompt pre{margin:0;padding:10px 16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.6 var(--sans);color:var(--ink)}
+.c-prompt mark,.c-out mark{background:#E2EFE9;color:var(--accent-2);border-radius:3px;padding:0 2px}
+.c-copy,.c-b2{font:500 14.5px var(--sans);color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:7px 14px;min-height:38px;cursor:pointer}
+.c-copy:hover,.c-b2:hover{border-color:var(--ink)}
+.c-copy.ok{color:var(--accent);border-color:var(--accent)}
+.c-w{border-top:2px solid var(--ink);padding-top:16px}
+.c-w h3{font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.c-score{margin-top:12px;font-weight:500;color:var(--ink)}
+.c-why{font-size:15px;color:var(--body);margin-top:4px}
+.c-ok{color:var(--accent)}.c-no{color:#A3402B}
+/* sort */
+.c-sitems{list-style:none;padding:0;margin:14px 0 0}
+.c-sitems>li{padding:14px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.c-sitems>li:first-child{border-top:1px solid var(--line)}
+.c-sitems .c-st{font-weight:500;color:var(--ink)}
+.c-bins{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.c-bins button{font:400 14.5px var(--sans);color:var(--body);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:6px 12px;min-height:38px;cursor:pointer}
+.c-bins button[aria-pressed=true].right{background:var(--accent);border-color:var(--accent);color:#fff}
+.c-bins button[aria-pressed=true].wrong{background:#A3402B;border-color:#A3402B;color:#fff}
+.c-bins button.answer{border-color:var(--accent);color:var(--accent);font-weight:500}
+.c-sitems>li.got{animation:c-pop .4s ease}
+@keyframes c-pop{0%{background:#EEF5F1}100%{background:transparent}}
+/* spot */
+.c-spot{margin-top:14px;padding:18px 20px;background:var(--soft);border:1px solid var(--line);border-radius:10px;line-height:1.75}
+.c-spot button{font:inherit;color:var(--ink);background:none;border:0;padding:1px 2px;border-radius:3px;text-align:left;cursor:pointer;display:inline}
+.c-spot button:hover{background:#E8ECE9}
+.c-spot button[aria-pressed=true]{background:#F6E3C9;text-decoration:underline wavy #B87514;text-underline-offset:4px}
+.c-spot.checked button.bad{background:#F3D9D2;text-decoration:underline wavy #A3402B}
+.c-spot.checked button.miss{outline:2px dashed #A3402B}
+.c-spotwhy{margin-top:12px;padding-left:0;list-style:none}
+.c-spotwhy li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.c-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+/* builder */
+.c-bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:14px;align-items:start}
+.c-fields{display:grid;gap:14px}
+.c-fields label{display:grid;gap:4px;font-weight:500;font-size:15px;color:var(--ink)}
+.c-fields small{font-weight:400;color:var(--muted);font-size:13.5px}
+.c-fields textarea{min-height:64px;resize:vertical;font-size:16px;overflow:hidden}
+.c-out{position:sticky;top:84px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.c-out pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--sans);color:var(--ink);max-height:520px;overflow:auto}
+.c-meter{display:flex;gap:4px;margin-top:4px}
+.c-meter i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .25s}
+.c-meter i.on{background:var(--accent)}
+.c-outh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+/* compare */
+.c-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.c-cmp>div{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.c-cmp>div:last-child{border-color:var(--accent)}
+.c-cmp h4{margin:0 0 6px;font:600 14px var(--sans);color:var(--muted)}
+.c-cmp>div:last-child h4{color:var(--accent)}
+.c-cmp pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--sans);color:var(--ink)}
+.c-cmpnotes{margin-top:12px;padding-left:22px}
+.c-cmpnotes li{margin-top:4px}
+.c-cmptabs{display:none}
+/* stepper */
+.c-dots{display:flex;gap:6px;margin-top:14px}
+.c-dots button{flex:1;height:30px;font:500 13px var(--sans);color:var(--muted);background:none;border:0;border-bottom:3px solid var(--line);cursor:pointer;padding:0}
+.c-dots button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.c-dots button.seen{border-bottom-color:#9CC9B6}
+.c-stepbody{margin-top:16px;min-height:120px}
+.c-stepbody h4{font:600 22px var(--serif);color:var(--ink);margin:0}
+.c-stepbody p,.c-stepbody ul{margin-top:10px}
+.c-stepbody.in{animation:c-in .35s ease}
+@keyframes c-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+/* table */
+.c-tbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:15px}
+.c-tbar label{display:flex;gap:8px;align-items:center}
+.c-tw{overflow-x:auto;margin-top:12px}
+.c-tw table{width:100%;border-collapse:collapse;font-size:15px}
+.c-tw th{text-align:left;font-weight:600;color:var(--ink);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+.c-tw td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+/* checklist */
+.c-chk{list-style:none;padding:0;margin:12px 0 0}
+.c-chk label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.c-chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+.c-chk input:checked+span{color:var(--muted);text-decoration:line-through}
+/* quiz */
+.c-quiz{border-top:2px solid var(--ink);padding-top:18px;margin-top:48px}
+.c-quiz h2{font-size:26px}
+.c-q{margin-top:22px}
+.c-q p{font-weight:500;color:var(--ink)}
+.c-opts{display:grid;gap:8px;margin-top:10px}
+.c-opts button{font:400 16px var(--sans);text-align:left;color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:11px 14px;min-height:46px;cursor:pointer}
+.c-opts button:hover:not(:disabled){border-color:var(--ink)}
+.c-opts button:disabled{cursor:default}
+.c-opts button.right{border-color:var(--accent);background:#EEF5F1}
+.c-opts button.wrong{border-color:#A3402B;background:#FBEDEA}
+.c-done{margin-top:24px;padding:18px 20px;background:#EEF5F1;border-radius:10px;color:var(--ink)}
+.c-done b{font:600 20px var(--serif)}
+.c-src{margin-top:40px;font-size:15px}
+.c-src summary{cursor:pointer;font-weight:500;min-height:40px;display:flex;align-items:center}
+.c-src ul{padding-left:20px}
+.c-src li{margin-top:6px}
+.c-pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.c-pn a{text-decoration:none;color:var(--ink);font-weight:500}
+.c-pn a:hover{text-decoration:underline}
+.c-pn small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.c-nextl{text-align:right}
+@media (max-width:900px){
+.c-dgrid{grid-template-columns:120px minmax(0,1fr);gap:24px}
+.c-ring,.c-ring svg{width:120px;height:120px}
+.c-next{grid-column:1/-1}
+.c-list{margin-left:0}
+.c-bgrid,.c-cmp{grid-template-columns:minmax(0,1fr)}
+.c-out{order:-1;position:sticky;top:62px;z-index:5;box-shadow:0 6px 12px -8px rgba(23,32,28,.25)}
+.c-out{padding:10px 12px}
+.c-out pre{max-height:20vh;font-size:14px}
+.c-outh{flex-wrap:nowrap}
+.c-outh>span:last-child{display:flex;gap:6px;flex:none}
+.c-cnt{font-size:13px}
+.c-outh .c-b2,.c-outh .c-copy{padding:5px 10px;min-height:34px;font-size:13.5px}
+.c-lh h1{font-size:30px}
+}
+@media (max-width:640px){
+.c-lh{grid-template-columns:minmax(0,1fr)}
+.c-art-s{display:none}
+.c-lh h1{font-size:28px}
+.c-dgrid{grid-template-columns:minmax(0,1fr)}
+.c-ring{margin:0 auto}
+.c-part-h{grid-template-columns:52px minmax(0,1fr);gap:14px}
+.c-art{width:52px;height:50px}
+.c-list a{grid-template-columns:28px minmax(0,1fr) 22px}
+.c-m{display:none}
+.c-cmptabs{display:flex}
+.c-cmp.one>div:not(.show){display:none}
+.c-tw thead{display:none}
+.c-tw tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+.c-tw td{display:block;border:0;padding:3px 0}
+.c-tw td::before{content:attr(data-h) ": ";font-weight:600;color:var(--ink)}
+.c-tw td:first-child{font:600 19px/1.3 var(--serif);color:var(--ink);padding-bottom:4px}
+.c-tw td:first-child::before{content:none}
+}
+@media (prefers-reduced-motion:reduce){.c-art.draw path,.c-art.draw circle,.c-stepbody.in,.c-sitems>li.got{animation:none}.c-ring .c-ring-v,.c-pbar i{transition:none}}
+@media print{
+body *{visibility:hidden}
+}
+
+button.btn{font:500 16px var(--sans);border:0;cursor:pointer;line-height:1.6}
+.c-acts .c-b2{min-height:44px;padding:0 16px}
+.c-q .c-why{font-weight:400;color:var(--body)}
+.c-opts button.right::after{content:" ✓";color:var(--accent);font-weight:600}
+.c-opts button.wrong::after{content:" ✗";color:#A3402B;font-weight:600}
+/* glossary */
+.c-gl{margin-top:14px;font-size:15px;color:var(--muted)}
+.g-tiles{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.g-tile{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;min-height:64px;padding:14px 16px;font:inherit;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .15s}
+.g-tile:hover,.g-tile:focus-visible{border-color:var(--accent)}
+.g-tile[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.g-tile b{font:600 16px/1.3 var(--serif);color:var(--ink)}
+.g-tile span{font:600 24px/1 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums}
+.g-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.g-bar .c-search{flex:1 1 280px}
+.g-bar output{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.g-az{display:flex;flex-wrap:wrap;gap:2px 4px;margin:18px 0 6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.g-az a{display:inline-block;min-width:32px;padding:6px 0;text-align:center;font-weight:500;text-decoration:none}
+.g-az a:hover{text-decoration:underline}
+.g-l{font-size:26px;margin:34px 0 4px;color:var(--accent)}
+.g-e{padding:18px 0;border-bottom:1px solid var(--line);max-width:760px;scroll-margin-top:80px}
+.g-e h3{font-size:20px;line-height:1.3}
+.g-e p{margin-top:6px}
+.g-aka{font-size:14.5px;color:var(--muted)}
+.g-ex{font-size:15.5px;color:var(--body)}
+.g-ex span{font-weight:600;color:var(--ink);margin-right:4px}
+.g-meta{font-size:14px;color:var(--muted)}
+.g-e:target{background:linear-gradient(90deg,rgba(11,110,79,.07),transparent);padding-left:12px;margin-left:-12px}
+@media (max-width:640px){.g-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g-tile{min-height:56px;padding:10px 12px;align-items:flex-start;flex-direction:column;gap:4px}.g-tile b{font-size:14.5px}.g-tile span{font-size:20px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the list</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a>
+<nav aria-label="Site"><a class="opt3" href="../../#editions">Editions</a><a class="opt" href="../../#archive">Archive</a><a href="../../learn/"><span class="opt">Free </span>AI courses</a><a class="opt2" href="../../ai-tools/">AI Toolkit</a><a href="../../tools/">Tools</a><a class="cta" href="../../#subscribe">Subscribe</a></nav>
+</div></header>
+<main id="main">
+<nav class="lnav" aria-label="Learn AI"><div class="wrap"><a href="../../learn/">Overview</a><a href="../../ai-course/" aria-current="page">AI, Start to Finish</a><a href="../../ai-course/glossary/">AI glossary</a><a href="../../ai-tools/">AI Toolkit</a><a href="../../ai-courses/">Course Atlas</a></div></nav>
+<div class="c-read" aria-hidden="true"><i id="c-readbar"></i></div>
+<article class="c-lesson" data-id="l15b"><div class="wrap c-col">
+<p class="crumb"><a href="../">AI, Start to Finish</a><i>/</i><a href="../#part-4">Part 4: Using AI responsibly</a></p>
+<header class="c-lh"><svg class="c-art c-art-s" viewBox="0 0 110 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="100" d="M60 14l36 14v24c0 24-16 38-36 46C40 90 24 76 24 52V28z"/><path pathLength="100" d="M44 54l11 11 22-24"/></svg><div>
+<p class="c-kick">Lesson 17 of 22 · 10 min</p>
+<h1>Deepfakes, Content Credentials and AI detectors</h1>
+<p class="c-goal">Check a surprising video, photo or voice message before acting on it, and treat AI detector scores with caution.</p></div></header>
+<div class="c-text"><p>A <strong>deepfake</strong> is a fake video, photo or audio clip made with AI to show a real person saying or doing something they never did. A <strong>voice clone</strong> copies someone&#x27;s voice from recordings. The FBI warns that criminals use AI audio to pose as relatives or public figures and ask for money, and use AI in live video calls to pose as company executives.</p><p>At work, a call, voice note or video call seems to come from your boss or the CEO. It is urgent and secret, and asks you to pay an invoice, move money or share a code. Hang up and call back on a number you already know, never one given in the message.</p></div><div class="c-w" data-w="checklist" data-b="1" id="l15b-b1"><p class="c-intro">Before you trust a surprising video or voice message, tick each one.</p></div><div class="c-text"><p><strong>Content Credentials</strong> come from an open technical standard made by the C2PA (Coalition for Content Provenance and Authenticity). Think of them as a label attached to a photo, video or audio file. They can show how it was made, which tools were used, and how it has been edited since.</p><p>They have limits. A screenshot does not carry the credentials of the original, and credentials can be separated from a file. So <strong>missing credentials do not prove something is fake</strong>. The Content Authenticity Initiative also says credentials do not tell you whether an image is fake. Treat them as one clue among several.</p></div><div class="c-text"><p>Tools that claim to spot AI-written text are unreliable. OpenAI built its own AI text classifier and withdrew it on 20 July 2023 because of its low accuracy. In OpenAI&#x27;s tests it correctly identified only 26% of AI-written text, and it wrongly labelled human-written text as AI-written 9% of the time.</p><p>A 9% false alarm rate means honest people get flagged. So <strong>never punish or accuse anyone on a detector score alone</strong>. If you suspect AI use in work you assess, talk to the person, ask about their process and earlier drafts, and follow your organisation&#x27;s policy.</p></div><div class="c-w" data-w="spot" data-b="4" id="l15b-b4"><p class="c-intro">A colleague shares these tips about deepfakes and AI detectors. Click the ones you think are wrong, then check.</p></div><div class="c-ex"><div class="c-ex-h"><span>For example</span><div role="tablist" aria-label="Examples for"><button type="button" role="tab" data-aud="everyday">Everyday</button><button type="button" role="tab" data-aud="office">Office work</button><button type="button" role="tab" data-aud="tech">Tech work</button></div></div><p data-aud="everyday">A voice message from your &#x27;brother&#x27; says he lost his phone and needs money now. You call his usual number, then ask for the family secret word. He is at home and fine.</p><p data-aud="office">A finance assistant joins a video call where the &#x27;CFO&#x27; asks for an urgent, confidential payment. She says she will call back, rings the CFO&#x27;s known mobile, and follows the two-approver rule. The real CFO knew nothing about it.</p><p data-aud="tech">A team builds a tool that makes marketing images with AI. Next to the Content Credentials it attaches, it adds a visible &#x27;Made with AI&#x27; label, because a screenshot would drop the hidden credentials.</p></div><figure class="c-prompt"><figcaption>Check a suspicious message before you act<button type="button" class="c-copy">Copy</button></figcaption><pre>I received a message and I am not sure it is genuine. You cannot tell from text alone whether it is real, so do not guess that.
+
+Who it claims to be from: <mark>[name and role]</mark>
+How it arrived: <mark>[phone call / voice note / video call / email / chat]</mark>
+What it asks me to do: <mark>[describe, without account numbers or codes]</mark>
+What it says, as best I remember: <mark>[summary]</mark>
+
+1. List the warning signs of impersonation fraud in it.
+2. Tell me how to verify it through a separate channel I already trust.
+3. Draft a short, polite reply that delays any action until I have checked.
+4. List who in my organisation I should tell.</pre></figure><aside class="c-note"><p><strong>Label your own AI images, video and audio</strong> where the rules or the platform ask for it. Check the rules of the platform you post on, and your employer&#x27;s policy. In the EU, the AI Act says deepfakes must be clearly and visibly labelled, and the European Commission says these transparency rules came into effect in August 2026. If unsure, add a plain line such as &#x27;Image made with AI&#x27;.</p></aside>
+<section class="c-quiz" id="quiz" aria-labelledby="qh"><h2 id="qh">Check yourself</h2><p class="c-intro">Three quick questions. Answer all three to mark this lesson done.</p><div id="c-quiz"></div></section>
+<details class="c-src"><summary>Sources for this lesson</summary><ul><li><a href="https://www.ic3.gov/PSA/2024/PSA241203" target="_blank" rel="noopener">Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud (FBI IC3, December 2024)</a></li><li><a href="https://c2pa.org/" target="_blank" rel="noopener">C2PA: Coalition for Content Provenance and Authenticity</a></li><li><a href="https://opensource.contentauthenticity.org/docs/getting-started/faqs/" target="_blank" rel="noopener">Frequently asked questions (Content Authenticity Initiative)</a></li><li><a href="https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/" target="_blank" rel="noopener">New AI classifier for indicating AI-written text (OpenAI)</a></li><li><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener">AI Act: regulatory framework for AI (European Commission)</a></li></ul></details>
+<p class="c-gl">New word? Look it up in the <a href="../glossary/">AI glossary</a>.</p>
+<nav class="c-pn" aria-label="Lessons"><a class="c-prev" href="../copyright-ownership-and-saying-ai-helped/"><small>Previous</small>Copyright, ownership and saying AI helped</a><a class="c-nextl" href="../following-your-employer-s-rules/"><small>Next</small>Following your employer&#x27;s rules</a></nav>
+</div></article>
+<script type="application/json" id="c-data">{"lessons": [{"id": "l01", "n": 1, "part": 1, "title": "What AI is good at, and where it fails", "slug": "what-ai-is-good-at-and-where-it-fails", "minutes": 10, "goal": "Explain in one sentence why a fluent, confident AI answer can still be wrong, and spot the usual kinds of error."}, {"id": "l02", "n": 2, "part": 1, "title": "Choosing a tool", "slug": "choosing-a-tool", "minutes": 10, "goal": "Pick one AI assistant, know what its free plan gives you, and set it up with your own instructions and privacy choice."}, {"id": "l02b", "n": 3, "part": 1, "title": "Picking the right mode: fast, reasoning, deep research", "slug": "picking-the-right-mode-fast-reasoning-deep-research", "minutes": 10, "goal": "Choose between fast, reasoning and deep research modes, and handle long files, pictures and spreadsheets without missing errors."}, {"id": "l03", "n": 4, "part": 1, "title": "What never to paste in", "slug": "what-never-to-paste-in", "minutes": 10, "goal": "Sort any text into green, amber or red before you paste it, and strip out what should not go in."}, {"id": "l04", "n": 5, "part": 1, "title": "Deciding what to hand to AI", "slug": "deciding-what-to-hand-to-ai", "minutes": 10, "goal": "Decide, for any task, whether to hand it to AI, work on it together, or keep it yourself."}, {"id": "l05", "n": 6, "part": 2, "title": "The anatomy of a good prompt", "slug": "the-anatomy-of-a-good-prompt", "minutes": 10, "goal": "Write a six-part prompt (RTCROS) that gets a useful answer on the first try more often."}, {"id": "l06", "n": 7, "part": 2, "title": "Other prompt frameworks and when each fits", "slug": "other-prompt-frameworks-and-when-each-fits", "minutes": 10, "goal": "Pick the framework that fits the job, and write a CO-STAR prompt for anything aimed at a reader."}, {"id": "l07", "n": 8, "part": 2, "title": "Giving examples and your own material", "slug": "giving-examples-and-your-own-material", "minutes": 10, "goal": "Show the AI what good looks like with examples, and keep it inside your own documents."}, {"id": "l08", "n": 9, "part": 2, "title": "Iterating", "slug": "iterating", "minutes": 10, "goal": "Fix a weak answer with follow-up prompts instead of starting again."}, {"id": "l09", "n": 10, "part": 2, "title": "Projects, custom instructions and memory", "slug": "projects-custom-instructions-and-memory", "minutes": 10, "goal": "Set up your AI tool once so it knows you and your work, and stop repeating yourself."}, {"id": "l10", "n": 11, "part": 3, "title": "Why AI makes things up", "slug": "why-ai-makes-things-up", "minutes": 10, "goal": "Explain why AI tools invent facts, and spot the parts of an answer most likely to be made up."}, {"id": "l11", "n": 12, "part": 3, "title": "Prompts that reduce errors", "slug": "prompts-that-reduce-errors", "minutes": 10, "goal": "Write prompts that keep the AI close to your sources, and run a Chain-of-Verification check on an important answer."}, {"id": "l12", "n": 13, "part": 3, "title": "Checking an answer before you use it", "slug": "checking-an-answer-before-you-use-it", "minutes": 10, "goal": "Use the SIFT method and a five-point checklist to check an AI answer before you repeat, send or act on it."}, {"id": "l13", "n": 14, "part": 3, "title": "Research with AI search tools", "slug": "research-with-ai-search-tools", "minutes": 10, "goal": "Read the citations in an AI search answer and catch a claim its source does not support."}, {"id": "l14", "n": 15, "part": 4, "title": "Bias, and when AI should not decide", "slug": "bias-and-when-ai-should-not-decide", "minutes": 10, "goal": "Spot where bias can creep into AI output and keep a person in charge of decisions that affect someone's job, health, money, home or legal rights."}, {"id": "l15", "n": 16, "part": 4, "title": "Copyright, ownership and saying AI helped", "slug": "copyright-ownership-and-saying-ai-helped", "minutes": 10, "goal": "Understand the general position on who owns AI-assisted work, and know when and how to say that AI helped."}, {"id": "l15b", "n": 17, "part": 4, "title": "Deepfakes, Content Credentials and AI detectors", "slug": "deepfakes-content-credentials-and-ai-detectors", "minutes": 10, "goal": "Check a surprising video, photo or voice message before acting on it, and treat AI detector scores with caution."}, {"id": "l16", "n": 18, "part": 4, "title": "Following your employer's rules", "slug": "following-your-employer-s-rules", "minutes": 10, "goal": "Use a one-page checklist based on the NIST AI Risk Management Framework to plan, check and own any AI use at work."}, {"id": "l17", "n": 19, "part": 5, "title": "Connectors: let AI read your mail, files and calendar", "slug": "connectors-let-ai-read-your-mail-files-and-calendar", "minutes": 10, "goal": "Switch on one connector in your AI app, keep it read-only, and keep approval on for anything that sends, deletes or pays."}, {"id": "l18", "n": 20, "part": 5, "title": "Skills: teach AI a task once", "slug": "skills-teach-ai-a-task-once", "minutes": 10, "goal": "Write a skill file for a task you repeat, so you don't have to explain it every time."}, {"id": "l19", "n": 21, "part": 5, "title": "Plugins and agents: when to keep a human in the loop", "slug": "plugins-and-agents-when-to-keep-a-human-in-the-loop", "minutes": 12, "goal": "Decide which steps an agent may run alone, which need your OK, and which it must never do."}, {"id": "l20", "n": 22, "part": 5, "title": "Final lesson: build one workflow from start to finish", "slug": "final-lesson-build-one-workflow-from-start-to-finish", "minutes": 15, "goal": "Build one real workflow, a brief before each of this week's meetings, and check it with the 4Ds."}], "lesson": {"id": "l15b", "part": 4, "title": "Deepfakes, Content Credentials and AI detectors", "minutes": 10, "goal": "Check a surprising video, photo or voice message before acting on it, and treat AI detector scores with caution.", "blocks": [{"type": "text", "md": "A **deepfake** is a fake video, photo or audio clip made with AI to show a real person saying or doing something they never did. A **voice clone** copies someone's voice from recordings. The FBI warns that criminals use AI audio to pose as relatives or public figures and ask for money, and use AI in live video calls to pose as company executives.\n\nAt work, a call, voice note or video call seems to come from your boss or the CEO. It is urgent and secret, and asks you to pay an invoice, move money or share a code. Hang up and call back on a number you already know, never one given in the message."}, {"type": "checklist", "intro": "Before you trust a surprising video or voice message, tick each one.", "items": ["I noticed whether it is urgent, secret, or asks for money, gift cards, codes or passwords", "I hung up and called back on a number I already had, not one from the message", "I checked with someone else through a separate channel, such as a colleague or the person's assistant", "For family calls: we have a secret word, and I asked for it", "I listened for odd tone or word choice", "I followed our payment rules, such as two approvers, even though the caller asked me to skip them", "I looked for Content Credentials on any image or video, and remembered that none does not mean fake", "If still unsure, I reported it to IT or security before acting"]}, {"type": "text", "md": "**Content Credentials** come from an open technical standard made by the C2PA (Coalition for Content Provenance and Authenticity). Think of them as a label attached to a photo, video or audio file. They can show how it was made, which tools were used, and how it has been edited since.\n\nThey have limits. A screenshot does not carry the credentials of the original, and credentials can be separated from a file. So **missing credentials do not prove something is fake**. The Content Authenticity Initiative also says credentials do not tell you whether an image is fake. Treat them as one clue among several."}, {"type": "text", "md": "Tools that claim to spot AI-written text are unreliable. OpenAI built its own AI text classifier and withdrew it on 20 July 2023 because of its low accuracy. In OpenAI's tests it correctly identified only 26% of AI-written text, and it wrongly labelled human-written text as AI-written 9% of the time.\n\nA 9% false alarm rate means honest people get flagged. So **never punish or accuse anyone on a detector score alone**. If you suspect AI use in work you assess, talk to the person, ask about their process and earlier drafts, and follow your organisation's policy."}, {"type": "spot", "intro": "A colleague shares these tips about deepfakes and AI detectors. Click the ones you think are wrong, then check.", "sentences": [{"text": "If a video has no Content Credentials, it must be fake.", "bad": true, "why": "Credentials can be stripped, and screenshots never carry them. Missing credentials mean there is no recorded history, nothing more."}, {"text": "If the CEO calls asking for an urgent transfer, hang up and call back on the number in the company directory.", "bad": false, "why": "This is the FBI's advice: call back on a number you look up yourself."}, {"text": "An AI detector score of 90% is enough proof to fail a student's essay.", "bad": true, "why": "OpenAI withdrew its own detector after it flagged 9% of human writing as AI. A score alone is not proof."}, {"text": "A screenshot of a photo will not carry the original's Content Credentials.", "bad": false, "why": "The Content Authenticity Initiative says a screenshot does not include the original's C2PA data."}, {"text": "Voice clones only copy famous people, so a call from your manager is safe.", "bad": true, "why": "The FBI warns that criminals clone the voices of relatives and pose as company executives too."}, {"text": "Content Credentials can show how a file was made and how it was edited.", "bad": false, "why": "That is what they are for, when they are present and intact."}]}, {"type": "examples", "everyday": "A voice message from your 'brother' says he lost his phone and needs money now. You call his usual number, then ask for the family secret word. He is at home and fine.", "office": "A finance assistant joins a video call where the 'CFO' asks for an urgent, confidential payment. She says she will call back, rings the CFO's known mobile, and follows the two-approver rule. The real CFO knew nothing about it.", "tech": "A team builds a tool that makes marketing images with AI. Next to the Content Credentials it attaches, it adds a visible 'Made with AI' label, because a screenshot would drop the hidden credentials."}, {"type": "prompt", "label": "Check a suspicious message before you act", "text": "I received a message and I am not sure it is genuine. You cannot tell from text alone whether it is real, so do not guess that.\n\nWho it claims to be from: [name and role]\nHow it arrived: [phone call / voice note / video call / email / chat]\nWhat it asks me to do: [describe, without account numbers or codes]\nWhat it says, as best I remember: [summary]\n\n1. List the warning signs of impersonation fraud in it.\n2. Tell me how to verify it through a separate channel I already trust.\n3. Draft a short, polite reply that delays any action until I have checked.\n4. List who in my organisation I should tell."}, {"type": "note", "md": "**Label your own AI images, video and audio** where the rules or the platform ask for it. Check the rules of the platform you post on, and your employer's policy. In the EU, the AI Act says deepfakes must be clearly and visibly labelled, and the European Commission says these transparency rules came into effect in August 2026. If unsure, add a plain line such as 'Image made with AI'."}], "quiz": [{"q": "Your 'CEO' calls and asks for an urgent, confidential payment. What should you do first?", "options": ["Pay quickly, since the CEO said it is urgent", "Hang up and call back on a number you already know", "Ask the caller to confirm who they are on the same call"], "answer": 1, "why": "A cloned voice can answer questions on the same call. The FBI advises calling back on a number you look up yourself."}, {"q": "A photo has no Content Credentials. What does that tell you?", "options": ["It is fake", "It has no recorded history attached, so you need other checks", "It was made by AI"], "answer": 1, "why": "Credentials can be stripped and screenshots never carry them. Their absence is not proof either way."}, {"q": "An AI detector says a report is '95% AI-written'. What is the fair response?", "options": ["Discipline the writer, because the score is high", "Treat it as a weak signal, talk to the writer and follow policy", "Run a second detector and act if both agree"], "answer": 1, "why": "OpenAI's own detector caught only 26% of AI text and flagged 9% of human text, so scores alone cannot justify punishment."}], "sources": [{"title": "Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud (FBI IC3, December 2024)", "url": "https://www.ic3.gov/PSA/2024/PSA241203"}, {"title": "C2PA: Coalition for Content Provenance and Authenticity", "url": "https://c2pa.org/"}, {"title": "Frequently asked questions (Content Authenticity Initiative)", "url": "https://opensource.contentauthenticity.org/docs/getting-started/faqs/"}, {"title": "New AI classifier for indicating AI-written text (OpenAI)", "url": "https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/"}, {"title": "AI Act: regulatory framework for AI (European Commission)", "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"}], "n": 17, "slug": "deepfakes-content-credentials-and-ai-detectors"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Deepfakes, Content Credentials and AI detectors", "description": "Check a surprising video, photo or voice message before acting on it, and treat AI detector scores with caution.", "url": "https://rolegig.com/ai-course/deepfakes-content-credentials-and-ai-detectors/", "isPartOf": {"@id": "https://rolegig.com/ai-course/#course"}, "learningResourceType": "Lesson", "isAccessibleForFree": true, "timeRequired": "PT10M", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learn AI", "item": "https://rolegig.com/learn/"}, {"@type": "ListItem", "position": 2, "name": "AI, Start to Finish", "item": "https://rolegig.com/ai-course/"}, {"@type": "ListItem", "position": 3, "name": "Deepfakes, Content Credentials and AI detectors", "item": "https://rolegig.com/ai-course/deepfakes-content-credentials-and-ai-detectors/"}]}]}</script>
+<script src="../course.js" defer></script>
+
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fl"><a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a><p>Weekly job lists by role, put together by <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">Udaay Alney</a>.</p>
+<p class="fnav"><a href="../../about/">About</a><i>·</i><a href="../../privacy/">Privacy</a><i>·</i><a href="../../learn/">Learn AI</a><i>·</i><a href="../../ai-tools/">AI Toolkit</a><i>·</i><a href="../../tools/">Free tools</a></p></div>
+<div class="fr"><p>If you are hiring, send the role on <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">LinkedIn</a> or to <a href="mailto:hello@rolegig.com">hello@rolegig.com</a> and I'll add it.</p>
+<p>Your email address is kept with Kit, the service that sends the list, and is used for nothing else.</p></div>
+</div></footer>
+</body>
+</html>
