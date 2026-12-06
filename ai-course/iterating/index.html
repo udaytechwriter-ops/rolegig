@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iterating | AI at Work, lesson 8 | RoleGig</title>
+<meta name="description" content="Fix a weak answer with follow-up prompts instead of starting again. A free 10-minute interactive lesson from AI at Work, with a quiz and a prompt to copy.">
+<link rel="canonical" href="https://rolegig.com/ai-course/iterating/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B6E4F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoleGig">
+<meta property="og:title" content="Iterating | AI at Work, lesson 8 | RoleGig">
+<meta property="og:description" content="Fix a weak answer with follow-up prompts instead of starting again. A free 10-minute interactive lesson from AI at Work, with a quiz and a prompt to copy.">
+<meta property="og:url" content="https://rolegig.com/ai-course/iterating/">
+<meta property="og:image" content="https://rolegig.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoleGig: weekly job lists by role">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../styles.css?v=42511527">
+<style>.c-kick{font:500 13px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.c-h2s{font-size:24px}
+.c-fine{font-size:13.5px;color:var(--muted);margin-top:16px}
+.c-link{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.c-intro{color:var(--body)}
+.c-mast h1{max-width:22ch}
+.c-start{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;margin-top:28px}
+.c-audpick{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:15px;color:var(--muted)}
+[role=tablist]{display:flex;gap:4px;flex-wrap:wrap}
+[role=tab]{font:500 15px var(--sans);color:var(--body);background:none;border:0;border-bottom:2px solid transparent;padding:8px 6px;min-height:40px;cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+[role=tab]:hover{color:var(--ink)}
+/* dashboard */
+.c-dash{padding-bottom:40px}
+.c-dgrid{display:grid;grid-template-columns:150px minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:22px}
+.c-ring{position:relative;width:150px;height:150px}
+.c-ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.c-ring circle{fill:none;stroke:var(--line);stroke-width:10}
+.c-ring .c-ring-v{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1s ease}
+.c-ring p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.c-ring b{font:600 30px var(--serif);color:var(--ink)}
+.c-ring span{font-size:13px;color:var(--muted)}
+.c-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.c-stats div{border-top:1px solid var(--line);padding-top:10px}
+.c-stats dt{font-size:13.5px;color:var(--muted)}
+.c-stats dd{font:600 20px/1.3 var(--serif);color:var(--ink);margin-top:2px}
+.c-next{border-left:2px solid var(--accent);padding-left:20px}
+.c-next-t{font:600 21px/1.25 var(--serif);color:var(--ink);margin:6px 0 14px}
+/* course map */
+.c-map{border-top:1px solid var(--line)}
+.c-maph{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.c-filter{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:15px}
+.c-filter label{display:flex;align-items:center;gap:8px}
+.c-filter select,.c-filter input,.c-w select,.c-w input,.c-w textarea,.c-name input{font:400 16px var(--sans);color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:9px 12px;min-height:44px}
+.c-search input{width:min(320px,100%)}
+.c-search{flex:1 1 220px}
+.c-empty{margin-top:24px;color:var(--muted)}
+.c-part{margin-top:44px}
+.c-part-h{display:grid;grid-template-columns:76px minmax(0,1fr);gap:20px;align-items:start}
+.c-part-h h2{font-size:28px;margin-top:4px}
+.c-part-h p:not(.c-kick){margin-top:6px;color:var(--body)}
+.c-art{width:76px;height:72px;color:var(--accent)}
+.c-art path,.c-art circle{stroke-dasharray:100;stroke-dashoffset:0}
+.c-art.draw path,.c-art.draw circle{animation:c-draw 1.4s ease forwards}
+@keyframes c-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.c-pbar{height:3px;background:var(--line);margin-top:14px;max-width:320px;border-radius:2px;overflow:hidden}
+.c-pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .8s ease}
+.c-list{list-style:none;padding:0;margin:18px 0 0 96px;border-top:1px solid var(--line)}
+.c-list li{border-bottom:1px solid var(--line)}
+.c-list a{display:grid;grid-template-columns:36px minmax(0,1fr) auto 24px;gap:14px;align-items:baseline;padding:14px 0;text-decoration:none;color:var(--ink)}
+.c-list a:hover .c-t{text-decoration:underline}
+.c-n{font:500 14px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.c-t{font-weight:500}
+.c-t small{display:block;font-weight:400;font-size:14.5px;color:var(--muted);margin-top:2px}
+.c-m{font-size:14px;color:var(--muted);white-space:nowrap}
+.c-tick{width:20px;height:20px;border:1.5px solid #BFC8C3;border-radius:50%;align-self:center}
+.c-list li.done .c-tick{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--accent)}
+/* certificate */
+.c-name{display:grid;gap:6px;max-width:420px;margin-top:20px;font-size:15px}
+.c-certcard{margin:24px 0;max-width:720px;background:#fff;border:1px solid var(--line);outline:6px solid #fff;box-shadow:0 0 0 7px var(--line);padding:44px 48px;text-align:center}
+.c-cert-l{margin-top:12px}
+.c-cert-n{font:600 38px/1.2 var(--serif);color:var(--ink);margin-top:12px}
+/* lesson page */
+.c-read{position:sticky;top:60px;z-index:9;height:3px;background:transparent}
+.c-read i{display:block;height:3px;width:0;background:var(--accent)}
+.c-lesson{padding:36px 0 64px}
+.c-col{max-width:760px}
+.c-lh{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:20px;align-items:start;margin:16px 0 8px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.c-lh>div{grid-row:1;grid-column:1}
+.c-art-s{grid-column:2;width:64px;height:60px}
+.c-lh h1{font-size:40px;line-height:1.12;letter-spacing:-.5px;margin-top:8px}
+.c-goal{font-size:19px;margin-top:12px;color:var(--ink)}
+.c-text,.c-steps,.c-ex,.c-prompt,.c-note,.c-w,.c-quiz{margin-top:30px}
+.c-text p+p,.c-text p+ul,.c-text ul+p{margin-top:14px}
+.c-text ul,.c-note ul{padding-left:22px}
+.c-text li{margin-top:6px}
+.c-steps{padding-left:0;list-style:none;counter-reset:s}
+.c-steps li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line)}
+.c-steps li:last-child{border-bottom:1px solid var(--line)}
+.c-steps li::before{content:counter(s);position:absolute;left:0;top:10px;font:600 22px var(--serif);color:var(--accent)}
+.c-note{border-left:2px solid var(--accent);padding:2px 0 2px 18px;color:var(--ink)}
+.c-ex{border-top:1px solid var(--line);padding-top:12px}
+.c-ex-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.c-ex>p{margin-top:8px;font-size:17px;color:var(--ink)}
+.c-ex>p[hidden]{display:none}
+.c-prompt{margin-left:0;margin-right:0;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.c-prompt figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px 0 16px;font-size:14px;font-weight:500;color:var(--muted)}
+.c-prompt pre{margin:0;padding:10px 16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.6 var(--sans);color:var(--ink)}
+.c-prompt mark,.c-out mark{background:#E2EFE9;color:var(--accent-2);border-radius:3px;padding:0 2px}
+.c-copy,.c-b2{font:500 14.5px var(--sans);color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:7px 14px;min-height:38px;cursor:pointer}
+.c-copy:hover,.c-b2:hover{border-color:var(--ink)}
+.c-copy.ok{color:var(--accent);border-color:var(--accent)}
+.c-w{border-top:2px solid var(--ink);padding-top:16px}
+.c-w h3{font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.c-score{margin-top:12px;font-weight:500;color:var(--ink)}
+.c-why{font-size:15px;color:var(--body);margin-top:4px}
+.c-ok{color:var(--accent)}.c-no{color:#A3402B}
+/* sort */
+.c-sitems{list-style:none;padding:0;margin:14px 0 0}
+.c-sitems>li{padding:14px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.c-sitems>li:first-child{border-top:1px solid var(--line)}
+.c-sitems .c-st{font-weight:500;color:var(--ink)}
+.c-bins{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.c-bins button{font:400 14.5px var(--sans);color:var(--body);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:6px 12px;min-height:38px;cursor:pointer}
+.c-bins button[aria-pressed=true].right{background:var(--accent);border-color:var(--accent);color:#fff}
+.c-bins button[aria-pressed=true].wrong{background:#A3402B;border-color:#A3402B;color:#fff}
+.c-bins button.answer{border-color:var(--accent);color:var(--accent);font-weight:500}
+.c-sitems>li.got{animation:c-pop .4s ease}
+@keyframes c-pop{0%{background:#EEF5F1}100%{background:transparent}}
+/* spot */
+.c-spot{margin-top:14px;padding:18px 20px;background:var(--soft);border:1px solid var(--line);border-radius:10px;line-height:1.75}
+.c-spot button{font:inherit;color:var(--ink);background:none;border:0;padding:1px 2px;border-radius:3px;text-align:left;cursor:pointer;display:inline}
+.c-spot button:hover{background:#E8ECE9}
+.c-spot button[aria-pressed=true]{background:#F6E3C9;text-decoration:underline wavy #B87514;text-underline-offset:4px}
+.c-spot.checked button.bad{background:#F3D9D2;text-decoration:underline wavy #A3402B}
+.c-spot.checked button.miss{outline:2px dashed #A3402B}
+.c-spotwhy{margin-top:12px;padding-left:0;list-style:none}
+.c-spotwhy li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.c-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+/* builder */
+.c-bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:14px;align-items:start}
+.c-fields{display:grid;gap:14px}
+.c-fields label{display:grid;gap:4px;font-weight:500;font-size:15px;color:var(--ink)}
+.c-fields small{font-weight:400;color:var(--muted);font-size:13.5px}
+.c-fields textarea{min-height:64px;resize:vertical;font-size:16px;overflow:hidden}
+.c-out{position:sticky;top:84px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.c-out pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--sans);color:var(--ink);max-height:520px;overflow:auto}
+.c-meter{display:flex;gap:4px;margin-top:4px}
+.c-meter i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .25s}
+.c-meter i.on{background:var(--accent)}
+.c-outh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+/* compare */
+.c-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.c-cmp>div{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.c-cmp>div:last-child{border-color:var(--accent)}
+.c-cmp h4{margin:0 0 6px;font:600 14px var(--sans);color:var(--muted)}
+.c-cmp>div:last-child h4{color:var(--accent)}
+.c-cmp pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--sans);color:var(--ink)}
+.c-cmpnotes{margin-top:12px;padding-left:22px}
+.c-cmpnotes li{margin-top:4px}
+.c-cmptabs{display:none}
+/* stepper */
+.c-dots{display:flex;gap:6px;margin-top:14px}
+.c-dots button{flex:1;height:30px;font:500 13px var(--sans);color:var(--muted);background:none;border:0;border-bottom:3px solid var(--line);cursor:pointer;padding:0}
+.c-dots button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.c-dots button.seen{border-bottom-color:#9CC9B6}
+.c-stepbody{margin-top:16px;min-height:120px}
+.c-stepbody h4{font:600 22px var(--serif);color:var(--ink);margin:0}
+.c-stepbody p,.c-stepbody ul{margin-top:10px}
+.c-stepbody.in{animation:c-in .35s ease}
+@keyframes c-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+/* table */
+.c-tbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:15px}
+.c-tbar label{display:flex;gap:8px;align-items:center}
+.c-tw{overflow-x:auto;margin-top:12px}
+.c-tw table{width:100%;border-collapse:collapse;font-size:15px}
+.c-tw th{text-align:left;font-weight:600;color:var(--ink);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+.c-tw td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+/* checklist */
+.c-chk{list-style:none;padding:0;margin:12px 0 0}
+.c-chk label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.c-chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+.c-chk input:checked+span{color:var(--muted);text-decoration:line-through}
+/* quiz */
+.c-quiz{border-top:2px solid var(--ink);padding-top:18px;margin-top:48px}
+.c-quiz h2{font-size:26px}
+.c-q{margin-top:22px}
+.c-q p{font-weight:500;color:var(--ink)}
+.c-opts{display:grid;gap:8px;margin-top:10px}
+.c-opts button{font:400 16px var(--sans);text-align:left;color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:11px 14px;min-height:46px;cursor:pointer}
+.c-opts button:hover:not(:disabled){border-color:var(--ink)}
+.c-opts button:disabled{cursor:default}
+.c-opts button.right{border-color:var(--accent);background:#EEF5F1}
+.c-opts button.wrong{border-color:#A3402B;background:#FBEDEA}
+.c-done{margin-top:24px;padding:18px 20px;background:#EEF5F1;border-radius:10px;color:var(--ink)}
+.c-done b{font:600 20px var(--serif)}
+.c-src{margin-top:40px;font-size:15px}
+.c-src summary{cursor:pointer;font-weight:500;min-height:40px;display:flex;align-items:center}
+.c-src ul{padding-left:20px}
+.c-src li{margin-top:6px}
+.c-pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.c-pn a{text-decoration:none;color:var(--ink);font-weight:500}
+.c-pn a:hover{text-decoration:underline}
+.c-pn small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.c-nextl{text-align:right}
+@media (max-width:900px){
+.c-dgrid{grid-template-columns:120px minmax(0,1fr);gap:24px}
+.c-ring,.c-ring svg{width:120px;height:120px}
+.c-next{grid-column:1/-1}
+.c-list{margin-left:0}
+.c-bgrid,.c-cmp{grid-template-columns:minmax(0,1fr)}
+.c-out{order:-1;position:sticky;top:62px;z-index:5;box-shadow:0 6px 12px -8px rgba(23,32,28,.25)}
+.c-out{padding:10px 12px}
+.c-out pre{max-height:20vh;font-size:14px}
+.c-outh{flex-wrap:nowrap}
+.c-outh>span:last-child{display:flex;gap:6px;flex:none}
+.c-cnt{font-size:13px}
+.c-outh .c-b2,.c-outh .c-copy{padding:5px 10px;min-height:34px;font-size:13.5px}
+.c-lh h1{font-size:30px}
+}
+@media (max-width:640px){
+.c-lh{grid-template-columns:minmax(0,1fr)}
+.c-art-s{display:none}
+.c-lh h1{font-size:28px}
+.c-dgrid{grid-template-columns:minmax(0,1fr)}
+.c-ring{margin:0 auto}
+.c-part-h{grid-template-columns:52px minmax(0,1fr);gap:14px}
+.c-art{width:52px;height:50px}
+.c-list a{grid-template-columns:28px minmax(0,1fr) 22px}
+.c-m{display:none}
+.c-certcard{padding:28px 18px}
+.c-cert-n{font-size:28px}
+.c-cmptabs{display:flex}
+.c-cmp.one>div:not(.show){display:none}
+.c-tw thead{display:none}
+.c-tw tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+.c-tw td{display:block;border:0;padding:3px 0}
+.c-tw td::before{content:attr(data-h) ": ";font-weight:600;color:var(--ink)}
+.c-tw td:first-child{font:600 19px/1.3 var(--serif);color:var(--ink);padding-bottom:4px}
+.c-tw td:first-child::before{content:none}
+}
+@media (prefers-reduced-motion:reduce){.c-art.draw path,.c-art.draw circle,.c-stepbody.in,.c-sitems>li.got{animation:none}.c-ring .c-ring-v,.c-pbar i{transition:none}}
+@media print{
+body *{visibility:hidden}
+#cert-card,#cert-card *{visibility:visible}
+#cert-card{position:fixed;inset:40px;margin:0;max-width:none;box-shadow:none}
+}
+
+button.btn{font:500 16px var(--sans);border:0;cursor:pointer;line-height:1.6}
+.c-acts .c-b2{min-height:44px;padding:0 16px}
+.c-q .c-why{font-weight:400;color:var(--body)}
+.c-opts button.right::after{content:" ✓";color:var(--accent);font-weight:600}
+.c-opts button.wrong::after{content:" ✗";color:#A3402B;font-weight:600}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the list</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B6E4F"/><g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 47V18h11.5a9.5 9.5 0 0 1 0 19H22"/><path d="M33 37l9 10"/></g><circle cx="50" cy="14.5" r="4.5" fill="#9BE3C3"/></svg><span>Role<b>Gig</b></span></a>
+<nav aria-label="Site"><a class="opt3" href="../../#editions">Editions</a><a class="opt" href="../../#archive">Archive</a><a class="opt" href="../../#plus">Plus</a><a href="../../learn/"><span class="opt">Free </span>AI courses</a><a class="opt2" href="../../ai-tools/">AI Toolkit</a><a class="cta" href="../../#subscribe">Subscribe</a></nav>
+</div></header>
+<main id="main">
+<nav class="lnav" aria-label="Learn AI"><div class="wrap"><a href="../../learn/">Overview</a><a href="../../ai-course/" aria-current="page">AI at Work course</a><a href="../../ai-tools/">AI Toolkit</a><a href="../../ai-courses/">Course Atlas</a></div></nav>
+<div class="c-read" aria-hidden="true"><i id="c-readbar"></i></div>
+<article class="c-lesson" data-id="l08"><div class="wrap c-col">
+<p class="crumb"><a href="../">AI at Work</a><i>/</i><a href="../#part-2">Part 2: Asking well</a></p>
+<header class="c-lh"><svg class="c-art c-art-s" viewBox="0 0 110 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="100" d="M18 24h70a8 8 0 0 1 8 8v34a8 8 0 0 1-8 8H48l-16 14V74H18a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8z"/><path pathLength="100" d="M26 40h46M26 50h56M26 60h30"/></svg><div>
+<p class="c-kick">Lesson 8 of 20 · 10 min</p>
+<h1>Iterating</h1>
+<p class="c-goal">Fix a weak answer with follow-up prompts instead of starting again.</p></div></header>
+<div class="c-text"><p>Treat the first answer as a draft. The chat remembers what came before (up to a point), so you don&#x27;t need to repeat your whole brief. Add one instruction at a time and steer.</p><p>GovTech Singapore&#x27;s prompt playbook makes the same point: you don&#x27;t have to write the perfect prompt up front. In its example, a trip plan gets closer to what the traveller wants with each follow-up, such as asking for an alternative to a place already visited.</p></div><div class="c-w" data-w="stepper" data-b="1" id="l08-b1"><p class="c-intro">Six follow-ups that fix most weak answers. Copy the one you need.</p></div><div class="c-ex"><div class="c-ex-h"><span>For example</span><div role="tablist" aria-label="Examples for"><button type="button" role="tab" data-aud="everyday">Everyday</button><button type="button" role="tab" data-aud="office">Office work</button><button type="button" role="tab" data-aud="tech">Tech work</button></div></div><p data-aud="everyday">Gift ideas came back generic. Follow up: &#x27;These are generic. My sister loves trekking and hates clutter. Try again, under ₹2,000.&#x27;</p><p data-aud="office">A project update reads flat. Follow up: &#x27;Critique this as my director would, then fix it. Keep it under 120 words.&#x27;</p><p data-aud="tech">A function works for the happy path. Follow up: &#x27;List the edge cases this misses, then rewrite it to handle them, with tests.&#x27;</p></div><figure class="c-prompt"><figcaption>Find what is missing<button type="button" class="c-copy">Copy</button></figcaption><pre>Before I use this, what questions would a careful reader still have after reading it? List them, then revise the answer to cover the 3 most important ones.</pre></figure><aside class="c-note"><p>Make one change per follow-up. If you ask for five changes at once, you can&#x27;t tell which one helped. And keep checking facts: a polished answer can still be wrong.</p></aside>
+<section class="c-quiz" id="quiz" aria-labelledby="qh"><h2 id="qh">Check yourself</h2><p class="c-intro">Three quick questions. Answer all three to mark this lesson done.</p><div id="c-quiz"></div></section>
+<details class="c-src"><summary>Sources for this lesson</summary><ul><li><a href="https://www.developer.tech.gov.sg/products/collections/data-science-and-artificial-intelligence/playbooks/prompt-engineering-playbook-beta-v3.pdf" target="_blank" rel="noopener">Prompt Engineering Playbook (Beta v3), GovTech Data Science &amp; AI Division</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Prompting best practices (Claude docs)</a></li></ul></details>
+<nav class="c-pn" aria-label="Lessons"><a class="c-prev" href="../giving-examples-and-your-own-material/"><small>Previous</small>Giving examples and your own material</a><a class="c-nextl" href="../projects-custom-instructions-and-memory/"><small>Next</small>Projects, custom instructions and memory</a></nav>
+</div></article>
+<script type="application/json" id="c-data">{"lessons": [{"id": "l01", "n": 1, "part": 1, "title": "What AI is good at, and where it fails", "slug": "what-ai-is-good-at-and-where-it-fails", "minutes": 10, "goal": "Explain in one sentence why a fluent, confident AI answer can still be wrong, and spot the usual kinds of error."}, {"id": "l02", "n": 2, "part": 1, "title": "Choosing a tool", "slug": "choosing-a-tool", "minutes": 10, "goal": "Pick one AI assistant, know what its free plan gives you, and set it up with your own instructions and privacy choice."}, {"id": "l03", "n": 3, "part": 1, "title": "What never to paste in", "slug": "what-never-to-paste-in", "minutes": 10, "goal": "Sort any text into green, amber or red before you paste it, and strip out what should not go in."}, {"id": "l04", "n": 4, "part": 1, "title": "Deciding what to hand to AI", "slug": "deciding-what-to-hand-to-ai", "minutes": 10, "goal": "Decide, for any task, whether to hand it to AI, work on it together, or keep it yourself."}, {"id": "l05", "n": 5, "part": 2, "title": "The anatomy of a good prompt", "slug": "the-anatomy-of-a-good-prompt", "minutes": 10, "goal": "Write a six-part prompt (RTCROS) that gets a useful answer on the first try more often."}, {"id": "l06", "n": 6, "part": 2, "title": "Other prompt frameworks and when each fits", "slug": "other-prompt-frameworks-and-when-each-fits", "minutes": 10, "goal": "Pick the framework that fits the job, and write a CO-STAR prompt for anything aimed at a reader."}, {"id": "l07", "n": 7, "part": 2, "title": "Giving examples and your own material", "slug": "giving-examples-and-your-own-material", "minutes": 10, "goal": "Show the AI what good looks like with examples, and keep it inside your own documents."}, {"id": "l08", "n": 8, "part": 2, "title": "Iterating", "slug": "iterating", "minutes": 10, "goal": "Fix a weak answer with follow-up prompts instead of starting again."}, {"id": "l09", "n": 9, "part": 2, "title": "Projects, custom instructions and memory", "slug": "projects-custom-instructions-and-memory", "minutes": 10, "goal": "Set up your AI tool once so it knows you and your work, and stop repeating yourself."}, {"id": "l10", "n": 10, "part": 3, "title": "Why AI makes things up", "slug": "why-ai-makes-things-up", "minutes": 10, "goal": "Explain why AI tools invent facts, and spot the parts of an answer most likely to be made up."}, {"id": "l11", "n": 11, "part": 3, "title": "Prompts that reduce errors", "slug": "prompts-that-reduce-errors", "minutes": 10, "goal": "Write prompts that keep the AI close to your sources, and run a Chain-of-Verification check on an important answer."}, {"id": "l12", "n": 12, "part": 3, "title": "Checking an answer before you use it", "slug": "checking-an-answer-before-you-use-it", "minutes": 10, "goal": "Use the SIFT method and a five-point checklist to check an AI answer before you repeat, send or act on it."}, {"id": "l13", "n": 13, "part": 3, "title": "Research with AI search tools", "slug": "research-with-ai-search-tools", "minutes": 10, "goal": "Read the citations in an AI search answer and catch a claim its source does not support."}, {"id": "l14", "n": 14, "part": 4, "title": "Bias, and when AI should not decide", "slug": "bias-and-when-ai-should-not-decide", "minutes": 10, "goal": "Spot where bias can creep into AI output and keep a person in charge of decisions that affect someone's job, health, money, home or legal rights."}, {"id": "l15", "n": 15, "part": 4, "title": "Copyright, ownership and saying AI helped", "slug": "copyright-ownership-and-saying-ai-helped", "minutes": 10, "goal": "Understand the general position on who owns AI-assisted work, and know when and how to say that AI helped."}, {"id": "l16", "n": 16, "part": 4, "title": "Following your employer's rules", "slug": "following-your-employer-s-rules", "minutes": 10, "goal": "Use a one-page checklist based on the NIST AI Risk Management Framework to plan, check and own any AI use at work."}, {"id": "l17", "n": 17, "part": 5, "title": "Connectors: let AI read your mail, files and calendar", "slug": "connectors-let-ai-read-your-mail-files-and-calendar", "minutes": 10, "goal": "Switch on one connector in your AI app, keep it read-only, and keep approval on for anything that sends, deletes or pays."}, {"id": "l18", "n": 18, "part": 5, "title": "Skills: teach AI a task once", "slug": "skills-teach-ai-a-task-once", "minutes": 10, "goal": "Write a skill file for a task you repeat, so you don't have to explain it every time."}, {"id": "l19", "n": 19, "part": 5, "title": "Plugins and agents: when to keep a human in the loop", "slug": "plugins-and-agents-when-to-keep-a-human-in-the-loop", "minutes": 10, "goal": "Decide which steps an agent may run alone, which need your OK, and which it must never do."}, {"id": "l20", "n": 20, "part": 5, "title": "Final lesson: build one workflow from start to finish", "slug": "final-lesson-build-one-workflow-from-start-to-finish", "minutes": 12, "goal": "Build one real workflow, a brief before each of this week's meetings, and check it with the 4Ds."}], "lesson": {"id": "l08", "part": 2, "title": "Iterating", "minutes": 10, "goal": "Fix a weak answer with follow-up prompts instead of starting again.", "blocks": [{"type": "text", "md": "Treat the first answer as a draft. The chat remembers what came before (up to a point), so you don't need to repeat your whole brief. Add one instruction at a time and steer.\n\nGovTech Singapore's prompt playbook makes the same point: you don't have to write the perfect prompt up front. In its example, a trip plan gets closer to what the traveller wants with each follow-up, such as asking for an alternative to a place already visited."}, {"type": "stepper", "intro": "Six follow-ups that fix most weak answers. Copy the one you need.", "steps": [{"title": "Say exactly what is wrong", "md": "'Make it better' gives the AI nothing to work with. Name the problem and say what to keep.", "prompt": "This is close, but [what is wrong: too long / too formal / misses the budget]. Keep [what works] and fix only that."}, {"title": "Ask it to critique itself", "md": "The AI is often better at spotting weaknesses when you ask it to review as a named expert.", "prompt": "Review your last answer as a strict [expert, e.g. finance manager] would. List the 3 biggest weaknesses, then give an improved version that fixes them."}, {"title": "Ask for options", "md": "Different approaches show you what is possible, and you can choose.", "prompt": "Give me 3 different versions, each with a different approach: [e.g. short and direct / warm and detailed / bullet points]. Label each one."}, {"title": "Combine the best parts", "md": "Pick what you like from each version and ask for one clean result.", "prompt": "Take the opening of version 2, the list from version 1 and the closing line of version 3. Combine them into one version and smooth the joins."}, {"title": "Change the audience", "md": "The same facts often need to reach a different reader.", "prompt": "Rewrite this for [new reader, e.g. new joiners / my CFO / a 12-year-old], keeping the facts the same. Adjust the words, length and detail to suit them."}, {"title": "Know when to start fresh", "md": "If a long chat starts mixing up details or repeating a mistake, carry the best version into a new chat.", "prompt": "Summarise this chat as one clean brief I can paste into a new chat: the goal, the facts, the decisions we made and the best version so far."}]}, {"type": "examples", "everyday": "Gift ideas came back generic. Follow up: 'These are generic. My sister loves trekking and hates clutter. Try again, under ₹2,000.'", "office": "A project update reads flat. Follow up: 'Critique this as my director would, then fix it. Keep it under 120 words.'", "tech": "A function works for the happy path. Follow up: 'List the edge cases this misses, then rewrite it to handle them, with tests.'"}, {"type": "prompt", "label": "Find what is missing", "text": "Before I use this, what questions would a careful reader still have after reading it? List them, then revise the answer to cover the 3 most important ones."}, {"type": "note", "md": "Make one change per follow-up. If you ask for five changes at once, you can't tell which one helped. And keep checking facts: a polished answer can still be wrong."}], "quiz": [{"q": "The first answer is good but too long and too formal. What is the best next step?", "options": ["Start a new chat and type the request again", "Reply: 'Keep the content, cut it to 100 words and make it friendlier'", "Accept it, because AI answers can't be changed"], "answer": 1, "why": "A specific follow-up keeps what works and fixes only the problem. Starting again throws away the good parts."}, {"q": "Why ask for three versions with different approaches?", "options": ["To compare them and pick or combine the best parts", "Because the first version is always wrong", "To use fewer messages"], "answer": 0, "why": "Options show you what is possible. You can then pick one or combine the best parts of each."}, {"q": "When is a fresh chat the better move?", "options": ["After every follow-up", "When a long chat starts mixing up details or repeating a mistake", "Never, because chats remember everything forever"], "answer": 1, "why": "Chats remember earlier messages only up to a point. When a long chat drifts, carry a clean brief and the best version into a new one."}], "sources": [{"title": "Prompt Engineering Playbook (Beta v3), GovTech Data Science & AI Division", "url": "https://www.developer.tech.gov.sg/products/collections/data-science-and-artificial-intelligence/playbooks/prompt-engineering-playbook-beta-v3.pdf"}, {"title": "Prompting best practices (Claude docs)", "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"}], "n": 8, "slug": "iterating"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Iterating", "description": "Fix a weak answer with follow-up prompts instead of starting again.", "url": "https://rolegig.com/ai-course/iterating/", "isPartOf": {"@id": "https://rolegig.com/ai-course/#course"}, "learningResourceType": "Lesson", "isAccessibleForFree": true, "timeRequired": "PT10M", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learn AI", "item": "https://rolegig.com/learn/"}, {"@type": "ListItem", "position": 2, "name": "AI at Work", "item": "https://rolegig.com/ai-course/"}, {"@type": "ListItem", "position": 3, "name": "Iterating", "item": "https://rolegig.com/ai-course/iterating/"}]}]}</script>
+<script src="../course.js" defer></script>
+
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fl"><a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B6E4F"/><g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 47V18h11.5a9.5 9.5 0 0 1 0 19H22"/><path d="M33 37l9 10"/></g><circle cx="50" cy="14.5" r="4.5" fill="#9BE3C3"/></svg><span>Role<b>Gig</b></span></a><p>Weekly job lists by role, put together by <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">Udaay Alney</a>.</p>
+<p class="fnav"><a href="../../about/">About</a><i>·</i><a href="../../privacy/">Privacy</a><i>·</i><a href="../../learn/">Learn AI</a><i>·</i><a href="../../ai-tools/">AI Toolkit</a></p></div>
+<div class="fr"><p>If you are hiring, send the role on <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">LinkedIn</a> or to <a href="mailto:hello@rolegig.com">hello@rolegig.com</a> and I'll add it.</p>
+<p>Your email address is kept with Kit, the service that sends the list, and is used for nothing else.</p></div>
+</div></footer>
+</body>
+</html>

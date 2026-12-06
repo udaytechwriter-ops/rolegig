@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI at Work: a free interactive AI course in 20 lessons | RoleGig</title>
+<meta name="description" content="A free AI course in 20 short, interactive lessons: prompt frameworks like RTCROS and CO-STAR, spotting hallucinations with SIFT, responsible use, and AI connectors, skills and agents. No sign-up.">
+<link rel="canonical" href="https://rolegig.com/ai-course/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B6E4F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoleGig">
+<meta property="og:title" content="AI at Work: a free interactive AI course in 20 lessons | RoleGig">
+<meta property="og:description" content="A free AI course in 20 short, interactive lessons: prompt frameworks like RTCROS and CO-STAR, spotting hallucinations with SIFT, responsible use, and AI connectors, skills and agents. No sign-up.">
+<meta property="og:url" content="https://rolegig.com/ai-course/">
+<meta property="og:image" content="https://rolegig.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoleGig: weekly job lists by role">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@500;600&display=swap">
+<link rel="stylesheet" href="../styles.css?v=42511527">
+<style>.c-kick{font:500 13px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.c-h2s{font-size:24px}
+.c-fine{font-size:13.5px;color:var(--muted);margin-top:16px}
+.c-link{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.c-intro{color:var(--body)}
+.c-mast h1{max-width:22ch}
+.c-start{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;margin-top:28px}
+.c-audpick{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:15px;color:var(--muted)}
+[role=tablist]{display:flex;gap:4px;flex-wrap:wrap}
+[role=tab]{font:500 15px var(--sans);color:var(--body);background:none;border:0;border-bottom:2px solid transparent;padding:8px 6px;min-height:40px;cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+[role=tab]:hover{color:var(--ink)}
+/* dashboard */
+.c-dash{padding-bottom:40px}
+.c-dgrid{display:grid;grid-template-columns:150px minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:22px}
+.c-ring{position:relative;width:150px;height:150px}
+.c-ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.c-ring circle{fill:none;stroke:var(--line);stroke-width:10}
+.c-ring .c-ring-v{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1s ease}
+.c-ring p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.c-ring b{font:600 30px var(--serif);color:var(--ink)}
+.c-ring span{font-size:13px;color:var(--muted)}
+.c-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.c-stats div{border-top:1px solid var(--line);padding-top:10px}
+.c-stats dt{font-size:13.5px;color:var(--muted)}
+.c-stats dd{font:600 20px/1.3 var(--serif);color:var(--ink);margin-top:2px}
+.c-next{border-left:2px solid var(--accent);padding-left:20px}
+.c-next-t{font:600 21px/1.25 var(--serif);color:var(--ink);margin:6px 0 14px}
+/* course map */
+.c-map{border-top:1px solid var(--line)}
+.c-maph{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.c-filter{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:15px}
+.c-filter label{display:flex;align-items:center;gap:8px}
+.c-filter select,.c-filter input,.c-w select,.c-w input,.c-w textarea,.c-name input{font:400 16px var(--sans);color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:9px 12px;min-height:44px}
+.c-search input{width:min(320px,100%)}
+.c-search{flex:1 1 220px}
+.c-empty{margin-top:24px;color:var(--muted)}
+.c-part{margin-top:44px}
+.c-part-h{display:grid;grid-template-columns:76px minmax(0,1fr);gap:20px;align-items:start}
+.c-part-h h2{font-size:28px;margin-top:4px}
+.c-part-h p:not(.c-kick){margin-top:6px;color:var(--body)}
+.c-art{width:76px;height:72px;color:var(--accent)}
+.c-art path,.c-art circle{stroke-dasharray:100;stroke-dashoffset:0}
+.c-art.draw path,.c-art.draw circle{animation:c-draw 1.4s ease forwards}
+@keyframes c-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.c-pbar{height:3px;background:var(--line);margin-top:14px;max-width:320px;border-radius:2px;overflow:hidden}
+.c-pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .8s ease}
+.c-list{list-style:none;padding:0;margin:18px 0 0 96px;border-top:1px solid var(--line)}
+.c-list li{border-bottom:1px solid var(--line)}
+.c-list a{display:grid;grid-template-columns:36px minmax(0,1fr) auto 24px;gap:14px;align-items:baseline;padding:14px 0;text-decoration:none;color:var(--ink)}
+.c-list a:hover .c-t{text-decoration:underline}
+.c-n{font:500 14px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.c-t{font-weight:500}
+.c-t small{display:block;font-weight:400;font-size:14.5px;color:var(--muted);margin-top:2px}
+.c-m{font-size:14px;color:var(--muted);white-space:nowrap}
+.c-tick{width:20px;height:20px;border:1.5px solid #BFC8C3;border-radius:50%;align-self:center}
+.c-list li.done .c-tick{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--accent)}
+/* certificate */
+.c-name{display:grid;gap:6px;max-width:420px;margin-top:20px;font-size:15px}
+.c-certcard{margin:24px 0;max-width:720px;background:#fff;border:1px solid var(--line);outline:6px solid #fff;box-shadow:0 0 0 7px var(--line);padding:44px 48px;text-align:center}
+.c-cert-l{margin-top:12px}
+.c-cert-n{font:600 38px/1.2 var(--serif);color:var(--ink);margin-top:12px}
+/* lesson page */
+.c-read{position:sticky;top:60px;z-index:9;height:3px;background:transparent}
+.c-read i{display:block;height:3px;width:0;background:var(--accent)}
+.c-lesson{padding:36px 0 64px}
+.c-col{max-width:760px}
+.c-lh{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:20px;align-items:start;margin:16px 0 8px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.c-lh>div{grid-row:1;grid-column:1}
+.c-art-s{grid-column:2;width:64px;height:60px}
+.c-lh h1{font-size:40px;line-height:1.12;letter-spacing:-.5px;margin-top:8px}
+.c-goal{font-size:19px;margin-top:12px;color:var(--ink)}
+.c-text,.c-steps,.c-ex,.c-prompt,.c-note,.c-w,.c-quiz{margin-top:30px}
+.c-text p+p,.c-text p+ul,.c-text ul+p{margin-top:14px}
+.c-text ul,.c-note ul{padding-left:22px}
+.c-text li{margin-top:6px}
+.c-steps{padding-left:0;list-style:none;counter-reset:s}
+.c-steps li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line)}
+.c-steps li:last-child{border-bottom:1px solid var(--line)}
+.c-steps li::before{content:counter(s);position:absolute;left:0;top:10px;font:600 22px var(--serif);color:var(--accent)}
+.c-note{border-left:2px solid var(--accent);padding:2px 0 2px 18px;color:var(--ink)}
+.c-ex{border-top:1px solid var(--line);padding-top:12px}
+.c-ex-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.c-ex>p{margin-top:8px;font-size:17px;color:var(--ink)}
+.c-ex>p[hidden]{display:none}
+.c-prompt{margin-left:0;margin-right:0;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.c-prompt figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px 0 16px;font-size:14px;font-weight:500;color:var(--muted)}
+.c-prompt pre{margin:0;padding:10px 16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.6 var(--sans);color:var(--ink)}
+.c-prompt mark,.c-out mark{background:#E2EFE9;color:var(--accent-2);border-radius:3px;padding:0 2px}
+.c-copy,.c-b2{font:500 14.5px var(--sans);color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:7px 14px;min-height:38px;cursor:pointer}
+.c-copy:hover,.c-b2:hover{border-color:var(--ink)}
+.c-copy.ok{color:var(--accent);border-color:var(--accent)}
+.c-w{border-top:2px solid var(--ink);padding-top:16px}
+.c-w h3{font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.c-score{margin-top:12px;font-weight:500;color:var(--ink)}
+.c-why{font-size:15px;color:var(--body);margin-top:4px}
+.c-ok{color:var(--accent)}.c-no{color:#A3402B}
+/* sort */
+.c-sitems{list-style:none;padding:0;margin:14px 0 0}
+.c-sitems>li{padding:14px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.c-sitems>li:first-child{border-top:1px solid var(--line)}
+.c-sitems .c-st{font-weight:500;color:var(--ink)}
+.c-bins{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.c-bins button{font:400 14.5px var(--sans);color:var(--body);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:6px 12px;min-height:38px;cursor:pointer}
+.c-bins button[aria-pressed=true].right{background:var(--accent);border-color:var(--accent);color:#fff}
+.c-bins button[aria-pressed=true].wrong{background:#A3402B;border-color:#A3402B;color:#fff}
+.c-bins button.answer{border-color:var(--accent);color:var(--accent);font-weight:500}
+.c-sitems>li.got{animation:c-pop .4s ease}
+@keyframes c-pop{0%{background:#EEF5F1}100%{background:transparent}}
+/* spot */
+.c-spot{margin-top:14px;padding:18px 20px;background:var(--soft);border:1px solid var(--line);border-radius:10px;line-height:1.75}
+.c-spot button{font:inherit;color:var(--ink);background:none;border:0;padding:1px 2px;border-radius:3px;text-align:left;cursor:pointer;display:inline}
+.c-spot button:hover{background:#E8ECE9}
+.c-spot button[aria-pressed=true]{background:#F6E3C9;text-decoration:underline wavy #B87514;text-underline-offset:4px}
+.c-spot.checked button.bad{background:#F3D9D2;text-decoration:underline wavy #A3402B}
+.c-spot.checked button.miss{outline:2px dashed #A3402B}
+.c-spotwhy{margin-top:12px;padding-left:0;list-style:none}
+.c-spotwhy li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.c-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+/* builder */
+.c-bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:14px;align-items:start}
+.c-fields{display:grid;gap:14px}
+.c-fields label{display:grid;gap:4px;font-weight:500;font-size:15px;color:var(--ink)}
+.c-fields small{font-weight:400;color:var(--muted);font-size:13.5px}
+.c-fields textarea{min-height:64px;resize:vertical;font-size:16px;overflow:hidden}
+.c-out{position:sticky;top:84px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.c-out pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--sans);color:var(--ink);max-height:520px;overflow:auto}
+.c-meter{display:flex;gap:4px;margin-top:4px}
+.c-meter i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .25s}
+.c-meter i.on{background:var(--accent)}
+.c-outh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+/* compare */
+.c-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.c-cmp>div{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.c-cmp>div:last-child{border-color:var(--accent)}
+.c-cmp h4{margin:0 0 6px;font:600 14px var(--sans);color:var(--muted)}
+.c-cmp>div:last-child h4{color:var(--accent)}
+.c-cmp pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--sans);color:var(--ink)}
+.c-cmpnotes{margin-top:12px;padding-left:22px}
+.c-cmpnotes li{margin-top:4px}
+.c-cmptabs{display:none}
+/* stepper */
+.c-dots{display:flex;gap:6px;margin-top:14px}
+.c-dots button{flex:1;height:30px;font:500 13px var(--sans);color:var(--muted);background:none;border:0;border-bottom:3px solid var(--line);cursor:pointer;padding:0}
+.c-dots button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.c-dots button.seen{border-bottom-color:#9CC9B6}
+.c-stepbody{margin-top:16px;min-height:120px}
+.c-stepbody h4{font:600 22px var(--serif);color:var(--ink);margin:0}
+.c-stepbody p,.c-stepbody ul{margin-top:10px}
+.c-stepbody.in{animation:c-in .35s ease}
+@keyframes c-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+/* table */
+.c-tbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:15px}
+.c-tbar label{display:flex;gap:8px;align-items:center}
+.c-tw{overflow-x:auto;margin-top:12px}
+.c-tw table{width:100%;border-collapse:collapse;font-size:15px}
+.c-tw th{text-align:left;font-weight:600;color:var(--ink);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+.c-tw td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+/* checklist */
+.c-chk{list-style:none;padding:0;margin:12px 0 0}
+.c-chk label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.c-chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+.c-chk input:checked+span{color:var(--muted);text-decoration:line-through}
+/* quiz */
+.c-quiz{border-top:2px solid var(--ink);padding-top:18px;margin-top:48px}
+.c-quiz h2{font-size:26px}
+.c-q{margin-top:22px}
+.c-q p{font-weight:500;color:var(--ink)}
+.c-opts{display:grid;gap:8px;margin-top:10px}
+.c-opts button{font:400 16px var(--sans);text-align:left;color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:11px 14px;min-height:46px;cursor:pointer}
+.c-opts button:hover:not(:disabled){border-color:var(--ink)}
+.c-opts button:disabled{cursor:default}
+.c-opts button.right{border-color:var(--accent);background:#EEF5F1}
+.c-opts button.wrong{border-color:#A3402B;background:#FBEDEA}
+.c-done{margin-top:24px;padding:18px 20px;background:#EEF5F1;border-radius:10px;color:var(--ink)}
+.c-done b{font:600 20px var(--serif)}
+.c-src{margin-top:40px;font-size:15px}
+.c-src summary{cursor:pointer;font-weight:500;min-height:40px;display:flex;align-items:center}
+.c-src ul{padding-left:20px}
+.c-src li{margin-top:6px}
+.c-pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.c-pn a{text-decoration:none;color:var(--ink);font-weight:500}
+.c-pn a:hover{text-decoration:underline}
+.c-pn small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.c-nextl{text-align:right}
+@media (max-width:900px){
+.c-dgrid{grid-template-columns:120px minmax(0,1fr);gap:24px}
+.c-ring,.c-ring svg{width:120px;height:120px}
+.c-next{grid-column:1/-1}
+.c-list{margin-left:0}
+.c-bgrid,.c-cmp{grid-template-columns:minmax(0,1fr)}
+.c-out{order:-1;position:sticky;top:62px;z-index:5;box-shadow:0 6px 12px -8px rgba(23,32,28,.25)}
+.c-out{padding:10px 12px}
+.c-out pre{max-height:20vh;font-size:14px}
+.c-outh{flex-wrap:nowrap}
+.c-outh>span:last-child{display:flex;gap:6px;flex:none}
+.c-cnt{font-size:13px}
+.c-outh .c-b2,.c-outh .c-copy{padding:5px 10px;min-height:34px;font-size:13.5px}
+.c-lh h1{font-size:30px}
+}
+@media (max-width:640px){
+.c-lh{grid-template-columns:minmax(0,1fr)}
+.c-art-s{display:none}
+.c-lh h1{font-size:28px}
+.c-dgrid{grid-template-columns:minmax(0,1fr)}
+.c-ring{margin:0 auto}
+.c-part-h{grid-template-columns:52px minmax(0,1fr);gap:14px}
+.c-art{width:52px;height:50px}
+.c-list a{grid-template-columns:28px minmax(0,1fr) 22px}
+.c-m{display:none}
+.c-certcard{padding:28px 18px}
+.c-cert-n{font-size:28px}
+.c-cmptabs{display:flex}
+.c-cmp.one>div:not(.show){display:none}
+.c-tw thead{display:none}
+.c-tw tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+.c-tw td{display:block;border:0;padding:3px 0}
+.c-tw td::before{content:attr(data-h) ": ";font-weight:600;color:var(--ink)}
+.c-tw td:first-child{font:600 19px/1.3 var(--serif);color:var(--ink);padding-bottom:4px}
+.c-tw td:first-child::before{content:none}
+}
+@media (prefers-reduced-motion:reduce){.c-art.draw path,.c-art.draw circle,.c-stepbody.in,.c-sitems>li.got{animation:none}.c-ring .c-ring-v,.c-pbar i{transition:none}}
+@media print{
+body *{visibility:hidden}
+#cert-card,#cert-card *{visibility:visible}
+#cert-card{position:fixed;inset:40px;margin:0;max-width:none;box-shadow:none}
+}
+
+button.btn{font:500 16px var(--sans);border:0;cursor:pointer;line-height:1.6}
+.c-acts .c-b2{min-height:44px;padding:0 16px}
+.c-q .c-why{font-weight:400;color:var(--body)}
+.c-opts button.right::after{content:" ✓";color:var(--accent);font-weight:600}
+.c-opts button.wrong::after{content:" ✗";color:#A3402B;font-weight:600}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the list</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B6E4F"/><g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 47V18h11.5a9.5 9.5 0 0 1 0 19H22"/><path d="M33 37l9 10"/></g><circle cx="50" cy="14.5" r="4.5" fill="#9BE3C3"/></svg><span>Role<b>Gig</b></span></a>
+<nav aria-label="Site"><a class="opt3" href="../#editions">Editions</a><a class="opt" href="../#archive">Archive</a><a class="opt" href="../#plus">Plus</a><a href="../learn/"><span class="opt">Free </span>AI courses</a><a class="opt2" href="../ai-tools/">AI Toolkit</a><a class="cta" href="../#subscribe">Subscribe</a></nav>
+</div></header>
+<main id="main">
+<nav class="lnav" aria-label="Learn AI"><div class="wrap"><a href="../learn/">Overview</a><a href="../ai-course/" aria-current="page">AI at Work course</a><a href="../ai-tools/">AI Toolkit</a><a href="../ai-courses/">Course Atlas</a></div></nav>
+<section class="mast c-mast"><div class="wrap">
+<p class="crumb"><a href="../">RoleGig</a><i>/</i><a href="../learn/">Learn AI</a><i>/</i>AI at Work</p>
+<h1>AI at Work: a free course in 20 short lessons</h1>
+<p class="lede">Learn to ask AI well, catch it when it makes things up, use it responsibly, and let it finish real
+work in your own tools. Every lesson has something to try, a short quiz and a prompt to keep. About 3
+hours in all. No sign-up.</p>
+<div class="c-start"><a class="btn" id="c-go" href="what-ai-is-good-at-and-where-it-fails/">Start lesson 1</a>
+<div class="c-audpick"><span>Examples for</span><div role="tablist" aria-label="Examples for">
+<button type="button" role="tab" data-aud="everyday">Everyday</button><button type="button" role="tab" data-aud="office">Office work</button><button type="button" role="tab" data-aud="tech">Tech work</button></div></div></div>
+</div></section>
+<section class="sec c-dash" id="progress" aria-labelledby="dash-h"><div class="wrap">
+<h2 id="dash-h" class="c-h2s">Your progress</h2>
+<div class="c-dgrid">
+<div class="c-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="c-ring-v" cx="60" cy="60" r="52"/></svg><p><b id="d-pct">0%</b><span>complete</span></p></div>
+<dl class="c-stats"><div><dt>Lessons done</dt><dd id="d-done">0 of 20</dd></div>
+<div><dt>Quiz answers right</dt><dd id="d-quiz">Not started</dd></div>
+<div><dt>Days you studied</dt><dd id="d-days">0</dd></div>
+<div><dt>Time left</dt><dd id="d-left">About 202 min</dd></div></dl>
+<div class="c-next"><p class="c-kick" id="d-nextk">Up next</p><p class="c-next-t" id="d-next"></p><p><a class="btn" id="d-nextb" href="what-ai-is-good-at-and-where-it-fails/">Start</a></p></div>
+</div>
+<p class="c-fine">Progress is kept in this browser only. Nothing is sent anywhere. <button type="button" class="c-link" id="d-reset">Reset progress</button></p>
+</div></section>
+<section class="sec c-map" id="lessons"><div class="wrap">
+<div class="c-maph"><h2>All lessons</h2>
+<div class="c-filter"><label>Show <select id="c-show"><option value="all">All lessons</option><option value="todo">Not done yet</option><option value="done">Done</option></select></label>
+<label class="c-search"><span class="sr">Search lessons</span><input type="search" id="c-q" placeholder="Search lessons, eg SIFT, bias, skills"></label></div></div>
+<p class="c-empty" id="c-none" hidden>No lessons match.</p>
+<section class="c-part" id="part-1" data-part="1"><div class="c-part-h"><svg class="c-art" viewBox="0 0 110 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="100" d="M60 18a26 26 0 0 0-15 47v9h30v-9a26 26 0 0 0-15-47z"/><path pathLength="100" d="M48 84h24M51 92h18"/><path pathLength="100" d="M52 50l8-10 8 10M60 40v24"/></svg><div><p class="c-kick">Part 1</p><h2>Foundations</h2><p>What AI is, which tool to use, and what to keep out of it.</p><p class="c-pbar"><i></i></p></div></div><ol class="c-list"><li data-id="l01"><a href="what-ai-is-good-at-and-where-it-fails/"><span class="c-n">01</span><span class="c-t">What AI is good at, and where it fails<small>Explain in one sentence why a fluent, confident AI answer can still be wrong, and spot the usual kinds of error.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l02"><a href="choosing-a-tool/"><span class="c-n">02</span><span class="c-t">Choosing a tool<small>Pick one AI assistant, know what its free plan gives you, and set it up with your own instructions and privacy choice.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l03"><a href="what-never-to-paste-in/"><span class="c-n">03</span><span class="c-t">What never to paste in<small>Sort any text into green, amber or red before you paste it, and strip out what should not go in.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l04"><a href="deciding-what-to-hand-to-ai/"><span class="c-n">04</span><span class="c-t">Deciding what to hand to AI<small>Decide, for any task, whether to hand it to AI, work on it together, or keep it yourself.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li></ol></section><section class="c-part" id="part-2" data-part="2"><div class="c-part-h"><svg class="c-art" viewBox="0 0 110 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="100" d="M18 24h70a8 8 0 0 1 8 8v34a8 8 0 0 1-8 8H48l-16 14V74H18a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8z"/><path pathLength="100" d="M26 40h46M26 50h56M26 60h30"/></svg><div><p class="c-kick">Part 2</p><h2>Asking well</h2><p>Prompt frameworks that get a useful answer the first time.</p><p class="c-pbar"><i></i></p></div></div><ol class="c-list"><li data-id="l05"><a href="the-anatomy-of-a-good-prompt/"><span class="c-n">05</span><span class="c-t">The anatomy of a good prompt<small>Write a six-part prompt (RTCROS) that gets a useful answer on the first try more often.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l06"><a href="other-prompt-frameworks-and-when-each-fits/"><span class="c-n">06</span><span class="c-t">Other prompt frameworks and when each fits<small>Pick the framework that fits the job, and write a CO-STAR prompt for anything aimed at a reader.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l07"><a href="giving-examples-and-your-own-material/"><span class="c-n">07</span><span class="c-t">Giving examples and your own material<small>Show the AI what good looks like with examples, and keep it inside your own documents.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l08"><a href="iterating/"><span class="c-n">08</span><span class="c-t">Iterating<small>Fix a weak answer with follow-up prompts instead of starting again.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l09"><a href="projects-custom-instructions-and-memory/"><span class="c-n">09</span><span class="c-t">Projects, custom instructions and memory<small>Set up your AI tool once so it knows you and your work, and stop repeating yourself.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li></ol></section><section class="c-part" id="part-3" data-part="3"><div class="c-part-h"><svg class="c-art" viewBox="0 0 110 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="100" cx="50" cy="48" r="26"/><path pathLength="100" d="M69 67l24 24"/><path pathLength="100" d="M38 48l9 9 16-18"/></svg><div><p class="c-kick">Part 3</p><h2>Getting accurate answers</h2><p>Why AI makes things up, and how to catch it.</p><p class="c-pbar"><i></i></p></div></div><ol class="c-list"><li data-id="l10"><a href="why-ai-makes-things-up/"><span class="c-n">10</span><span class="c-t">Why AI makes things up<small>Explain why AI tools invent facts, and spot the parts of an answer most likely to be made up.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l11"><a href="prompts-that-reduce-errors/"><span class="c-n">11</span><span class="c-t">Prompts that reduce errors<small>Write prompts that keep the AI close to your sources, and run a Chain-of-Verification check on an important answer.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l12"><a href="checking-an-answer-before-you-use-it/"><span class="c-n">12</span><span class="c-t">Checking an answer before you use it<small>Use the SIFT method and a five-point checklist to check an AI answer before you repeat, send or act on it.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l13"><a href="research-with-ai-search-tools/"><span class="c-n">13</span><span class="c-t">Research with AI search tools<small>Read the citations in an AI search answer and catch a claim its source does not support.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li></ol></section><section class="c-part" id="part-4" data-part="4"><div class="c-part-h"><svg class="c-art" viewBox="0 0 110 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="100" d="M60 14l36 14v24c0 24-16 38-36 46C40 90 24 76 24 52V28z"/><path pathLength="100" d="M44 54l11 11 22-24"/></svg><div><p class="c-kick">Part 4</p><h2>Using AI responsibly</h2><p>Bias, copyright, honesty and your employer&#x27;s rules.</p><p class="c-pbar"><i></i></p></div></div><ol class="c-list"><li data-id="l14"><a href="bias-and-when-ai-should-not-decide/"><span class="c-n">14</span><span class="c-t">Bias, and when AI should not decide<small>Spot where bias can creep into AI output and keep a person in charge of decisions that affect someone&#x27;s job, health, money, home or legal rights.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l15"><a href="copyright-ownership-and-saying-ai-helped/"><span class="c-n">15</span><span class="c-t">Copyright, ownership and saying AI helped<small>Understand the general position on who owns AI-assisted work, and know when and how to say that AI helped.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l16"><a href="following-your-employer-s-rules/"><span class="c-n">16</span><span class="c-t">Following your employer&#x27;s rules<small>Use a one-page checklist based on the NIST AI Risk Management Framework to plan, check and own any AI use at work.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li></ol></section><section class="c-part" id="part-5" data-part="5"><div class="c-part-h"><svg class="c-art" viewBox="0 0 110 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="100" cx="42" cy="56" r="16"/><path pathLength="100" d="M42 30v8M42 74v8M16 56h8M60 56h8M24 38l6 6M54 68l6 6M24 74l6-6M54 44l6-6"/><path pathLength="100" d="M78 20l14 14-22 22-14-14z"/><path pathLength="100" d="M84 40l10 10"/></svg><div><p class="c-kick">Part 5</p><h2>Letting AI do the work</h2><p>Connectors, skills, plugins and agents, safely.</p><p class="c-pbar"><i></i></p></div></div><ol class="c-list"><li data-id="l17"><a href="connectors-let-ai-read-your-mail-files-and-calendar/"><span class="c-n">17</span><span class="c-t">Connectors: let AI read your mail, files and calendar<small>Switch on one connector in your AI app, keep it read-only, and keep approval on for anything that sends, deletes or pays.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l18"><a href="skills-teach-ai-a-task-once/"><span class="c-n">18</span><span class="c-t">Skills: teach AI a task once<small>Write a skill file for a task you repeat, so you don&#x27;t have to explain it every time.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l19"><a href="plugins-and-agents-when-to-keep-a-human-in-the-loop/"><span class="c-n">19</span><span class="c-t">Plugins and agents: when to keep a human in the loop<small>Decide which steps an agent may run alone, which need your OK, and which it must never do.</small></span><span class="c-m">10 min</span><span class="c-tick" aria-hidden="true"></span></a></li><li data-id="l20"><a href="final-lesson-build-one-workflow-from-start-to-finish/"><span class="c-n">20</span><span class="c-t">Final lesson: build one workflow from start to finish<small>Build one real workflow, a brief before each of this week&#x27;s meetings, and check it with the 4Ds.</small></span><span class="c-m">12 min</span><span class="c-tick" aria-hidden="true"></span></a></li></ol></section>
+</div></section>
+<section class="sec alt c-cert" id="certificate"><div class="wrap">
+<h2>Certificate of completion</h2>
+<p class="sub" id="cert-lock">Finish all 20 lessons and their quizzes, and your certificate appears here to print or save as a PDF.</p>
+<div id="cert-open" hidden><label class="c-name">Name to show on the certificate <input id="cert-name" maxlength="60" autocomplete="name"></label>
+<div class="c-certcard" id="cert-card"><p class="c-kick">RoleGig · AI at Work</p><p class="c-cert-l">This is to record that</p>
+<p class="c-cert-n" id="cert-n">Your name</p><p class="c-cert-l">completed all 20 lessons of the free course <b>AI at Work</b>, including the quizzes,
+on <span id="cert-d"></span>.</p><p class="c-fine">Self-paced and self-reported. rolegig.com/ai-course/</p></div>
+<p><button type="button" class="btn" id="cert-print">Print or save as PDF</button></p></div>
+</div></section>
+<script type="application/json" id="c-data">{"lessons": [{"id": "l01", "n": 1, "part": 1, "title": "What AI is good at, and where it fails", "slug": "what-ai-is-good-at-and-where-it-fails", "minutes": 10, "goal": "Explain in one sentence why a fluent, confident AI answer can still be wrong, and spot the usual kinds of error."}, {"id": "l02", "n": 2, "part": 1, "title": "Choosing a tool", "slug": "choosing-a-tool", "minutes": 10, "goal": "Pick one AI assistant, know what its free plan gives you, and set it up with your own instructions and privacy choice."}, {"id": "l03", "n": 3, "part": 1, "title": "What never to paste in", "slug": "what-never-to-paste-in", "minutes": 10, "goal": "Sort any text into green, amber or red before you paste it, and strip out what should not go in."}, {"id": "l04", "n": 4, "part": 1, "title": "Deciding what to hand to AI", "slug": "deciding-what-to-hand-to-ai", "minutes": 10, "goal": "Decide, for any task, whether to hand it to AI, work on it together, or keep it yourself."}, {"id": "l05", "n": 5, "part": 2, "title": "The anatomy of a good prompt", "slug": "the-anatomy-of-a-good-prompt", "minutes": 10, "goal": "Write a six-part prompt (RTCROS) that gets a useful answer on the first try more often."}, {"id": "l06", "n": 6, "part": 2, "title": "Other prompt frameworks and when each fits", "slug": "other-prompt-frameworks-and-when-each-fits", "minutes": 10, "goal": "Pick the framework that fits the job, and write a CO-STAR prompt for anything aimed at a reader."}, {"id": "l07", "n": 7, "part": 2, "title": "Giving examples and your own material", "slug": "giving-examples-and-your-own-material", "minutes": 10, "goal": "Show the AI what good looks like with examples, and keep it inside your own documents."}, {"id": "l08", "n": 8, "part": 2, "title": "Iterating", "slug": "iterating", "minutes": 10, "goal": "Fix a weak answer with follow-up prompts instead of starting again."}, {"id": "l09", "n": 9, "part": 2, "title": "Projects, custom instructions and memory", "slug": "projects-custom-instructions-and-memory", "minutes": 10, "goal": "Set up your AI tool once so it knows you and your work, and stop repeating yourself."}, {"id": "l10", "n": 10, "part": 3, "title": "Why AI makes things up", "slug": "why-ai-makes-things-up", "minutes": 10, "goal": "Explain why AI tools invent facts, and spot the parts of an answer most likely to be made up."}, {"id": "l11", "n": 11, "part": 3, "title": "Prompts that reduce errors", "slug": "prompts-that-reduce-errors", "minutes": 10, "goal": "Write prompts that keep the AI close to your sources, and run a Chain-of-Verification check on an important answer."}, {"id": "l12", "n": 12, "part": 3, "title": "Checking an answer before you use it", "slug": "checking-an-answer-before-you-use-it", "minutes": 10, "goal": "Use the SIFT method and a five-point checklist to check an AI answer before you repeat, send or act on it."}, {"id": "l13", "n": 13, "part": 3, "title": "Research with AI search tools", "slug": "research-with-ai-search-tools", "minutes": 10, "goal": "Read the citations in an AI search answer and catch a claim its source does not support."}, {"id": "l14", "n": 14, "part": 4, "title": "Bias, and when AI should not decide", "slug": "bias-and-when-ai-should-not-decide", "minutes": 10, "goal": "Spot where bias can creep into AI output and keep a person in charge of decisions that affect someone's job, health, money, home or legal rights."}, {"id": "l15", "n": 15, "part": 4, "title": "Copyright, ownership and saying AI helped", "slug": "copyright-ownership-and-saying-ai-helped", "minutes": 10, "goal": "Understand the general position on who owns AI-assisted work, and know when and how to say that AI helped."}, {"id": "l16", "n": 16, "part": 4, "title": "Following your employer's rules", "slug": "following-your-employer-s-rules", "minutes": 10, "goal": "Use a one-page checklist based on the NIST AI Risk Management Framework to plan, check and own any AI use at work."}, {"id": "l17", "n": 17, "part": 5, "title": "Connectors: let AI read your mail, files and calendar", "slug": "connectors-let-ai-read-your-mail-files-and-calendar", "minutes": 10, "goal": "Switch on one connector in your AI app, keep it read-only, and keep approval on for anything that sends, deletes or pays."}, {"id": "l18", "n": 18, "part": 5, "title": "Skills: teach AI a task once", "slug": "skills-teach-ai-a-task-once", "minutes": 10, "goal": "Write a skill file for a task you repeat, so you don't have to explain it every time."}, {"id": "l19", "n": 19, "part": 5, "title": "Plugins and agents: when to keep a human in the loop", "slug": "plugins-and-agents-when-to-keep-a-human-in-the-loop", "minutes": 10, "goal": "Decide which steps an agent may run alone, which need your OK, and which it must never do."}, {"id": "l20", "n": 20, "part": 5, "title": "Final lesson: build one workflow from start to finish", "slug": "final-lesson-build-one-workflow-from-start-to-finish", "minutes": 12, "goal": "Build one real workflow, a brief before each of this week's meetings, and check it with the 4Ds."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "@id": "https://rolegig.com/ai-course/#course", "name": "AI at Work", "description": "A free, interactive course in 20 short lessons on using AI at work: prompt frameworks, checking answers, responsible use, connectors, skills and agents.", "url": "https://rolegig.com/ai-course/", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "RoleGig", "url": "https://rolegig.com/"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT202M"}, "syllabusSections": [{"@type": "Syllabus", "name": "Part 1: Foundations", "description": "What AI is, which tool to use, and what to keep out of it."}, {"@type": "Syllabus", "name": "Part 2: Asking well", "description": "Prompt frameworks that get a useful answer the first time."}, {"@type": "Syllabus", "name": "Part 3: Getting accurate answers", "description": "Why AI makes things up, and how to catch it."}, {"@type": "Syllabus", "name": "Part 4: Using AI responsibly", "description": "Bias, copyright, honesty and your employer's rules."}, {"@type": "Syllabus", "name": "Part 5: Letting AI do the work", "description": "Connectors, skills, plugins and agents, safely."}]}</script>
+<script src="course.js" defer></script>
+
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fl"><a class="mark" href="../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B6E4F"/><g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 47V18h11.5a9.5 9.5 0 0 1 0 19H22"/><path d="M33 37l9 10"/></g><circle cx="50" cy="14.5" r="4.5" fill="#9BE3C3"/></svg><span>Role<b>Gig</b></span></a><p>Weekly job lists by role, put together by <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">Udaay Alney</a>.</p>
+<p class="fnav"><a href="../about/">About</a><i>·</i><a href="../privacy/">Privacy</a><i>·</i><a href="../learn/">Learn AI</a><i>·</i><a href="../ai-tools/">AI Toolkit</a></p></div>
+<div class="fr"><p>If you are hiring, send the role on <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">LinkedIn</a> or to <a href="mailto:hello@rolegig.com">hello@rolegig.com</a> and I'll add it.</p>
+<p>Your email address is kept with Kit, the service that sends the list, and is used for nothing else.</p></div>
+</div></footer>
+</body>
+</html>

@@ -22,14 +22,37 @@ RoleGig is put together by Udaay Alney and comes out every Monday. Each list is 
 
 ## Free AI courses
 
+- [Learn AI](https://rolegig.com/learn/): the three free resources below, in the order to take them.
 - [AI Course Atlas](https://rolegig.com/ai-courses/): free AI courses from universities and AI companies, newest first.
-- [AI in Ten Days](https://rolegig.com/ai-in-ten-days/): a free ten-lesson AI course, ten minutes a day.
-- [AI Toolkit](https://rolegig.com/ai-tools/): six lessons on skills, plugins and MCP connectors, plus a library of AI repos on GitHub sorted by task and stars.
+- [AI at Work](https://rolegig.com/ai-course/): a free interactive AI course: prompt frameworks, hallucinations, responsible use, connectors, skills and agents.
+- [AI Toolkit](https://rolegig.com/ai-tools/): prompt and checking frameworks as templates to copy, plus a library of AI repos on GitHub sorted by task and stars.
+
+## AI at Work: the lessons
+
+- [Lesson 1: What AI is good at, and where it fails](https://rolegig.com/ai-course/what-ai-is-good-at-and-where-it-fails/): Explain in one sentence why a fluent, confident AI answer can still be wrong, and spot the usual kinds of error.
+- [Lesson 2: Choosing a tool](https://rolegig.com/ai-course/choosing-a-tool/): Pick one AI assistant, know what its free plan gives you, and set it up with your own instructions and privacy choice.
+- [Lesson 3: What never to paste in](https://rolegig.com/ai-course/what-never-to-paste-in/): Sort any text into green, amber or red before you paste it, and strip out what should not go in.
+- [Lesson 4: Deciding what to hand to AI](https://rolegig.com/ai-course/deciding-what-to-hand-to-ai/): Decide, for any task, whether to hand it to AI, work on it together, or keep it yourself.
+- [Lesson 5: The anatomy of a good prompt](https://rolegig.com/ai-course/the-anatomy-of-a-good-prompt/): Write a six-part prompt (RTCROS) that gets a useful answer on the first try more often.
+- [Lesson 6: Other prompt frameworks and when each fits](https://rolegig.com/ai-course/other-prompt-frameworks-and-when-each-fits/): Pick the framework that fits the job, and write a CO-STAR prompt for anything aimed at a reader.
+- [Lesson 7: Giving examples and your own material](https://rolegig.com/ai-course/giving-examples-and-your-own-material/): Show the AI what good looks like with examples, and keep it inside your own documents.
+- [Lesson 8: Iterating](https://rolegig.com/ai-course/iterating/): Fix a weak answer with follow-up prompts instead of starting again.
+- [Lesson 9: Projects, custom instructions and memory](https://rolegig.com/ai-course/projects-custom-instructions-and-memory/): Set up your AI tool once so it knows you and your work, and stop repeating yourself.
+- [Lesson 10: Why AI makes things up](https://rolegig.com/ai-course/why-ai-makes-things-up/): Explain why AI tools invent facts, and spot the parts of an answer most likely to be made up.
+- [Lesson 11: Prompts that reduce errors](https://rolegig.com/ai-course/prompts-that-reduce-errors/): Write prompts that keep the AI close to your sources, and run a Chain-of-Verification check on an important answer.
+- [Lesson 12: Checking an answer before you use it](https://rolegig.com/ai-course/checking-an-answer-before-you-use-it/): Use the SIFT method and a five-point checklist to check an AI answer before you repeat, send or act on it.
+- [Lesson 13: Research with AI search tools](https://rolegig.com/ai-course/research-with-ai-search-tools/): Read the citations in an AI search answer and catch a claim its source does not support.
+- [Lesson 14: Bias, and when AI should not decide](https://rolegig.com/ai-course/bias-and-when-ai-should-not-decide/): Spot where bias can creep into AI output and keep a person in charge of decisions that affect someone's job, health, money, home or legal rights.
+- [Lesson 15: Copyright, ownership and saying AI helped](https://rolegig.com/ai-course/copyright-ownership-and-saying-ai-helped/): Understand the general position on who owns AI-assisted work, and know when and how to say that AI helped.
+- [Lesson 16: Following your employer's rules](https://rolegig.com/ai-course/following-your-employer-s-rules/): Use a one-page checklist based on the NIST AI Risk Management Framework to plan, check and own any AI use at work.
+- [Lesson 17: Connectors: let AI read your mail, files and calendar](https://rolegig.com/ai-course/connectors-let-ai-read-your-mail-files-and-calendar/): Switch on one connector in your AI app, keep it read-only, and keep approval on for anything that sends, deletes or pays.
+- [Lesson 18: Skills: teach AI a task once](https://rolegig.com/ai-course/skills-teach-ai-a-task-once/): Write a skill file for a task you repeat, so you don't have to explain it every time.
+- [Lesson 19: Plugins and agents: when to keep a human in the loop](https://rolegig.com/ai-course/plugins-and-agents-when-to-keep-a-human-in-the-loop/): Decide which steps an agent may run alone, which need your OK, and which it must never do.
+- [Lesson 20: Final lesson: build one workflow from start to finish](https://rolegig.com/ai-course/final-lesson-build-one-workflow-from-start-to-finish/): Build one real workflow, a brief before each of this week's meetings, and check it with the 4Ds.
 
 ## Cost
 
 - Free: the weekly list by email, and every earlier issue on the site.
 - Plus, $5, from 1 December 2026: the newest list on the day it comes out.
-- Resume help: a review with written notes is $9, a full rewrite is $39.
 
 Contact: hello@rolegig.com

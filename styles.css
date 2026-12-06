@@ -186,6 +186,24 @@ text-decoration:none;padding:6px 10px 6px 12px;border-left:2px solid var(--line)
 .foot .fl p{margin-top:10px;max-width:34ch}
 .foot .fr p+p{margin-top:8px}
 
+.cols3.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lnav{border-bottom:1px solid var(--line);background:#fff}
+.lnav .wrap{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+.lnav .wrap::-webkit-scrollbar{display:none}
+.lnav a{flex:none;padding:13px 0 11px;font-size:15px;color:var(--body);text-decoration:none;border-bottom:2px solid transparent}
+.lnav a:hover{color:var(--ink)}
+.lnav a[aria-current=page]{color:var(--ink);font-weight:500;border-bottom-color:var(--accent)}
+.lprog{margin-top:20px;font-size:16px;color:var(--ink)}
+.lsteps{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.lsteps>li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 20px;padding:30px 0 32px;border-bottom:1px solid var(--line)}
+.lsteps .n{font:500 40px/1 var(--serif);color:var(--accent)}
+.lsteps h2{font-size:28px;line-height:1.2}
+.lsteps h2 a{color:var(--ink);text-decoration:none}
+.lsteps h2 a:hover{text-decoration:underline}
+.lsteps p{margin-top:10px;max-width:64ch}
+.lsteps p:last-child{margin-top:16px}
+.lmeta{font-size:14.5px;color:var(--muted)}
+.cols3 h3 a{color:var(--ink)}
 @media (max-width:1040px){
 .issue{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
 .side{top:60px;z-index:8;margin:0 -24px;padding:8px 24px 10px;background:#fff;border-bottom:1px solid var(--line)}
@@ -206,7 +224,7 @@ background:linear-gradient(to right,rgba(255,255,255,0),#fff 70%)}
 .ihead h1{font-size:28px;max-width:none}
 .sec{padding:44px 0 48px}
 .sec h2,.part h2{font-size:26px}
-.eds2,.eds3,.cols3,.cols2,.foot .wrap{grid-template-columns:minmax(0,1fr)}
+.eds2,.eds3,.cols3,.cols3.two,.cols2,.foot .wrap{grid-template-columns:minmax(0,1fr)}
 .cols3{gap:28px}
 .index{grid-template-columns:1fr;gap:18px;margin-top:26px}
 .ix{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
@@ -216,11 +234,16 @@ background:linear-gradient(to right,rgba(255,255,255,0),#fff 70%)}
 @media (max-width:640px){
 body{font-size:16px}
 .top nav{gap:14px}
-.top nav .opt{display:none}
+.top nav .opt,.top nav .opt2{display:none}
+.lsteps>li{grid-template-columns:40px minmax(0,1fr);gap:0 12px}
+.lsteps .n{font-size:30px}
 .signup .formkit-fields{flex-direction:column}
 .signup input{flex:none;width:100%}
 .signup button{width:100%}
 .ed{padding:22px}
 .ed h3{font-size:24px}
 }
+@media (max-width:640px){.top nav a:not(.cta),.top .mark{padding:11px 0}}
+@media (max-width:480px){.top nav{gap:14px}.top nav .opt3{display:none}}
+@media (max-width:380px){.top .wrap{padding:0 16px}.top nav{gap:10px;font-size:14px}.top nav .cta{padding:7px 10px}.mark{font-size:18px;gap:7px}.mark svg{width:24px;height:24px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
