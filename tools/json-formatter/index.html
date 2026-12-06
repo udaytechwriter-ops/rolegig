@@ -140,7 +140,7 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
   t.focus();t.setSelectionRange(pos,pos+1)}}
 // browsers word parse errors differently and some give no position: find the first character no valid JSON can follow
 function where(s){const bad=k=>{try{JSON.parse(s.slice(0,k));return false}catch(e){const p=(e.message.match(/position (\d+)/)||[])[1];
-  return !(/end of|EOF/i.test(e.message)||(p!=null&&+p>=k))}};
+  return !(/end of|EOF|unterminated/i.test(e.message)||(p!=null&&+p>=k))}};
  if(!bad(s.length))return -1;let lo=0,hi=s.length;while(lo<hi){const mid=(lo+hi)>>1;if(bad(mid))hi=mid;else lo=mid+1}return lo-1}
 T.$("#fmt").onclick=()=>go(false);T.$("#min").onclick=()=>go(true);T.$("#cp").onclick=e=>T.copy(T.$("#t").value,e.target);});</script>
 </main>

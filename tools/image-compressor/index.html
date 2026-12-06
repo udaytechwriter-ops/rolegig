@@ -131,12 +131,13 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <ul class="trel"><li><a href="../image-converter/">Image converter (PNG, JPG, WebP)</a></li><li><a href="../profile-photo-cropper/">Profile photo cropper</a></li><li><a href="../image-to-base64/">Image to Base64</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
 <script src="../tools.js?v=29c53944"></script>
-<script>document.addEventListener("DOMContentLoaded",()=>{let img,name,orig,url;
-async function run(){if(!img)return;const w=Math.min(+T.$("#w").value||img.width,img.width),h=Math.round(img.height*w/img.width);
+<script>document.addEventListener("DOMContentLoaded",()=>{let img,name,orig,url,gen=0;
+async function run(){if(!img)return;const id=++gen;const w=Math.min(+T.$("#w").value||img.width,img.width),h=Math.round(img.height*w/img.width);
  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),fmt=T.$("#fmt").value;
  if(fmt==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,w,h)}x.drawImage(img,0,0,w,h);
  const q=+T.$("#q").value;T.$("#qv").textContent=q;
  const b=await new Promise(r=>c.toBlob(r,fmt,q)),ext={"image/jpeg":"jpg","image/webp":"webp","image/png":"png"}[fmt];
+ if(id!==gen)return;  // a newer setting is already being drawn
  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);const out=name.replace(/\.[^.]+$/,"")+"-"+w+"."+ext;
  T.say("#out",`<p class="tbig">${T.size(orig)} → ${T.size(b.size)} <small>${w} × ${h} px, ${b.size<orig?Math.round(100-100*b.size/orig)+"% smaller":"no smaller than the original: lower the quality or width, or keep the original"}</small></p>
 <img class="tprev" src="${url}" alt="Preview of the compressed image"><p class="tact"><a class="btn" download="${T.esc(out)}" href="${url}">Download ${T.esc(out)}</a></p>`,true)}

@@ -142,7 +142,6 @@ T.$("#go").onclick=async()=>{T.say("#out","Merging…",true);
   for(const f of files){let d;try{d=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true})}
    catch(err){throw new Error(f.name+" could not be read as a PDF. If it has a password, remove it first.")}
    if(d.isEncrypted)throw new Error(f.name+" is password-protected. Remove the password first, then try again.");
-   if(d.isEncrypted)throw new Error(f.name+" is password-protected. Remove the password first, then try again.");
    (await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p))}
   const b=new Blob([await out.save()],{type:"application/pdf"}),url=URL.createObjectURL(b);
   T.say("#out",`<p class="tbig">${out.getPageCount()} pages <small>${T.size(b.size)}</small></p><p class="tact"><a class="btn" href="${url}" download="merged.pdf">Download merged.pdf</a></p>`,true)}
