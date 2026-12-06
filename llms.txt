@@ -24,6 +24,7 @@ RoleGig is put together by Udaay Alney and comes out every Monday. Each list is 
 
 - [AI Course Atlas](https://rolegig.com/ai-courses/): free AI courses from universities and AI companies, newest first.
 - [AI in Ten Days](https://rolegig.com/ai-in-ten-days/): a free ten-lesson AI course, ten minutes a day.
+- [AI Toolkit](https://rolegig.com/ai-tools/): six lessons on skills, plugins and MCP connectors, plus a library of AI repos on GitHub sorted by task and stars.
 
 ## Cost
 
