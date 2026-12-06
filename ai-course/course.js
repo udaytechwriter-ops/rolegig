@@ -1,4 +1,4 @@
-/* Everyday AI: interactive layer. Progress lives in localStorage under "aiw" and never leaves the browser. */
+/* Everyday AI: interactive layer. Progress lives in localStorage under "aiw" (or DATA.key) and never leaves the browser. */
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=v=>String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -7,13 +7,13 @@ const md=t=>String(t||"").trim().split(/\n\s*\n/).map(p=>{const l=p.split("\n");
 const marks=s=>esc(s).replace(/(\[[^\]\n]+\])/g,"<mark>$1</mark>");
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DATA=JSON.parse($("#c-data").textContent),LS=DATA.lessons,L=DATA.lesson;
-const today=()=>new Date().toISOString().slice(0,10);
+const K=DATA.key||"aiw",today=()=>new Date().toISOString().slice(0,10);
 
-let S;try{S=JSON.parse(localStorage.getItem("aiw"))||{}}catch(e){S={}}
+let S;try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){S={}}
 if(typeof S!=="object"||Array.isArray(S))S={};
 S.done=S.done&&typeof S.done==="object"?S.done:{};S.quiz=S.quiz||{};S.chk=S.chk||{};S.days=Array.isArray(S.days)?S.days:[];
 if(!["everyday","office","tech"].includes(S.aud)){let o;try{o=JSON.parse(localStorage.getItem("ai10-aud"))}catch(e){}S.aud=["everyday","office","tech"].includes(o)?o:"everyday"}
-const save=()=>{try{localStorage.setItem("aiw",JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 if(L&&!S.days.includes(today())){S.days.push(today());S.days=S.days.slice(-400);save()}
 
 /* copy buttons */
@@ -157,7 +157,7 @@ if(!L&&$("#progress")){
   $$(".c-part").forEach(p=>{let vis=0;$$("li",p).forEach(li=>{const ok=(show==="all"||(show==="done")===li.classList.contains("done"))&&(!q||li.textContent.toLowerCase().includes(q));li.hidden=!ok;vis+=ok});p.hidden=!vis;any+=vis});
   $("#c-none").hidden=!!any};
  $("#c-show").addEventListener("change",filt);$("#c-q").addEventListener("input",filt);
- $("#d-reset").addEventListener("click",()=>{if(confirm("Clear your progress, quiz answers and ticks in this browser?")){localStorage.removeItem("aiw");location.reload()}});
+ $("#d-reset").addEventListener("click",()=>{if(confirm("Clear your progress, quiz answers and ticks in this browser?")){localStorage.removeItem(K);location.reload()}});
 }
 /* ---------- glossary ---------- */
 if($("#g-list")){

@@ -253,9 +253,9 @@ text-decoration:none;padding:6px 10px 6px 12px;border-left:2px solid var(--line)
 .lsteps{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
 .lsteps>li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 20px;padding:30px 0 32px;border-bottom:1px solid var(--line)}
 .lsteps .n{font:500 40px/1 var(--serif);color:var(--accent)}
-.lsteps h2{font-size:28px;line-height:1.2}
-.lsteps h2 a{color:var(--ink);text-decoration:none}
-.lsteps h2 a:hover{text-decoration:underline}
+.lsteps h2,.lsteps h3{font-size:28px;line-height:1.2}
+.lsteps h2 a,.lsteps h3 a{color:var(--ink);text-decoration:none}
+.lsteps h2 a:hover,.lsteps h3 a:hover{text-decoration:underline}
 .lsteps p{margin-top:10px;max-width:64ch}
 .lsteps p:last-child{margin-top:16px}
 .lmeta{font-size:14.5px;color:var(--muted)}
@@ -304,6 +304,7 @@ body{font-size:16px}
 .dd{position:static}.dd-p,.dd-w .dd-p{position:fixed;top:62px;left:12px;right:12px;width:auto;max-height:calc(100vh - 80px);overflow:auto}
 .dd-g{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:480px){.top nav{gap:14px}.top nav .opt3{display:none}}
+@media (max-width:350px){.top .mark span{display:none}.h-rail-h{flex-wrap:wrap}}
 @media (max-width:430px){.top .wrap{padding:0 16px}.top nav{gap:10px;font-size:14px}.top nav .cta{padding:7px 10px}.mark{font-size:18px;gap:7px}.mark svg{width:24px;height:24px}}
 .h-head .sub{margin-top:6px}
 .h-arch{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
@@ -332,7 +333,7 @@ body{font-size:16px}
 .h-more b{color:var(--accent)}
 @media (max-width:640px){.h-track{margin:12px -24px 0}.h-track li{flex-basis:78%}.h-arrows{display:none}.h-rail-h .ico{width:30px;height:30px}.h-rail-h h3{font-size:20px}}
 .h-rail:target{scroll-margin-top:84px}
-.hw{position:relative;overflow:hidden;background:#071C15;color:#fff;min-height:max(620px,92svh);display:flex;align-items:center;margin-top:-61px}
+.hw{position:relative;overflow:hidden;contain:paint;background:#071C15;color:#fff;min-height:max(620px,92svh);display:flex;align-items:center;margin-top:-61px}
 .hw-wall{position:absolute;inset:-40px -10%;display:flex;flex-direction:column;justify-content:center;gap:18px;transform:rotate(-5deg);opacity:.62}
 .hw::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 70% at 50% 52%,#071C15 38%,rgba(7,28,21,.78) 64%,rgba(7,28,21,.2))}
 .w-row{list-style:none;margin:0;padding:0;display:flex;gap:18px;width:max-content;animation:wdrift 160s linear infinite}

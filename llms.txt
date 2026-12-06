@@ -22,7 +22,7 @@ RoleGig is put together by Udaay Alney and comes out every Friday. Each list is 
 
 ## Free AI courses
 
-- [Learn AI](https://rolegig.com/learn/): the free AI resources below, in the order to take them.
+- [Learn](https://rolegig.com/learn/): every free course on the site, AI and SEO, in the order to take them.
 - [AI Course Atlas](https://rolegig.com/ai-courses/): free AI courses from universities and AI companies, newest first.
 - [Everyday AI](https://rolegig.com/ai-course/): a free interactive AI course: prompt frameworks, hallucinations, responsible use, connectors, skills and agents.
 - [AI frameworks](https://rolegig.com/ai-course/frameworks/): prompt, checking and responsible-use frameworks from Everyday AI as templates to copy.
@@ -54,6 +54,45 @@ RoleGig is put together by Udaay Alney and comes out every Friday. Each list is 
 - [Lesson 21: Plugins and agents: when to keep a human in the loop](https://rolegig.com/ai-course/plugins-and-agents-when-to-keep-a-human-in-the-loop/): Decide which steps an agent may run alone, which need your OK, and which it must never do.
 - [Lesson 22: Final lesson: build one workflow from start to finish](https://rolegig.com/ai-course/final-lesson-build-one-workflow-from-start-to-finish/): Build one real workflow, a brief before each of this week's meetings, and check it with the 4Ds.
 - [AI glossary](https://rolegig.com/ai-course/glossary/): AI terms in plain English, with examples, lessons and sources.
+
+## Free SEO, AEO and GEO course
+
+- [SEO, AEO and GEO course](https://rolegig.com/seo-course/): a free course in 31 short lessons, from crawling and indexing to answer boxes and being cited by AI tools.
+- [SEO glossary](https://rolegig.com/seo-course/glossary/): SEO, AEO and GEO terms in plain English, each with an official source.
+- [SEO templates](https://rolegig.com/seo-course/templates/): audit checklist, content brief, robots.txt for AI crawlers, schema and prompt tracker to copy.
+- [SEO Course Atlas](https://rolegig.com/seo-courses/): free SEO courses and official guides from Google, Bing and SEO tool makers.
+- [Free SEO tools](https://rolegig.com/seo-tools/): free SEO tools and free tiers sorted by job, with their limits.
+- [Lesson 1: How SEO, AEO and GEO fit together](https://rolegig.com/seo-course/how-seo-aeo-and-geo-fit-together/): Explain how SEO, AEO and GEO relate, and set up a test site you can practise on for the rest of the course.
+- [Lesson 2: Crawling: how bots find your pages](https://rolegig.com/seo-course/crawling-how-bots-find-your-pages/): Set up robots.txt, a sitemap and clean redirects so search bots can reach every page that matters.
+- [Lesson 3: Indexing: getting Google to keep a page](https://rolegig.com/seo-course/indexing-getting-google-to-keep-a-page/): Read the Page indexing report reason by reason and choose the right fix for each non-indexed URL.
+- [Lesson 4: JavaScript, rendering and what bots can see](https://rolegig.com/seo-course/javascript-rendering-and-what-bots-can-see/): Check whether your main content is in the raw HTML, so both Google and AI crawlers can read it.
+- [Lesson 5: Core Web Vitals and page experience](https://rolegig.com/seo-course/core-web-vitals-and-page-experience/): Read Core Web Vitals field data, apply the standard fixes for LCP, INP and CLS, and keep their ranking weight in proportion.
+- [Lesson 6: Site structure and internal links](https://rolegig.com/seo-course/site-structure-and-internal-links/): Organise pages into hubs and spokes so important pages sit close to the home page and get strong internal links.
+- [Lesson 7: Canonical tags and duplicate URLs](https://rolegig.com/seo-course/canonical-tags-and-duplicate-urls/): Tell Google which URL is the main version of a page and keep every signal pointing at it.
+- [Lesson 8: Hreflang for language and country versions](https://rolegig.com/seo-course/hreflang-for-language-and-country-versions/): Set up hreflang so Google shows each searcher the right language or country version of a page.
+- [Lesson 9: Log files: what bots really requested](https://rolegig.com/seo-course/log-files-what-bots-really-requested/): Filter server logs by bot, verify Googlebot, and find wasted crawling on redirects, errors and junk URLs.
+- [Lesson 10: On-page basics: titles, headings and intent](https://rolegig.com/seo-course/on-page-basics-titles-headings-and-intent/): Write a title, description and outline that match the query's intent and cover what the top results cover, plus something they don't.
+- [Lesson 11: Search intent, topic clusters and cannibalisation](https://rolegig.com/seo-course/search-intent-topic-clusters-and-cannibalisation/): Group keywords by shared results, plan one page per group in a cluster, and spot pages competing for the same query.
+- [Lesson 12: Structured data and rich results today](https://rolegig.com/seo-course/structured-data-and-rich-results-today/): Add valid JSON-LD for what is visible on a page and know which rich results Google still shows.
+- [Lesson 13: Links and digital PR without spam](https://rolegig.com/seo-course/links-and-digital-pr-without-spam/): Plan a linkable asset and an outreach list, and know which link tactics break Google's spam policies.
+- [Lesson 14: E-E-A-T: showing who you are and why to trust you](https://rolegig.com/seo-course/e-e-a-t-showing-who-you-are-and-why-to-trust-you/): Add the author, ownership and evidence signals that help readers and quality raters trust your pages.
+- [Lesson 15: Local SEO and your Business Profile](https://rolegig.com/seo-course/local-seo-and-your-business-profile/): Complete a Google Business Profile, build consistent listings and earn reviews to show up for searches near a business.
+- [Lesson 16: Ecommerce SEO: categories, products and filters](https://rolegig.com/seo-course/ecommerce-seo-categories-products-and-filters/): Decide which filter pages deserve indexing, handle out-of-stock products, and use free merchant listings.
+- [Lesson 17: Programmatic SEO without thin pages](https://rolegig.com/seo-course/programmatic-seo-without-thin-pages/): Generate pages from a dataset in a way that adds unique value and stays clear of scaled content abuse.
+- [Lesson 18: Measuring SEO: Search Console, GA4 and a change log](https://rolegig.com/seo-course/measuring-seo-search-console-ga4-and-a-change-log/): Set up the data, exports and change log you need to tell which change moved which metric.
+- [Lesson 19: Featured snippets: winning the answer box](https://rolegig.com/seo-course/featured-snippets-winning-the-answer-box/): Find snippet opportunities where you already rank and format a page so Google can lift a direct answer from it.
+- [Lesson 20: People Also Ask: answering the next question](https://rolegig.com/seo-course/people-also-ask-answering-the-next-question/): Collect People Also Ask questions for a topic and answer the ones that fit your page in a form Google can quote.
+- [Lesson 21: Answer-first writing](https://rolegig.com/seo-course/answer-first-writing/): Rewrite sections so the first sentence under each heading answers it on its own.
+- [Lesson 22: FAQ, HowTo and QA markup after the changes](https://rolegig.com/seo-course/faq-howto-and-qa-markup-after-the-changes/): Know what FAQPage, HowTo and QAPage markup still do, and use each only where it fits.
+- [Lesson 23: Voice search: one answer, read aloud](https://rolegig.com/seo-course/voice-search-one-answer-read-aloud/): Prepare pages for voice answers using the same snippet, local and speed work that serves search.
+- [Lesson 24: Google AI Overviews and AI Mode](https://rolegig.com/seo-course/google-ai-overviews-and-ai-mode/): Make pages eligible for AI Overviews and AI Mode, cover the follow-up questions, and know which controls affect them.
+- [Lesson 25: Letting AI crawlers in, or keeping them out](https://rolegig.com/seo-course/letting-ai-crawlers-in-or-keeping-them-out/): Decide, bot by bot, which AI crawlers may fetch your site, and check nothing blocks the ones you want.
+- [Lesson 26: llms.txt: what it is and what to expect](https://rolegig.com/seo-course/llms-txt-what-it-is-and-what-to-expect/): Add a simple llms.txt file in a few minutes, and spend your real effort elsewhere.
+- [Lesson 27: Writing passages AI can quote on their own](https://rolegig.com/seo-course/writing-passages-ai-can-quote-on-their-own/): Rewrite sections so each paragraph names its subject, states one specific fact and makes sense out of context.
+- [Lesson 28: Publishing facts AI tools can cite](https://rolegig.com/seo-course/publishing-facts-ai-tools-can-cite/): Publish original data with its method and date so AI answers cite you as the source.
+- [Lesson 29: A clear brand identity search engines can read](https://rolegig.com/seo-course/a-clear-brand-identity-search-engines-can-read/): Describe your brand the same way everywhere and connect your profiles with Organization markup and sameAs links.
+- [Lesson 30: Getting mentioned where AI tools look](https://rolegig.com/seo-course/getting-mentioned-where-ai-tools-look/): Find the sites AI tools cite for your topic and earn honest mentions there.
+- [Lesson 31: Tracking AI mentions and citations](https://rolegig.com/seo-course/tracking-ai-mentions-and-citations/): Build a monthly prompt sheet and use GA4 and Bing data to track how often AI tools mention and cite you.
 
 ## Free tools
 
