@@ -19,7 +19,7 @@ var T = (function () {
       var done = function () { if (btn) { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1500); } };
       var old = function () {
         var a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select();
-        document.execCommand('copy'); a.remove(); done();
+        var ok = document.execCommand('copy'); a.remove(); if (ok) done();
       };
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, old); else old();
     },
@@ -75,7 +75,8 @@ var T = (function () {
       r.onupgradeneeded = function () { r.result.createObjectStore('h'); };
       r.onerror = function () { no(r.error); };
       r.onsuccess = function () {
-        var tx = r.result.transaction('h', mode), st = tx.objectStore('h'), out = fn(st);
+        var tx = r.result.transaction('h', mode), st = tx.objectStore('h'), out;
+        try { out = fn(st); } catch (e) { r.result.close(); no(e); return; }  // a put some browsers refuse at once
         tx.oncomplete = function () { r.result.close(); ok(out && out.result); };
         tx.onerror = function () { no(tx.error); };
       };
@@ -112,10 +113,11 @@ var T = (function () {
         sug.hidden = false;
         [].forEach.call(sug.querySelectorAll('button'), function (b) {
           b.onclick = function () {
-            // plain bytes, not File objects: Safari's IndexedDB refuses to store Files
-            Promise.all(files.map(function (f) { return f.arrayBuffer().then(function (d) { return {name: f.name, type: f.type, data: d}; }); }))
-              .then(function (recs) { return idb('readwrite', function (st) { st.put(recs, 'handoff'); }); })
-              .then(function () { location.href = b.getAttribute('data-slug') + '/?from=drop'; })
+            var save = function (v) { return idb('readwrite', function (st) { st.put(v, 'handoff'); }); };
+            // the files themselves, so big ones are not loaded into memory; Safari refuses Files, so it gets the bytes
+            save(files).catch(function () {
+              return Promise.all(files.map(function (f) { return f.arrayBuffer().then(function (d) { return {name: f.name, type: f.type, data: d}; }); })).then(save);
+            }).then(function () { location.href = b.getAttribute('data-slug') + '/?from=drop'; })
               .catch(function () { sug.insertAdjacentHTML('beforeend', '<p>This browser blocked its storage, so open the tool and choose the file there.</p>'); });
           };
         });
@@ -134,7 +136,7 @@ var T = (function () {
       idb('readwrite', function (st) { got = st.get('handoff'); st.delete('handoff'); return got; }).then(function (recs) {
         history.replaceState(null, '', location.pathname);
         if (!recs || !recs.length) return;
-        var files = recs.map(function (r) { return new File([r.data], r.name, {type: r.type}); });
+        var files = recs.map(function (r) { return r instanceof Blob ? r : new File([r.data], r.name, {type: r.type}); });
         var input = document.querySelector('.tbox input[type=file]'), area = document.querySelector('.tbox textarea');
         var note = function () { var n = document.createElement('p'); n.className = 'tnote'; n.textContent = 'Opened ' + files[0].name + (files.length > 1 ? ' and ' + (files.length - 1) + ' more' : '') + ' from the drop box.'; document.querySelector('.tbox').prepend(n); };
         if (input) {
