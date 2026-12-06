@@ -1,5 +1,5 @@
 :root{--ink:#17201C;--body:#38423D;--muted:#69736E;--line:#E3E7E4;--soft:#F4F6F4;--accent:#0B6E4F;--accent-2:#085A40;
---serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'IBM Plex Sans',Helvetica,Arial,sans-serif}
+--serif:'Outfit','DM Sans',Helvetica,Arial,sans-serif;--sans:'DM Sans',Helvetica,Arial,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--body);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
@@ -19,7 +19,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 .top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.mark{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:600 20px/1 var(--sans);color:var(--ink);
+.mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 21px/1 var(--serif);letter-spacing:-.2px;color:var(--ink);
 letter-spacing:-.2px}
 .mark:hover{color:var(--ink)}
 .mark b{font-weight:600;color:var(--accent)}
