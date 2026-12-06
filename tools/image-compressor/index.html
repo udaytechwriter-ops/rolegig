@@ -130,9 +130,9 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More images tools</h2>
 <ul class="trel"><li><a href="../image-converter/">Image converter (PNG, JPG, WebP)</a></li><li><a href="../profile-photo-cropper/">Profile photo cropper</a></li><li><a href="../image-to-base64/">Image to Base64</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../tools.js?v=29c53944"></script>
+<script src="../tools.js?v=29c539443e9d"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{let img,name,orig,url,gen=0;
-async function run(){if(!img)return;const id=++gen;const w=Math.min(+T.$("#w").value||img.width,img.width),h=Math.round(img.height*w/img.width);
+async function run(){if(!img)return;const id=++gen;const w=Math.min(Math.max(+T.$("#w").value||img.width,16),img.width),h=Math.round(img.height*w/img.width);
  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),fmt=T.$("#fmt").value;
  if(fmt==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,w,h)}x.drawImage(img,0,0,w,h);
  const q=+T.$("#q").value;T.$("#qv").textContent=q;

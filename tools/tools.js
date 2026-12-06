@@ -23,7 +23,27 @@ var T = (function () {
       };
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, old); else old();
     },
-    state: S
+    // a file list with up, down and Remove buttons; it reorders `files` in place and returns its draw function
+    list: function (sel, files, after) {
+      var ul = T.$(sel), b = function (i, d, label, off) {
+        return '<button class="btn2" data-m="' + i + ',' + d + '" aria-label="' + label + '"' + (off ? ' disabled' : '') + '>';
+      };
+      var draw = function () {
+        ul.innerHTML = files.map(function (f, i) {
+          var n = T.esc(f.name);
+          return '<li><span>' + n + ' <small>' + T.size(f.size) + '</small></span><span>' + b(i, -1, 'Move ' + n + ' up', !i) + '↑</button>' +
+            b(i, 1, 'Move ' + n + ' down', i === files.length - 1) + '↓</button>' + b(i, 0, 'Remove ' + n) + 'Remove</button></span></li>';
+        }).join('');
+        after();
+      };
+      ul.onclick = function (e) {
+        var m = e.target.getAttribute('data-m'); if (!m) return;
+        var i = +m.split(',')[0], d = +m.split(',')[1];
+        if (d === 0) files.splice(i, 1); else { var t = files[i]; files[i] = files[i + d]; files[i + d] = t; }
+        draw();
+      };
+      return draw;
+    }
   };
   // a tool page: remember the visit, and the save button
   var me = document.body.getAttribute('data-tool');

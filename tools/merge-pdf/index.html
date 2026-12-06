@@ -129,14 +129,9 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More pdf tools</h2>
 <ul class="trel"><li><a href="../split-pdf/">Split PDF and extract pages</a></li><li><a href="../images-to-pdf/">Images to PDF</a></li><li><a href="../rotate-delete-pdf-pages/">Rotate and delete PDF pages</a></li><li><a href="../sign-pdf/">Sign a PDF</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../lib/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI"></script><script src="../tools.js?v=29c53944"></script>
-<script>document.addEventListener("DOMContentLoaded",()=>{let files=[];
-function draw(){T.$("#list").innerHTML=files.map((f,i)=>`<li><span>${T.esc(f.name)} <small>${T.size(f.size)}</small></span>
-<span><button class="btn2" data-m="${i},-1" aria-label="Move ${T.esc(f.name)} up" ${i?"":"disabled"}>↑</button><button class="btn2" data-m="${i},1" aria-label="Move ${T.esc(f.name)} down" ${i<files.length-1?"":"disabled"}>↓</button><button class="btn2" data-m="${i},0" aria-label="Remove ${T.esc(f.name)}">Remove</button></span></li>`).join("");
- T.$("#go").disabled=files.length<2}
-T.$("#f").onchange=e=>{files=files.concat([...e.target.files]);e.target.value="";draw()};
-T.$("#list").onclick=e=>{const m=e.target.dataset.m;if(!m)return;const [i,d]=m.split(",").map(Number);
- if(d===0)files.splice(i,1);else{const t=files[i];files[i]=files[i+d];files[i+d]=t}draw()};
+<script src="../lib/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI"></script><script src="../tools.js?v=29c539443e9d"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const files=[],draw=T.list("#list",files,()=>T.$("#go").disabled=files.length<2);
+T.$("#f").onchange=e=>{files.push(...e.target.files);e.target.value="";draw()};
 T.$("#go").onclick=async()=>{T.say("#out","Merging…",true);
  try{const out=await PDFLib.PDFDocument.create();
   for(const f of files){let d;try{d=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true})}
