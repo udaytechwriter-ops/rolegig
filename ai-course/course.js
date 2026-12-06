@@ -172,3 +172,8 @@ if($("#g-list")){
  $("#g-clear").addEventListener("click",()=>{cat="";q.value="";run()});
 }
 })();
+/* frameworks page: filter by job */
+if(document.getElementById("f-tabs")){const tabs=document.getElementById("f-tabs");
+ tabs.addEventListener("click",e=>{const t=e.target.closest("[data-job]");if(!t)return;
+  tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b===t)));
+  document.querySelectorAll(".f-card").forEach(c=>c.hidden=t.dataset.job!=="All"&&c.dataset.job!==t.dataset.job)})}
