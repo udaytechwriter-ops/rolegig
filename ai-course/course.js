@@ -1,4 +1,4 @@
-/* AI, Start to Finish: interactive layer. Progress lives in localStorage under "aiw" and never leaves the browser. */
+/* Everyday AI: interactive layer. Progress lives in localStorage under "aiw" and never leaves the browser. */
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=v=>String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));

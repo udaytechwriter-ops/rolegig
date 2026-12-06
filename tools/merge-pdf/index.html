@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Outfit:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../../styles.css?v=927c042f">
+<link rel="stylesheet" href="../../styles.css?v=29c53944">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
 <style>
 .tsearch{margin-top:24px;max-width:520px}
@@ -129,7 +129,7 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More pdf tools</h2>
 <ul class="trel"><li><a href="../split-pdf/">Split PDF and extract pages</a></li><li><a href="../images-to-pdf/">Images to PDF</a></li><li><a href="../rotate-delete-pdf-pages/">Rotate and delete PDF pages</a></li><li><a href="../sign-pdf/">Sign a PDF</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../lib/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI"></script><script src="../tools.js?v=927c042f"></script>
+<script src="../lib/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI"></script><script src="../tools.js?v=29c53944"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{let files=[];
 function draw(){T.$("#list").innerHTML=files.map((f,i)=>`<li><span>${T.esc(f.name)} <small>${T.size(f.size)}</small></span>
 <span><button class="btn2" data-m="${i},-1" aria-label="Move ${T.esc(f.name)} up" ${i?"":"disabled"}>↑</button><button class="btn2" data-m="${i},1" aria-label="Move ${T.esc(f.name)} down" ${i<files.length-1?"":"disabled"}>↓</button><button class="btn2" data-m="${i},0" aria-label="Remove ${T.esc(f.name)}">Remove</button></span></li>`).join("");
@@ -141,6 +141,8 @@ T.$("#go").onclick=async()=>{T.say("#out","Merging…",true);
  try{const out=await PDFLib.PDFDocument.create();
   for(const f of files){let d;try{d=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true})}
    catch(err){throw new Error(f.name+" could not be read as a PDF. If it has a password, remove it first.")}
+   if(d.isEncrypted)throw new Error(f.name+" is password-protected. Remove the password first, then try again.");
+   if(d.isEncrypted)throw new Error(f.name+" is password-protected. Remove the password first, then try again.");
    (await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p))}
   const b=new Blob([await out.save()],{type:"application/pdf"}),url=URL.createObjectURL(b);
   T.say("#out",`<p class="tbig">${out.getPageCount()} pages <small>${T.size(b.size)}</small></p><p class="tact"><a class="btn" href="${url}" download="merged.pdf">Download merged.pdf</a></p>`,true)}

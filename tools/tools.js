@@ -99,7 +99,9 @@ var T = (function () {
   };
   var drop = document.getElementById('tdrop');
   if (drop) {
-    var data = JSON.parse(document.getElementById('tdata').textContent), sug = document.getElementById('tsug');
+    // a file handed over earlier but never opened (the tool page did not load) should not stay in storage
+    idb('readwrite', function (st) { st.delete('handoff'); }).catch(function () {});
+    var data =JSON.parse(document.getElementById('tdata').textContent), sug = document.getElementById('tsug');
     var NAMES = {pdf: 'a PDF', image: 'an image', csv: 'a CSV file', json: 'a JSON file', text: 'a text file',
                  office: 'an Office file (Word, Excel or PowerPoint)', other: 'a file type these tools do not open yet'};
     var take = function (files) {

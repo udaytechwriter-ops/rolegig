@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Outfit:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../../styles.css?v=927c042f">
+<link rel="stylesheet" href="../../styles.css?v=29c53944">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
 <style>
 .tsearch{margin-top:24px;max-width:520px}
@@ -130,18 +130,18 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More images tools</h2>
 <ul class="trel"><li><a href="../image-converter/">Image converter (PNG, JPG, WebP)</a></li><li><a href="../profile-photo-cropper/">Profile photo cropper</a></li><li><a href="../image-to-base64/">Image to Base64</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../tools.js?v=927c042f"></script>
-<script>document.addEventListener("DOMContentLoaded",()=>{let img,name,orig;
+<script src="../tools.js?v=29c53944"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{let img,name,orig,url;
 async function run(){if(!img)return;const w=Math.min(+T.$("#w").value||img.width,img.width),h=Math.round(img.height*w/img.width);
  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),fmt=T.$("#fmt").value;
  if(fmt==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,w,h)}x.drawImage(img,0,0,w,h);
  const q=+T.$("#q").value;T.$("#qv").textContent=q;
  const b=await new Promise(r=>c.toBlob(r,fmt,q)),ext={"image/jpeg":"jpg","image/webp":"webp","image/png":"png"}[fmt];
- const url=URL.createObjectURL(b),out=name.replace(/\.[^.]+$/,"")+"-"+w+"."+ext;
+ if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);const out=name.replace(/\.[^.]+$/,"")+"-"+w+"."+ext;
  T.say("#out",`<p class="tbig">${T.size(orig)} → ${T.size(b.size)} <small>${w} × ${h} px, ${b.size<orig?Math.round(100-100*b.size/orig)+"% smaller":"no smaller than the original: lower the quality or width, or keep the original"}</small></p>
 <img class="tprev" src="${url}" alt="Preview of the compressed image"><p class="tact"><a class="btn" download="${T.esc(out)}" href="${url}">Download ${T.esc(out)}</a></p>`,true)}
 T.$("#f").onchange=e=>{const f=e.target.files[0];if(!f)return;name=f.name;orig=f.size;const i=new Image();
- i.onload=()=>{img=i;run()};i.onerror=()=>T.say("#out","That file could not be read as an image.",true);i.src=URL.createObjectURL(f)};
+ i.onload=()=>{URL.revokeObjectURL(i.src);img=i;run()};i.onerror=()=>T.say("#out","That file could not be read as an image.",true);i.src=URL.createObjectURL(f)};
 T.on("change input",()=>run(),["#w","#fmt","#q"]);});</script>
 </main>
 <footer class="foot"><div class="wrap">

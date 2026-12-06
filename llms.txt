@@ -24,10 +24,10 @@ RoleGig is put together by Udaay Alney and comes out every Monday. Each list is 
 
 - [Learn AI](https://rolegig.com/learn/): the three free resources below, in the order to take them.
 - [AI Course Atlas](https://rolegig.com/ai-courses/): free AI courses from universities and AI companies, newest first.
-- [AI, Start to Finish](https://rolegig.com/ai-course/): a free interactive AI course: prompt frameworks, hallucinations, responsible use, connectors, skills and agents.
+- [Everyday AI](https://rolegig.com/ai-course/): a free interactive AI course: prompt frameworks, hallucinations, responsible use, connectors, skills and agents.
 - [AI Toolkit](https://rolegig.com/ai-tools/): prompt and checking frameworks as templates to copy, plus a library of AI repos on GitHub sorted by task and stars.
 
-## AI, Start to Finish: the lessons
+## Everyday AI: the lessons
 
 - [Lesson 1: What AI is good at, and where it fails](https://rolegig.com/ai-course/what-ai-is-good-at-and-where-it-fails/): Explain in one sentence why a fluent, confident AI answer can still be wrong, and spot the usual kinds of error.
 - [Lesson 2: Choosing a tool](https://rolegig.com/ai-course/choosing-a-tool/): Pick one AI assistant, know what its free plan gives you, and set it up with your own instructions and privacy choice.

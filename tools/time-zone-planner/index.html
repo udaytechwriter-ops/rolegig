@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Outfit:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../../styles.css?v=927c042f">
+<link rel="stylesheet" href="../../styles.css?v=29c53944">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
 <style>
 .tsearch{margin-top:24px;max-width:520px}
@@ -133,7 +133,7 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More everyday tools</h2>
 <ul class="trel"><li><a href="../percentage-calculator/">Percentage calculator</a></li><li><a href="../date-calculator/">Date calculator</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../tools.js?v=927c042f"></script>
+<script src="../tools.js?v=29c53944"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{let Z;try{Z=Intl.supportedValuesOf("timeZone")}catch(e){Z=["UTC","Europe/London","Europe/Berlin","Asia/Dubai","Asia/Kolkata","Asia/Singapore","Asia/Tokyo","Australia/Sydney","America/New_York","America/Chicago","America/Los_Angeles","America/Sao_Paulo"]}
 // browsers list some zones under old names: show and search the current ones
 const A={"Asia/Calcutta":"Asia/Kolkata","Asia/Katmandu":"Asia/Kathmandu","Asia/Rangoon":"Asia/Yangon","Asia/Saigon":"Asia/Ho_Chi_Minh",
@@ -159,7 +159,7 @@ function draw(){const home=T.$("#home").value,ds=T.$("#dt").value,zs=[home,...ot
  const S="padding:6px 8px;text-align:left;border-bottom:1px solid #E3E7E4;white-space:nowrap",th=s=>`<th scope="col" style="${S}">${s}</th>`;
  let rows="",all=0;
  for(let k=0;k<24;k++){const t=t0+k*36e5;let every=true;
-  const cells=zs.map(z=>{const o=parts(z,t),w=+o.hour>=9&&+o.hour<17,dd=ymd(o),sh=dd>ds?" +1 day":dd<ds?" -1 day":"";if(!w)every=false;
+  const cells=zs.map(z=>{const o=parts(z,t),mm=+o.hour*60+ +o.minute,w=mm>=540&&mm+60<=1020,dd=ymd(o),sh=dd>ds?" +1 day":dd<ds?" -1 day":"";if(!w)every=false;
    return `<td style="${S};${w?"color:#17201C;font-weight:600":"color:#69736E"}">${o.hour}:${o.minute}${sh?`<small>${sh}</small>`:""}</td>`});
   if(every)all++;rows+=`<tr${every?' style="background:#E8F4EE"':""}>${cells.join("")}<td style="${S}">${every?"Yes":""}</td></tr>`}
  T.say("#out",`<p class="tbig">${all?pl(all):"No hours"} <small>${all?"fall within working time (9:00 to 17:00) in every zone. Those rows are shaded and marked Yes.":"fall within working time (9:00 to 17:00) in every zone on this date."}</small></p>
