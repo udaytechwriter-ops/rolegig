@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iterating | AI at Work, lesson 8 | RoleGig</title>
-<meta name="description" content="Fix a weak answer with follow-up prompts instead of starting again. A free 10-minute interactive lesson from AI at Work, with a quiz and a prompt to copy.">
+<title>Iterating | AI, Start to Finish, lesson 8 | RoleGig</title>
+<meta name="description" content="Fix a weak answer with follow-up prompts instead of starting again. A free 10-minute interactive lesson from AI, Start to Finish, with a quiz and a prompt to copy.">
 <link rel="canonical" href="https://rolegig.com/ai-course/iterating/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0B6E4F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RoleGig">
-<meta property="og:title" content="Iterating | AI at Work, lesson 8 | RoleGig">
-<meta property="og:description" content="Fix a weak answer with follow-up prompts instead of starting again. A free 10-minute interactive lesson from AI at Work, with a quiz and a prompt to copy.">
+<meta property="og:title" content="Iterating | AI, Start to Finish, lesson 8 | RoleGig">
+<meta property="og:description" content="Fix a weak answer with follow-up prompts instead of starting again. A free 10-minute interactive lesson from AI, Start to Finish, with a quiz and a prompt to copy.">
 <meta property="og:url" content="https://rolegig.com/ai-course/iterating/">
 <meta property="og:image" content="https://rolegig.com/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -81,11 +81,7 @@
 .c-m{font-size:14px;color:var(--muted);white-space:nowrap}
 .c-tick{width:20px;height:20px;border:1.5px solid #BFC8C3;border-radius:50%;align-self:center}
 .c-list li.done .c-tick{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--accent)}
-/* certificate */
 .c-name{display:grid;gap:6px;max-width:420px;margin-top:20px;font-size:15px}
-.c-certcard{margin:24px 0;max-width:720px;background:#fff;border:1px solid var(--line);outline:6px solid #fff;box-shadow:0 0 0 7px var(--line);padding:44px 48px;text-align:center}
-.c-cert-l{margin-top:12px}
-.c-cert-n{font:600 38px/1.2 var(--serif);color:var(--ink);margin-top:12px}
 /* lesson page */
 .c-read{position:sticky;top:60px;z-index:9;height:3px;background:transparent}
 .c-read i{display:block;height:3px;width:0;background:var(--accent)}
@@ -234,8 +230,6 @@
 .c-art{width:52px;height:50px}
 .c-list a{grid-template-columns:28px minmax(0,1fr) 22px}
 .c-m{display:none}
-.c-certcard{padding:28px 18px}
-.c-cert-n{font-size:28px}
 .c-cmptabs{display:flex}
 .c-cmp.one>div:not(.show){display:none}
 .c-tw thead{display:none}
@@ -248,8 +242,6 @@
 @media (prefers-reduced-motion:reduce){.c-art.draw path,.c-art.draw circle,.c-stepbody.in,.c-sitems>li.got{animation:none}.c-ring .c-ring-v,.c-pbar i{transition:none}}
 @media print{
 body *{visibility:hidden}
-#cert-card,#cert-card *{visibility:visible}
-#cert-card{position:fixed;inset:40px;margin:0;max-width:none;box-shadow:none}
 }
 
 button.btn{font:500 16px var(--sans);border:0;cursor:pointer;line-height:1.6}
@@ -257,19 +249,42 @@ button.btn{font:500 16px var(--sans);border:0;cursor:pointer;line-height:1.6}
 .c-q .c-why{font-weight:400;color:var(--body)}
 .c-opts button.right::after{content:" ✓";color:var(--accent);font-weight:600}
 .c-opts button.wrong::after{content:" ✗";color:#A3402B;font-weight:600}
+/* glossary */
+.c-gl{margin-top:14px;font-size:15px;color:var(--muted)}
+.g-tiles{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.g-tile{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;min-height:64px;padding:14px 16px;font:inherit;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .15s}
+.g-tile:hover,.g-tile:focus-visible{border-color:var(--accent)}
+.g-tile[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.g-tile b{font:600 16px/1.3 var(--serif);color:var(--ink)}
+.g-tile span{font:600 24px/1 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums}
+.g-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.g-bar .c-search{flex:1 1 280px}
+.g-bar output{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.g-az{display:flex;flex-wrap:wrap;gap:2px 4px;margin:18px 0 6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.g-az a{display:inline-block;min-width:32px;padding:6px 0;text-align:center;font-weight:500;text-decoration:none}
+.g-az a:hover{text-decoration:underline}
+.g-l{font-size:26px;margin:34px 0 4px;color:var(--accent)}
+.g-e{padding:18px 0;border-bottom:1px solid var(--line);max-width:760px;scroll-margin-top:80px}
+.g-e h3{font-size:20px;line-height:1.3}
+.g-e p{margin-top:6px}
+.g-aka{font-size:14.5px;color:var(--muted)}
+.g-ex{font-size:15.5px;color:var(--body)}
+.g-ex span{font-weight:600;color:var(--ink);margin-right:4px}
+.g-meta{font-size:14px;color:var(--muted)}
+.g-e:target{background:linear-gradient(90deg,rgba(11,110,79,.07),transparent);padding-left:12px;margin-left:-12px}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the list</a>
 <header class="top"><div class="wrap">
 <a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a>
-<nav aria-label="Site"><a class="opt3" href="../../#editions">Editions</a><a class="opt" href="../../#archive">Archive</a><a href="../../learn/"><span class="opt">Free </span>AI courses</a><a class="opt2" href="../../ai-tools/">AI Toolkit</a><a class="cta" href="../../#subscribe">Subscribe</a></nav>
+<nav aria-label="Site"><a class="opt3" href="../../#editions">Editions</a><a class="opt" href="../../#archive">Archive</a><a href="../../learn/"><span class="opt">Free </span>AI courses</a><a class="opt2" href="../../ai-tools/">AI Toolkit</a><a href="../../tools/">Tools</a><a class="cta" href="../../#subscribe">Subscribe</a></nav>
 </div></header>
 <main id="main">
-<nav class="lnav" aria-label="Learn AI"><div class="wrap"><a href="../../learn/">Overview</a><a href="../../ai-course/" aria-current="page">AI at Work course</a><a href="../../ai-tools/">AI Toolkit</a><a href="../../ai-courses/">Course Atlas</a></div></nav>
+<nav class="lnav" aria-label="Learn AI"><div class="wrap"><a href="../../learn/">Overview</a><a href="../../ai-course/" aria-current="page">AI, Start to Finish</a><a href="../../ai-tools/">AI Toolkit</a><a href="../../ai-courses/">Course Atlas</a></div></nav>
 <div class="c-read" aria-hidden="true"><i id="c-readbar"></i></div>
 <article class="c-lesson" data-id="l08"><div class="wrap c-col">
-<p class="crumb"><a href="../">AI at Work</a><i>/</i><a href="../#part-2">Part 2: Asking well</a></p>
+<p class="crumb"><a href="../">AI, Start to Finish</a><i>/</i><a href="../#part-2">Part 2: Asking well</a></p>
 <header class="c-lh"><svg class="c-art c-art-s" viewBox="0 0 110 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="100" d="M18 24h70a8 8 0 0 1 8 8v34a8 8 0 0 1-8 8H48l-16 14V74H18a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8z"/><path pathLength="100" d="M26 40h46M26 50h56M26 60h30"/></svg><div>
 <p class="c-kick">Lesson 8 of 20 · 10 min</p>
 <h1>Iterating</h1>
@@ -280,13 +295,13 @@ button.btn{font:500 16px var(--sans);border:0;cursor:pointer;line-height:1.6}
 <nav class="c-pn" aria-label="Lessons"><a class="c-prev" href="../giving-examples-and-your-own-material/"><small>Previous</small>Giving examples and your own material</a><a class="c-nextl" href="../projects-custom-instructions-and-memory/"><small>Next</small>Projects, custom instructions and memory</a></nav>
 </div></article>
 <script type="application/json" id="c-data">{"lessons": [{"id": "l01", "n": 1, "part": 1, "title": "What AI is good at, and where it fails", "slug": "what-ai-is-good-at-and-where-it-fails", "minutes": 10, "goal": "Explain in one sentence why a fluent, confident AI answer can still be wrong, and spot the usual kinds of error."}, {"id": "l02", "n": 2, "part": 1, "title": "Choosing a tool", "slug": "choosing-a-tool", "minutes": 10, "goal": "Pick one AI assistant, know what its free plan gives you, and set it up with your own instructions and privacy choice."}, {"id": "l03", "n": 3, "part": 1, "title": "What never to paste in", "slug": "what-never-to-paste-in", "minutes": 10, "goal": "Sort any text into green, amber or red before you paste it, and strip out what should not go in."}, {"id": "l04", "n": 4, "part": 1, "title": "Deciding what to hand to AI", "slug": "deciding-what-to-hand-to-ai", "minutes": 10, "goal": "Decide, for any task, whether to hand it to AI, work on it together, or keep it yourself."}, {"id": "l05", "n": 5, "part": 2, "title": "The anatomy of a good prompt", "slug": "the-anatomy-of-a-good-prompt", "minutes": 10, "goal": "Write a six-part prompt (RTCROS) that gets a useful answer on the first try more often."}, {"id": "l06", "n": 6, "part": 2, "title": "Other prompt frameworks and when each fits", "slug": "other-prompt-frameworks-and-when-each-fits", "minutes": 10, "goal": "Pick the framework that fits the job, and write a CO-STAR prompt for anything aimed at a reader."}, {"id": "l07", "n": 7, "part": 2, "title": "Giving examples and your own material", "slug": "giving-examples-and-your-own-material", "minutes": 10, "goal": "Show the AI what good looks like with examples, and keep it inside your own documents."}, {"id": "l08", "n": 8, "part": 2, "title": "Iterating", "slug": "iterating", "minutes": 10, "goal": "Fix a weak answer with follow-up prompts instead of starting again."}, {"id": "l09", "n": 9, "part": 2, "title": "Projects, custom instructions and memory", "slug": "projects-custom-instructions-and-memory", "minutes": 10, "goal": "Set up your AI tool once so it knows you and your work, and stop repeating yourself."}, {"id": "l10", "n": 10, "part": 3, "title": "Why AI makes things up", "slug": "why-ai-makes-things-up", "minutes": 10, "goal": "Explain why AI tools invent facts, and spot the parts of an answer most likely to be made up."}, {"id": "l11", "n": 11, "part": 3, "title": "Prompts that reduce errors", "slug": "prompts-that-reduce-errors", "minutes": 10, "goal": "Write prompts that keep the AI close to your sources, and run a Chain-of-Verification check on an important answer."}, {"id": "l12", "n": 12, "part": 3, "title": "Checking an answer before you use it", "slug": "checking-an-answer-before-you-use-it", "minutes": 10, "goal": "Use the SIFT method and a five-point checklist to check an AI answer before you repeat, send or act on it."}, {"id": "l13", "n": 13, "part": 3, "title": "Research with AI search tools", "slug": "research-with-ai-search-tools", "minutes": 10, "goal": "Read the citations in an AI search answer and catch a claim its source does not support."}, {"id": "l14", "n": 14, "part": 4, "title": "Bias, and when AI should not decide", "slug": "bias-and-when-ai-should-not-decide", "minutes": 10, "goal": "Spot where bias can creep into AI output and keep a person in charge of decisions that affect someone's job, health, money, home or legal rights."}, {"id": "l15", "n": 15, "part": 4, "title": "Copyright, ownership and saying AI helped", "slug": "copyright-ownership-and-saying-ai-helped", "minutes": 10, "goal": "Understand the general position on who owns AI-assisted work, and know when and how to say that AI helped."}, {"id": "l16", "n": 16, "part": 4, "title": "Following your employer's rules", "slug": "following-your-employer-s-rules", "minutes": 10, "goal": "Use a one-page checklist based on the NIST AI Risk Management Framework to plan, check and own any AI use at work."}, {"id": "l17", "n": 17, "part": 5, "title": "Connectors: let AI read your mail, files and calendar", "slug": "connectors-let-ai-read-your-mail-files-and-calendar", "minutes": 10, "goal": "Switch on one connector in your AI app, keep it read-only, and keep approval on for anything that sends, deletes or pays."}, {"id": "l18", "n": 18, "part": 5, "title": "Skills: teach AI a task once", "slug": "skills-teach-ai-a-task-once", "minutes": 10, "goal": "Write a skill file for a task you repeat, so you don't have to explain it every time."}, {"id": "l19", "n": 19, "part": 5, "title": "Plugins and agents: when to keep a human in the loop", "slug": "plugins-and-agents-when-to-keep-a-human-in-the-loop", "minutes": 10, "goal": "Decide which steps an agent may run alone, which need your OK, and which it must never do."}, {"id": "l20", "n": 20, "part": 5, "title": "Final lesson: build one workflow from start to finish", "slug": "final-lesson-build-one-workflow-from-start-to-finish", "minutes": 12, "goal": "Build one real workflow, a brief before each of this week's meetings, and check it with the 4Ds."}], "lesson": {"id": "l08", "part": 2, "title": "Iterating", "minutes": 10, "goal": "Fix a weak answer with follow-up prompts instead of starting again.", "blocks": [{"type": "text", "md": "Treat the first answer as a draft. The chat remembers what came before (up to a point), so you don't need to repeat your whole brief. Add one instruction at a time and steer.\n\nGovTech Singapore's prompt playbook makes the same point: you don't have to write the perfect prompt up front. In its example, a trip plan gets closer to what the traveller wants with each follow-up, such as asking for an alternative to a place already visited."}, {"type": "stepper", "intro": "Six follow-ups that fix most weak answers. Copy the one you need.", "steps": [{"title": "Say exactly what is wrong", "md": "'Make it better' gives the AI nothing to work with. Name the problem and say what to keep.", "prompt": "This is close, but [what is wrong: too long / too formal / misses the budget]. Keep [what works] and fix only that."}, {"title": "Ask it to critique itself", "md": "The AI is often better at spotting weaknesses when you ask it to review as a named expert.", "prompt": "Review your last answer as a strict [expert, e.g. finance manager] would. List the 3 biggest weaknesses, then give an improved version that fixes them."}, {"title": "Ask for options", "md": "Different approaches show you what is possible, and you can choose.", "prompt": "Give me 3 different versions, each with a different approach: [e.g. short and direct / warm and detailed / bullet points]. Label each one."}, {"title": "Combine the best parts", "md": "Pick what you like from each version and ask for one clean result.", "prompt": "Take the opening of version 2, the list from version 1 and the closing line of version 3. Combine them into one version and smooth the joins."}, {"title": "Change the audience", "md": "The same facts often need to reach a different reader.", "prompt": "Rewrite this for [new reader, e.g. new joiners / my CFO / a 12-year-old], keeping the facts the same. Adjust the words, length and detail to suit them."}, {"title": "Know when to start fresh", "md": "If a long chat starts mixing up details or repeating a mistake, carry the best version into a new chat.", "prompt": "Summarise this chat as one clean brief I can paste into a new chat: the goal, the facts, the decisions we made and the best version so far."}]}, {"type": "examples", "everyday": "Gift ideas came back generic. Follow up: 'These are generic. My sister loves trekking and hates clutter. Try again, under ₹2,000.'", "office": "A project update reads flat. Follow up: 'Critique this as my director would, then fix it. Keep it under 120 words.'", "tech": "A function works for the happy path. Follow up: 'List the edge cases this misses, then rewrite it to handle them, with tests.'"}, {"type": "prompt", "label": "Find what is missing", "text": "Before I use this, what questions would a careful reader still have after reading it? List them, then revise the answer to cover the 3 most important ones."}, {"type": "note", "md": "Make one change per follow-up. If you ask for five changes at once, you can't tell which one helped. And keep checking facts: a polished answer can still be wrong."}], "quiz": [{"q": "The first answer is good but too long and too formal. What is the best next step?", "options": ["Start a new chat and type the request again", "Reply: 'Keep the content, cut it to 100 words and make it friendlier'", "Accept it, because AI answers can't be changed"], "answer": 1, "why": "A specific follow-up keeps what works and fixes only the problem. Starting again throws away the good parts."}, {"q": "Why ask for three versions with different approaches?", "options": ["To compare them and pick or combine the best parts", "Because the first version is always wrong", "To use fewer messages"], "answer": 0, "why": "Options show you what is possible. You can then pick one or combine the best parts of each."}, {"q": "When is a fresh chat the better move?", "options": ["After every follow-up", "When a long chat starts mixing up details or repeating a mistake", "Never, because chats remember everything forever"], "answer": 1, "why": "Chats remember earlier messages only up to a point. When a long chat drifts, carry a clean brief and the best version into a new one."}], "sources": [{"title": "Prompt Engineering Playbook (Beta v3), GovTech Data Science & AI Division", "url": "https://www.developer.tech.gov.sg/products/collections/data-science-and-artificial-intelligence/playbooks/prompt-engineering-playbook-beta-v3.pdf"}, {"title": "Prompting best practices (Claude docs)", "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"}], "n": 8, "slug": "iterating"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Iterating", "description": "Fix a weak answer with follow-up prompts instead of starting again.", "url": "https://rolegig.com/ai-course/iterating/", "isPartOf": {"@id": "https://rolegig.com/ai-course/#course"}, "learningResourceType": "Lesson", "isAccessibleForFree": true, "timeRequired": "PT10M", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learn AI", "item": "https://rolegig.com/learn/"}, {"@type": "ListItem", "position": 2, "name": "AI at Work", "item": "https://rolegig.com/ai-course/"}, {"@type": "ListItem", "position": 3, "name": "Iterating", "item": "https://rolegig.com/ai-course/iterating/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Iterating", "description": "Fix a weak answer with follow-up prompts instead of starting again.", "url": "https://rolegig.com/ai-course/iterating/", "isPartOf": {"@id": "https://rolegig.com/ai-course/#course"}, "learningResourceType": "Lesson", "isAccessibleForFree": true, "timeRequired": "PT10M", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learn AI", "item": "https://rolegig.com/learn/"}, {"@type": "ListItem", "position": 2, "name": "AI, Start to Finish", "item": "https://rolegig.com/ai-course/"}, {"@type": "ListItem", "position": 3, "name": "Iterating", "item": "https://rolegig.com/ai-course/iterating/"}]}]}</script>
 <script src="../course.js" defer></script>
 
 </main>
 <footer class="foot"><div class="wrap">
 <div class="fl"><a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a><p>Weekly job lists by role, put together by <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">Udaay Alney</a>.</p>
-<p class="fnav"><a href="../../about/">About</a><i>·</i><a href="../../privacy/">Privacy</a><i>·</i><a href="../../learn/">Learn AI</a><i>·</i><a href="../../ai-tools/">AI Toolkit</a></p></div>
+<p class="fnav"><a href="../../about/">About</a><i>·</i><a href="../../privacy/">Privacy</a><i>·</i><a href="../../learn/">Learn AI</a><i>·</i><a href="../../ai-tools/">AI Toolkit</a><i>·</i><a href="../../tools/">Free tools</a></p></div>
 <div class="fr"><p>If you are hiring, send the role on <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">LinkedIn</a> or to <a href="mailto:hello@rolegig.com">hello@rolegig.com</a> and I'll add it.</p>
 <p>Your email address is kept with Kit, the service that sends the list, and is used for nothing else.</p></div>
 </div></footer>

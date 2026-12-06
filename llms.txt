@@ -24,10 +24,10 @@ RoleGig is put together by Udaay Alney and comes out every Monday. Each list is 
 
 - [Learn AI](https://rolegig.com/learn/): the three free resources below, in the order to take them.
 - [AI Course Atlas](https://rolegig.com/ai-courses/): free AI courses from universities and AI companies, newest first.
-- [AI at Work](https://rolegig.com/ai-course/): a free interactive AI course: prompt frameworks, hallucinations, responsible use, connectors, skills and agents.
+- [AI, Start to Finish](https://rolegig.com/ai-course/): a free interactive AI course: prompt frameworks, hallucinations, responsible use, connectors, skills and agents.
 - [AI Toolkit](https://rolegig.com/ai-tools/): prompt and checking frameworks as templates to copy, plus a library of AI repos on GitHub sorted by task and stars.
 
-## AI at Work: the lessons
+## AI, Start to Finish: the lessons
 
 - [Lesson 1: What AI is good at, and where it fails](https://rolegig.com/ai-course/what-ai-is-good-at-and-where-it-fails/): Explain in one sentence why a fluent, confident AI answer can still be wrong, and spot the usual kinds of error.
 - [Lesson 2: Choosing a tool](https://rolegig.com/ai-course/choosing-a-tool/): Pick one AI assistant, know what its free plan gives you, and set it up with your own instructions and privacy choice.
@@ -49,6 +49,61 @@ RoleGig is put together by Udaay Alney and comes out every Monday. Each list is 
 - [Lesson 18: Skills: teach AI a task once](https://rolegig.com/ai-course/skills-teach-ai-a-task-once/): Write a skill file for a task you repeat, so you don't have to explain it every time.
 - [Lesson 19: Plugins and agents: when to keep a human in the loop](https://rolegig.com/ai-course/plugins-and-agents-when-to-keep-a-human-in-the-loop/): Decide which steps an agent may run alone, which need your OK, and which it must never do.
 - [Lesson 20: Final lesson: build one workflow from start to finish](https://rolegig.com/ai-course/final-lesson-build-one-workflow-from-start-to-finish/): Build one real workflow, a brief before each of this week's meetings, and check it with the 4Ds.
+
+## Free tools
+
+- [All tools](https://rolegig.com/tools/): free tools that run in the browser; files and text are not uploaded.
+- [Resume keyword checker](https://rolegig.com/tools/resume-keyword-checker/): Paste a job post and your resume to see which of the post's words your resume is missing.
+- [Notice period calculator](https://rolegig.com/tools/notice-period-calculator/): Find your last working day from your resignation date, and what a buyout of the rest might cost.
+- [AI token counter](https://rolegig.com/tools/token-counter/): Estimate how many tokens a prompt or document uses, with words, characters and a cost estimate.
+- [JSON formatter and validator](https://rolegig.com/tools/json-formatter/): Format, minify and check JSON, with the line and column of any error.
+- [Image compressor and resizer](https://rolegig.com/tools/image-compressor/): Make photos smaller: resize, pick JPEG or WebP and a quality, then download.
+- [Merge PDF files](https://rolegig.com/tools/merge-pdf/): Join PDFs into one file, in the order you choose, without uploading them.
+- [Resume bullet point checker](https://rolegig.com/tools/resume-bullet-checker/): Check each resume bullet for a strong opening verb, a number, length, pronouns and filler words.
+- [Job post analyser](https://rolegig.com/tools/job-post-analyser/): Pull the experience, seniority, pay, work mode, visa wording, skills and warning phrases out of a job post.
+- [Cover letter builder](https://rolegig.com/tools/cover-letter-builder/): Fill in a few fields and get a short, plain cover letter you can edit, copy or download.
+- [Salary converter: hourly to yearly](https://rolegig.com/tools/salary-converter/): Turn pay for one period into the same pay per hour, day, week, month and year, with your own hours.
+- [Job offer comparison calculator](https://rolegig.com/tools/job-offer-comparison/): Compare two or three job offers by total yearly value, counting bonus, equity, sign-on, benefits and commute.
+- [Pay rise calculator](https://rolegig.com/tools/pay-rise-calculator/): Work out a pay rise as a percentage, or the new pay from a percentage, with the monthly difference.
+- [Work experience calculator](https://rolegig.com/tools/experience-calculator/): Add your jobs' start and end dates to get your total experience in years and months, overlaps counted once.
+- [STAR interview answer builder](https://rolegig.com/tools/star-answer-builder/): Write the Situation, Task, Action and Result, and get one spoken answer with its length and speaking time.
+- [LinkedIn headline and About checker](https://rolegig.com/tools/linkedin-profile-checker/): Count the characters in your LinkedIn headline and About, see what shows before "see more", and check the first line.
+- [Job follow-up email builder](https://rolegig.com/tools/follow-up-email-builder/): Short emails with a subject line for following up an application or interview, and accepting or declining an offer.
+- [AI prompt builder](https://rolegig.com/tools/prompt-builder/): Fill in role, task, context and format, and get a clear prompt with labelled sections to copy.
+- [AI API cost calculator](https://rolegig.com/tools/ai-cost-calculator/): Work out what an AI model costs per request, day, month and year from your own prices and usage.
+- [AI text cleaner](https://rolegig.com/tools/prompt-cleaner/): Clean text copied from ChatGPT or a document: odd spaces, curly quotes, Markdown marks and emoji.
+- [Text chunker for AI](https://rolegig.com/tools/text-chunker/): Split a long document into chunks of a set size with overlap, for RAG or long prompts.
+- [Word counter](https://rolegig.com/tools/word-counter/): Count words, characters, sentences and paragraphs, with reading time and your most repeated words.
+- [Case converter](https://rolegig.com/tools/case-converter/): Change text to UPPER, lower, Sentence or Title Case, or to camelCase, snake_case and kebab-case.
+- [Remove duplicate lines](https://rolegig.com/tools/remove-duplicate-lines/): Delete repeated lines from a list and keep the first of each, with a count of what was removed.
+- [Sort lines](https://rolegig.com/tools/sort-lines/): Sort a list A to Z, Z to A, in number order or by length, shuffle it or reverse it.
+- [Text compare](https://rolegig.com/tools/text-compare/): Compare two versions of a text line by line and see what was added and removed.
+- [Find and replace](https://rolegig.com/tools/find-and-replace/): Find and replace words or patterns in text, with match case, whole words and regular expressions.
+- [URL slug generator](https://rolegig.com/tools/slug-generator/): Turn titles into clean URL slugs: lower case, no accents, hyphens, with a length limit.
+- [CSV to JSON converter](https://rolegig.com/tools/csv-json-converter/): Convert CSV to JSON and JSON to CSV, with quoted fields, delimiter detection and a download.
+- [Markdown table generator](https://rolegig.com/tools/markdown-table-generator/): Paste CSV or cells copied from a spreadsheet and get a Markdown table to copy.
+- [CSV cleaner](https://rolegig.com/tools/csv-cleaner/): Trim cells, drop empty and duplicate rows and empty columns, tidy headers, then download the CSV.
+- [CSV to chart maker](https://rolegig.com/tools/csv-to-chart/): Turn a CSV into a clean bar or line chart and download it as SVG or PNG.
+- [Percentage calculator](https://rolegig.com/tools/percentage-calculator/): Three calculators: X% of Y, X as a percentage of Y, and the percentage change from X to Y.
+- [Date calculator](https://rolegig.com/tools/date-calculator/): Days, weeks, months and working days between two dates, or a date plus or minus some days.
+- [Time zone meeting planner](https://rolegig.com/tools/time-zone-planner/): Line up the hours of the day across up to six time zones and find the working hours they share.
+- [Base64 encoder and decoder](https://rolegig.com/tools/base64-encoder/): Encode text or a file to Base64, or decode Base64 back to text, with a URL-safe option.
+- [URL encoder and decoder](https://rolegig.com/tools/url-encoder/): Percent-encode or decode text for URLs, and split a full URL into its parts and query parameters.
+- [JWT decoder](https://rolegig.com/tools/jwt-decoder/): Read a JSON Web Token's header and payload, with its dates and whether it has expired.
+- [UUID generator](https://rolegig.com/tools/uuid-generator/): Make up to 1,000 random version 4 UUIDs at once, and check which version a UUID is.
+- [Hash generator (SHA-256 and more)](https://rolegig.com/tools/hash-generator/): Get the SHA-1, SHA-256, SHA-384 and SHA-512 hash of text or a file, and check it against another.
+- [Regex tester](https://rolegig.com/tools/regex-tester/): Test a JavaScript regular expression on your text, with matches highlighted and capture groups listed.
+- [Unix timestamp converter](https://rolegig.com/tools/timestamp-converter/): Turn a Unix timestamp into a date in your time and UTC, or a date back into a timestamp.
+- [Image converter (PNG, JPG, WebP)](https://rolegig.com/tools/image-converter/): Convert images to PNG, JPEG or WebP, several at once, and download each one.
+- [Profile photo cropper](https://rolegig.com/tools/profile-photo-cropper/): Crop a photo to a square for LinkedIn and other profiles, check it in a circle, then download.
+- [Image to Base64](https://rolegig.com/tools/image-to-base64/): Turn an image into a Base64 data URL, an img tag or a CSS background line, ready to paste.
+- [Split PDF and extract pages](https://rolegig.com/tools/split-pdf/): Pull chosen pages out of a PDF into a new file, or split every page into its own PDF.
+- [Images to PDF](https://rolegig.com/tools/images-to-pdf/): Put photos or scans into one PDF, one image a page, in the order you choose.
+- [Rotate and delete PDF pages](https://rolegig.com/tools/rotate-delete-pdf-pages/): Turn sideways pages the right way up and remove pages you don't need, then download the PDF.
+- [Sign a PDF](https://rolegig.com/tools/sign-pdf/): Draw or type your signature and place it on a PDF page, with the date if you want it.
+- [Colour converter (HEX, RGB, HSL)](https://rolegig.com/tools/colour-converter/): Convert a colour between HEX, RGB, HSL and CMYK, with a swatch and a copy button for each.
+- [Colour contrast checker (WCAG)](https://rolegig.com/tools/contrast-checker/): Check text and background colours against the WCAG 2 contrast levels AA and AAA.
+- [QR code generator](https://rolegig.com/tools/qr-code-generator/): Make a QR code for a link or text, in your colours, and download it as SVG or PNG.
 
 ## Cost
 

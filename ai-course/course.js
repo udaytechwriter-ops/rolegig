@@ -1,4 +1,4 @@
-/* AI at Work: interactive layer. Progress lives in localStorage under "aiw" and never leaves the browser. */
+/* AI, Start to Finish: interactive layer. Progress lives in localStorage under "aiw" and never leaves the browser. */
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=v=>String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -131,7 +131,7 @@ if(L){
   S.done[L.id]={score,at:today()};save();
   const k=LS.findIndex(x=>x.id===L.id),nx=LS.find((x,i)=>i>k&&!S.done[x.id])||LS.find(x=>!S.done[x.id]);
   const left=LS.filter(x=>!S.done[x.id]).length;
-  $("#c-qdone").innerHTML=`<div class="c-done"><b>${score===3?"Full marks.":score+" of 3 right."} Lesson ${L.n} is done.</b><p>${left?`${left} lesson${left>1?"s":""} to go.`:"That was the last one. Your certificate is ready."} ${nx?`<a href="../${nx.slug}/">Next: ${esc(nx.title)}</a>`:`<a href="../#certificate">Get your certificate</a>`}</p></div>`;
+  $("#c-qdone").innerHTML=`<div class="c-done"><b>${score===3?"Full marks.":score+" of 3 right."} Lesson ${L.n} is done.</b><p>${left?`${left} lesson${left>1?"s":""} to go.`:"That was the last one. You have finished the course."} ${nx?`<a href="../${nx.slug}/">Next: ${esc(nx.title)}</a>`:`<a href="../#lessons">Back to all lessons</a>`}</p></div>`;
   if(first&&!still)$("#c-qdone .c-done").animate([{transform:"scale(.97)",opacity:0},{transform:"none",opacity:1}],{duration:350,easing:"ease-out"})};
  Object.entries(ans).forEach(([i,j])=>mark(+i,j));finish();
  qz.addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(!b||b.disabled)return;const i=+b.closest("[data-q]").dataset.q,j=+b.dataset.o;ans[i]=j;S.quiz[L.id]=ans;save();mark(i,j);finish()});
@@ -149,7 +149,7 @@ if(!L&&$("#progress")){
  const nx=LS.find(x=>!S.done[x.id]);
  if(nx){$("#d-next").textContent=`Lesson ${nx.n}: ${nx.title}`;$("#d-nextb").href=nx.slug+"/";$("#d-nextb").textContent=done.length?"Continue":"Start";
   $("#c-go").href=nx.slug+"/";$("#c-go").textContent=done.length?`Continue with lesson ${nx.n}`:"Start lesson 1"}
- else{$("#d-nextk").textContent="All done";$("#d-next").textContent="You finished every lesson.";$("#d-nextb").href="#certificate";$("#d-nextb").textContent="See your certificate";$("#c-go").href="#certificate";$("#c-go").textContent="See your certificate"}
+ else{$("#d-nextk").textContent="All done";$("#d-next").textContent="You finished every lesson.";$("#d-nextb").href="#lessons";$("#d-nextb").textContent="Review lessons";$("#c-go").href="#lessons";$("#c-go").textContent="Review the lessons"}
  $$(".c-list li").forEach(li=>li.classList.toggle("done",!!S.done[li.dataset.id]));
  $$(".c-part").forEach(p=>{const ls=$$("li",p),d=ls.filter(li=>li.classList.contains("done")).length;$(".c-pbar i",p).style.width=(ls.length?d/ls.length*100:0)+"%"});
  // filters
@@ -158,11 +158,17 @@ if(!L&&$("#progress")){
   $("#c-none").hidden=!!any};
  $("#c-show").addEventListener("change",filt);$("#c-q").addEventListener("input",filt);
  $("#d-reset").addEventListener("click",()=>{if(confirm("Clear your progress, quiz answers and ticks in this browser?")){localStorage.removeItem("aiw");location.reload()}});
- // certificate
- if(!nx){$("#cert-lock").hidden=true;$("#cert-open").hidden=false;
-  const last=Object.values(S.done).map(x=>x.at).sort().pop()||today();
-  $("#cert-d").textContent=new Date(last+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
-  const nm=$("#cert-name");nm.value=S.name||"";const sh=()=>{$("#cert-n").textContent=nm.value.trim()||"Your name";S.name=nm.value.trim();save()};nm.addEventListener("input",sh);sh();
-  $("#cert-print").addEventListener("click",()=>print())}
+}
+/* ---------- glossary ---------- */
+if($("#g-list")){
+ const es=$$(".g-e"),ls=$$(".g-l"),q=$("#g-q");let cat="";
+ const run=()=>{const w=q.value.trim().toLowerCase();let n=0;
+  es.forEach(x=>{const ok=(!cat||x.dataset.c===cat)&&(!w||x.textContent.toLowerCase().includes(w));x.hidden=!ok;n+=ok});
+  ls.forEach(h=>{let s=h.nextElementSibling,v=false;while(s&&!s.classList.contains("g-l")){if(!s.hidden)v=true;s=s.nextElementSibling}h.hidden=!v});
+  $("#g-n").textContent=`${n} term${n===1?"":"s"}${cat?" in "+cat:""}`;$("#g-none").hidden=!!n;$("#g-clear").hidden=!(cat||w);
+  $$(".g-tile").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===cat)))};
+ q.addEventListener("input",run);
+ $("#g-tiles").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=cat===b.dataset.c?"":b.dataset.c;run();$("#terms").scrollIntoView({behavior:still?"auto":"smooth"})});
+ $("#g-clear").addEventListener("click",()=>{cat="";q.value="";run()});
 }
 })();
