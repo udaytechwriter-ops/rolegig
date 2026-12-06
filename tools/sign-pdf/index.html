@@ -147,7 +147,7 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 Object.assign(pad.style,{width:"100%",maxWidth:"600px",height:"auto",touchAction:"none",background:"#fff"});
 px.lineWidth=6;px.lineCap=px.lineJoin="round";px.strokeStyle="#111";
 const at=e=>{const r=pad.getBoundingClientRect();return [(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]};
-pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);last=at(e);px.beginPath();px.arc(last[0],last[1],3,0,Math.PI*2);px.fillStyle="#111";px.fill();inked=true};
+pad.onpointerdown=e=>{try{pad.setPointerCapture(e.pointerId)}catch(_){}last=at(e);px.beginPath();px.arc(last[0],last[1],3,0,Math.PI*2);px.fillStyle="#111";px.fill();inked=true};
 pad.onpointermove=e=>{if(!last)return;const p=at(e);px.beginPath();px.moveTo(last[0],last[1]);px.lineTo(p[0],p[1]);px.stroke();last=p};
 pad.onpointerup=pad.onpointercancel=()=>last=null;
 T.$("#clr").onclick=()=>{px.clearRect(0,0,pad.width,pad.height);inked=false};

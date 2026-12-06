@@ -145,7 +145,7 @@ function draw(){if(!img)return;clamp();const s=side();x.clearRect(0,0,W,W);x.dra
 T.$("#f").onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);
  i.onload=()=>{img=i;name=f.name.replace(/[.][^.]+$/,"");cx=i.width/2;cy=i.height/2;T.$("#z").value=1;T.$("#ed").hidden=false;T.$("#out").hidden=true;draw()};
  i.onerror=()=>T.say("#out","That file could not be read as an image.");i.src=u};
-cv.onpointerdown=e=>{if(!img)return;cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+cv.onpointerdown=e=>{if(!img)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}drag=[e.clientX,e.clientY]};
 cv.onpointermove=e=>{if(!drag)return;const k=side()/cv.getBoundingClientRect().width;cx-=(e.clientX-drag[0])*k;cy-=(e.clientY-drag[1])*k;drag=[e.clientX,e.clientY];draw()};
 cv.onpointerup=cv.onpointercancel=()=>drag=null;
 cv.onkeydown=e=>{if(!img)return;const s=side()*0.03,z=T.$("#z"),k={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];

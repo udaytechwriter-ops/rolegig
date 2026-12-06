@@ -17,10 +17,11 @@ var T = (function () {
     },
     copy: function (text, btn) {
       var done = function () { if (btn) { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1500); } };
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done); else {
+      var old = function () {
         var a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select();
         document.execCommand('copy'); a.remove(); done();
-      }
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, old); else old();
     },
     state: S
   };
@@ -111,7 +112,9 @@ var T = (function () {
         sug.hidden = false;
         [].forEach.call(sug.querySelectorAll('button'), function (b) {
           b.onclick = function () {
-            idb('readwrite', function (st) { st.put(files, 'handoff'); })
+            // plain bytes, not File objects: Safari's IndexedDB refuses to store Files
+            Promise.all(files.map(function (f) { return f.arrayBuffer().then(function (d) { return {name: f.name, type: f.type, data: d}; }); }))
+              .then(function (recs) { return idb('readwrite', function (st) { st.put(recs, 'handoff'); }); })
               .then(function () { location.href = b.getAttribute('data-slug') + '/?from=drop'; })
               .catch(function () { sug.insertAdjacentHTML('beforeend', '<p>This browser blocked its storage, so open the tool and choose the file there.</p>'); });
           };
@@ -128,9 +131,10 @@ var T = (function () {
     // after the tool's own script has set itself up
     window.addEventListener('load', function () {
       var got;
-      idb('readwrite', function (st) { got = st.get('handoff'); st.delete('handoff'); return got; }).then(function (files) {
+      idb('readwrite', function (st) { got = st.get('handoff'); st.delete('handoff'); return got; }).then(function (recs) {
         history.replaceState(null, '', location.pathname);
-        if (!files || !files.length) return;
+        if (!recs || !recs.length) return;
+        var files = recs.map(function (r) { return new File([r.data], r.name, {type: r.type}); });
         var input = document.querySelector('.tbox input[type=file]'), area = document.querySelector('.tbox textarea');
         var note = function () { var n = document.createElement('p'); n.className = 'tnote'; n.textContent = 'Opened ' + files[0].name + (files.length > 1 ? ' and ' + (files.length - 1) + ' more' : '') + ' from the drop box.'; document.querySelector('.tbox').prepend(n); };
         if (input) {
