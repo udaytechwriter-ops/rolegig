@@ -22,11 +22,12 @@ RoleGig is put together by Udaay Alney and comes out every Monday. Each list is 
 
 ## Free AI courses
 
-- [Learn AI](https://rolegig.com/learn/): the three free resources below, in the order to take them.
+- [Learn AI](https://rolegig.com/learn/): the free AI resources below, in the order to take them.
 - [AI Course Atlas](https://rolegig.com/ai-courses/): free AI courses from universities and AI companies, newest first.
 - [Everyday AI](https://rolegig.com/ai-course/): a free interactive AI course: prompt frameworks, hallucinations, responsible use, connectors, skills and agents.
 - [AI frameworks](https://rolegig.com/ai-course/frameworks/): prompt, checking and responsible-use frameworks from Everyday AI as templates to copy.
 - [AI Toolkit](https://rolegig.com/ai-tools/): a library of open-source AI projects on GitHub sorted by task and stars.
+- [AI Tools Directory](https://rolegig.com/ai-tool-directory/): AI tools and apps sorted by task (writing, slides, video, voice, coding, research and more), with price and a checked link to each.
 
 ## Everyday AI: the lessons
 
