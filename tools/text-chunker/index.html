@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text chunker for AI: free, in your browser | RoleGig</title>
+<meta name="description" content="Free text chunker: split long text into chunks by characters or estimated tokens, with overlap, on paragraph and sentence breaks. Download JSON or JSONL.">
+<link rel="canonical" href="https://rolegig.com/tools/text-chunker/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B6E4F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoleGig">
+<meta property="og:title" content="Text chunker for AI: free, in your browser | RoleGig">
+<meta property="og:description" content="Free text chunker: split long text into chunks by characters or estimated tokens, with overlap, on paragraph and sentence breaks. Download JSON or JSONL.">
+<meta property="og:url" content="https://rolegig.com/tools/text-chunker/">
+<meta property="og:image" content="https://rolegig.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoleGig: weekly job lists by role">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Outfit:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../styles.css?v=927c042f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<style>
+.tsearch{margin-top:24px;max-width:520px}
+.tsearch input,.tbox input:not([type=checkbox]):not([type=range]):not([type=file]),.tbox select,.tbox textarea{width:100%;font:400 16px var(--sans);
+color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:10px 12px}
+.tbox textarea{resize:vertical;line-height:1.5}
+.tbox .mono,.tbox textarea.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.tcats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:15px}
+.tcats button{font:inherit;background:none;border:0;padding:4px 0;color:var(--body);cursor:pointer;border-bottom:2px solid transparent}
+.tcats button[aria-pressed=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+#tn{margin-top:14px;font-size:14px;color:var(--muted)}
+.tmine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
+.tmine h2{font:600 15px var(--sans);color:var(--muted)}
+.tmine ul{list-style:none;padding:0;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+#tl section{margin-top:40px}
+#tl h2{font-size:24px}
+#tl h2+p{font-size:15px;color:var(--muted);margin-top:4px}
+#tl ul{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line)}
+#tl li{padding:14px 0;border-bottom:1px solid var(--line)}
+#tl li a{font-weight:600}
+#tl li p{font-size:15px;margin-top:3px}
+.tbox{margin-top:8px;overflow-wrap:anywhere}
+.tbox h2{font:600 19px/1.3 var(--sans);color:var(--ink);margin-top:28px;letter-spacing:0}
+.tbox h2:first-child{margin-top:0}
+.tout pre,.tout code{white-space:pre-wrap;overflow-wrap:anywhere}
+.tbox label{display:block;font-size:14px;font-weight:500;color:var(--ink)}
+.tbox label>input,.tbox label>select,.tbox label>textarea,.tbox label>.tin{margin-top:6px}
+.tg2,.tg3{display:grid;gap:18px;margin-top:18px}
+.tg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tg3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.tbox>label{margin-top:18px}
+.tin{display:flex;gap:6px}
+.tin select{width:auto!important}
+.tchk{display:flex!important;align-items:center;gap:8px;font-weight:400!important}
+.tact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+.tbox .btn{border:0;cursor:pointer;font-family:var(--sans)}
+.tbox .btn:disabled{background:#9AA7A1;cursor:default}
+.btn2{font:500 15px var(--sans);color:var(--accent);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn2:hover{border-color:var(--accent)}
+.btn2:disabled{color:#9AA7A1;cursor:default;border-color:var(--line)}
+.tout{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.tout h3{font:600 16px var(--sans);color:var(--ink)}
+.tout p+p{margin-top:8px}
+.tbig{font:600 28px/1.2 var(--serif);color:var(--ink)}
+.tbig small{display:block;font:400 15px var(--sans);color:var(--muted);margin-top:4px}
+.tnote{font-size:14px;color:var(--muted);margin-top:12px}
+.tkw{list-style:none;padding:0;margin-top:8px;font-size:15px}
+.tkw li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+.tkw span{color:var(--muted);font-variant-numeric:tabular-nums}
+.tstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tstats div{padding:12px 0;font-size:14px;color:var(--muted)}
+.tstats b{display:block;font:600 24px/1.2 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.tmore{margin-top:20px;font-size:15px}
+.tmore summary{cursor:pointer;color:var(--accent)}
+.tfile input{margin-top:8px;font:400 15px var(--sans)}
+.tbox input[type=file]{display:block;max-width:100%;min-width:0}
+.tlist{padding-left:22px;margin-top:16px}
+.tlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tlist small{color:var(--muted)}
+.tlist .btn2{padding:4px 10px;font-size:14px;margin-left:4px}
+.tprev{max-height:320px;width:auto;margin-top:16px;border:1px solid var(--line)}
+.thow{padding-left:22px;margin-top:12px}
+.thow li{margin-bottom:6px}
+.tpriv{margin-top:18px;font-size:15px}
+#fav{margin-top:18px}
+.trel{list-style:none;padding:0;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 22px}
+.tdrop{margin-top:26px;max-width:640px;border:1px dashed #AAB5AF;border-radius:10px;padding:20px 22px;font-size:16px}
+.tdrop.on{border-color:var(--accent);background:var(--soft)}
+.tpick{color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tpick input{position:absolute;width:1px;height:1px;opacity:0}
+.tpick:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#tsug{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#tsug ul{list-style:none;padding:0;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.tprivacy{max-width:68ch;margin-top:14px}
+.tprivacy p,.tprivacy ol{margin-top:12px}
+.tprivacy h3{font-size:20px;margin-top:26px}
+.tprivacy code{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+@media (max-width:760px){.tg2,.tg3,.tmine,#tl ul{grid-template-columns:1fr}.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RoleGig","item":"https://rolegig.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://rolegig.com/tools/"},{"@type":"ListItem","position":3,"name":"Text chunker for AI","item":"https://rolegig.com/tools/text-chunker/"}]},{"@type":"WebApplication","name":"Text chunker for AI","url":"https://rolegig.com/tools/text-chunker/","description":"Free text chunker: split long text into chunks by characters or estimated tokens, with overlap, on paragraph and sentence breaks. Download JSON or JSONL.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"HowTo","name":"How to use the text chunker for ai","step":[{"@type":"HowToStep","position":1,"text":"Paste the document."},{"@type":"HowToStep","position":2,"text":"Set the chunk size and overlap, in characters or estimated tokens."},{"@type":"HowToStep","position":3,"text":"Check the chunk list, then download it as a JSON array or JSONL."}]}]}</script>
+</head>
+<body data-tool="text-chunker">
+<a class="skip" href="#main">Skip to the list</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a>
+<nav aria-label="Site"><a class="opt3" href="../../#editions">Editions</a><a class="opt" href="../../#archive">Archive</a><a href="../../learn/"><span class="opt">Free </span>AI courses</a><a class="opt2" href="../../ai-tools/">AI Toolkit</a><a href="../../tools/">Tools</a><a class="cta" href="../../#subscribe">Subscribe</a></nav>
+</div></header>
+<main id="main">
+<section class="mast"><div class="wrap">
+<p class="crumb"><a href="../../">RoleGig</a><i>/</i><a href="../../tools/">Tools</a><i>/</i><a href="../../tools/#ai">AI</a></p>
+<h1>Text chunker for AI</h1>
+<p class="lede">Long documents have to be cut into pieces before they go into a search index or a model with a small context window. This splits text at paragraph and sentence breaks where it can, keeps each piece under the size you set, and repeats a little of the previous piece so context is not lost.</p>
+<button class="btn2" id="fav" hidden aria-pressed="false">Save to your tools</button>
+</div></section>
+<section class="sec"><div class="wrap"><div class="tbox"><label>Text<textarea id="t" rows="10" placeholder="Paste the document to split"></textarea></label>
+<div class="tg3"><label>Chunk size<input type="number" id="sz" min="1" step="1" value="1000"></label>
+<label>Overlap<input type="number" id="ov" min="0" step="1" value="100"></label>
+<label>Measured in<select id="un"><option value="c">characters</option><option value="t">tokens (estimate: characters ÷ 4)</option></select></label></div>
+<div id="out" class="tout" aria-live="polite" hidden></div></div>
+<p class="tpriv">Your file stays on this device: this
+page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></div></section>
+<section class="sec alt"><div class="wrap">
+<h2>How to use it</h2><ol class="thow"><li>Paste the document.</li><li>Set the chunk size and overlap, in characters or estimated tokens.</li><li>Check the chunk list, then download it as a JSON array or JSONL.</li></ol>
+<h2 class="h2b">More ai tools</h2>
+<ul class="trel"><li><a href="../token-counter/">AI token counter</a></li><li><a href="../prompt-builder/">AI prompt builder</a></li><li><a href="../ai-cost-calculator/">AI API cost calculator</a></li><li><a href="../prompt-cleaner/">AI text cleaner</a></li><li><a href="../">All tools</a></li></ul>
+</div></section>
+<script src="../tools.js?v=927c042f"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{let urls=[];
+const est=n=>Math.ceil(n/4);
+// cut a piece longer than max, at a space where there is one in the second half
+const hard=(s,max)=>{const o=[];while(s.length>max){let k=s.lastIndexOf(" ",max);k=k<max/2?max:k+1;o.push(s.slice(0,k));s=s.slice(k)}if(s)o.push(s);return o};
+function run(){const t=T.$("#t").value,k=T.$("#un").value==="t"?4:1,max=Math.floor(+T.$("#sz").value*k),ov=Math.floor(+T.$("#ov").value*k);
+ if(!t.trim()){T.say("#out","Paste some text to split.");return}
+ if(!(max>=1)||!(ov>=0)||ov>=max){T.say("#out","Enter a chunk size above 0 and an overlap smaller than the chunk size.");return}
+ const room=max-ov;
+ const parts=t.split(/(?<=\n[ \t]*\n)/).flatMap(p=>p.length<=room?[p]:p.split(/(?<=[.!?]["'”’)\]]*\s+)/).flatMap(s=>s.length<=room?[s]:hard(s,room)));
+ const raw=[];let cur="";for(const p of parts){if(cur&&cur.length+p.length>room){raw.push(cur);cur=""}cur+=p}if(cur.trim())raw.push(cur);
+ // the overlap is the end of the previous piece, started at a word where possible
+ const tail=s=>{if(!ov)return "";const x=s.slice(-ov),i=x.search(/\s/);return i>=0&&i<x.length-1?x.slice(i+1):x};
+ const chunks=raw.map((c,i)=>((i?tail(raw[i-1]):"")+c).trim()).filter(Boolean);
+ const data=chunks.map((text,i)=>({chunk:i+1,chars:text.length,tokens_estimate:est(text.length),text}));
+ urls.forEach(u=>URL.revokeObjectURL(u));
+ urls=[JSON.stringify(data,null,2),data.map(d=>JSON.stringify(d)).join("\n")+"\n"].map(s=>URL.createObjectURL(new Blob([s],{type:"application/json"})));
+ const show=chunks.slice(0,200).map((c,i)=>`<li>${i+1}. ${T.esc(c.slice(0,80))}${c.length>80?"…":""}<span>${T.num(c.length)} chars, ~${T.num(est(c.length))} tokens</span></li>`).join("");
+ T.say("#out",`<p class="tbig">${T.num(chunks.length)} ${chunks.length===1?"chunk":"chunks"} <small>from ${T.num(t.length)} characters, about ${T.num(est(t.length))} tokens</small></p>
+<p class="tact"><a class="btn" href="${urls[0]}" download="chunks.json">Download JSON array</a><a class="btn2" href="${urls[1]}" download="chunks.jsonl">Download JSONL</a></p>
+<ul class="tkw">${show}</ul>${chunks.length>200?`<p class="tnote">The list shows the first 200 chunks. The downloads have all ${T.num(chunks.length)}.</p>`:""}
+<p class="tnote">Token counts are estimates at four characters a token. Each model counts a little differently.</p>`,true)}
+T.on("input change",run);});</script>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fl"><a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a><p>Weekly job lists by role, put together by <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">Udaay Alney</a>.</p>
+<p class="fnav"><a href="../../about/">About</a><i>·</i><a href="../../privacy/">Privacy</a><i>·</i><a href="../../learn/">Learn AI</a><i>·</i><a href="../../ai-tools/">AI Toolkit</a><i>·</i><a href="../../tools/">Free tools</a></p></div>
+<div class="fr"><p>If you are hiring, send the role on <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">LinkedIn</a> or to <a href="mailto:hello@rolegig.com">hello@rolegig.com</a> and I'll add it.</p>
+<p>Your email address is kept with Kit, the service that sends the list, and is used for nothing else.</p></div>
+</div></footer>
+</body>
+</html>

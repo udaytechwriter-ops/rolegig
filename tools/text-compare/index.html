@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text compare: free, in your browser | RoleGig</title>
+<meta name="description" content="Free text compare tool: paste two versions of a resume, cover letter or file to see added and removed lines, marked + and -, with a count of changes.">
+<link rel="canonical" href="https://rolegig.com/tools/text-compare/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B6E4F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoleGig">
+<meta property="og:title" content="Text compare: free, in your browser | RoleGig">
+<meta property="og:description" content="Free text compare tool: paste two versions of a resume, cover letter or file to see added and removed lines, marked + and -, with a count of changes.">
+<meta property="og:url" content="https://rolegig.com/tools/text-compare/">
+<meta property="og:image" content="https://rolegig.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoleGig: weekly job lists by role">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Outfit:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../styles.css?v=927c042f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<style>
+.tsearch{margin-top:24px;max-width:520px}
+.tsearch input,.tbox input:not([type=checkbox]):not([type=range]):not([type=file]),.tbox select,.tbox textarea{width:100%;font:400 16px var(--sans);
+color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:10px 12px}
+.tbox textarea{resize:vertical;line-height:1.5}
+.tbox .mono,.tbox textarea.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.tcats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:15px}
+.tcats button{font:inherit;background:none;border:0;padding:4px 0;color:var(--body);cursor:pointer;border-bottom:2px solid transparent}
+.tcats button[aria-pressed=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+#tn{margin-top:14px;font-size:14px;color:var(--muted)}
+.tmine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
+.tmine h2{font:600 15px var(--sans);color:var(--muted)}
+.tmine ul{list-style:none;padding:0;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+#tl section{margin-top:40px}
+#tl h2{font-size:24px}
+#tl h2+p{font-size:15px;color:var(--muted);margin-top:4px}
+#tl ul{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line)}
+#tl li{padding:14px 0;border-bottom:1px solid var(--line)}
+#tl li a{font-weight:600}
+#tl li p{font-size:15px;margin-top:3px}
+.tbox{margin-top:8px;overflow-wrap:anywhere}
+.tbox h2{font:600 19px/1.3 var(--sans);color:var(--ink);margin-top:28px;letter-spacing:0}
+.tbox h2:first-child{margin-top:0}
+.tout pre,.tout code{white-space:pre-wrap;overflow-wrap:anywhere}
+.tbox label{display:block;font-size:14px;font-weight:500;color:var(--ink)}
+.tbox label>input,.tbox label>select,.tbox label>textarea,.tbox label>.tin{margin-top:6px}
+.tg2,.tg3{display:grid;gap:18px;margin-top:18px}
+.tg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tg3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.tbox>label{margin-top:18px}
+.tin{display:flex;gap:6px}
+.tin select{width:auto!important}
+.tchk{display:flex!important;align-items:center;gap:8px;font-weight:400!important}
+.tact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+.tbox .btn{border:0;cursor:pointer;font-family:var(--sans)}
+.tbox .btn:disabled{background:#9AA7A1;cursor:default}
+.btn2{font:500 15px var(--sans);color:var(--accent);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn2:hover{border-color:var(--accent)}
+.btn2:disabled{color:#9AA7A1;cursor:default;border-color:var(--line)}
+.tout{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.tout h3{font:600 16px var(--sans);color:var(--ink)}
+.tout p+p{margin-top:8px}
+.tbig{font:600 28px/1.2 var(--serif);color:var(--ink)}
+.tbig small{display:block;font:400 15px var(--sans);color:var(--muted);margin-top:4px}
+.tnote{font-size:14px;color:var(--muted);margin-top:12px}
+.tkw{list-style:none;padding:0;margin-top:8px;font-size:15px}
+.tkw li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+.tkw span{color:var(--muted);font-variant-numeric:tabular-nums}
+.tstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tstats div{padding:12px 0;font-size:14px;color:var(--muted)}
+.tstats b{display:block;font:600 24px/1.2 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.tmore{margin-top:20px;font-size:15px}
+.tmore summary{cursor:pointer;color:var(--accent)}
+.tfile input{margin-top:8px;font:400 15px var(--sans)}
+.tbox input[type=file]{display:block;max-width:100%;min-width:0}
+.tlist{padding-left:22px;margin-top:16px}
+.tlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tlist small{color:var(--muted)}
+.tlist .btn2{padding:4px 10px;font-size:14px;margin-left:4px}
+.tprev{max-height:320px;width:auto;margin-top:16px;border:1px solid var(--line)}
+.thow{padding-left:22px;margin-top:12px}
+.thow li{margin-bottom:6px}
+.tpriv{margin-top:18px;font-size:15px}
+#fav{margin-top:18px}
+.trel{list-style:none;padding:0;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 22px}
+.tdrop{margin-top:26px;max-width:640px;border:1px dashed #AAB5AF;border-radius:10px;padding:20px 22px;font-size:16px}
+.tdrop.on{border-color:var(--accent);background:var(--soft)}
+.tpick{color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tpick input{position:absolute;width:1px;height:1px;opacity:0}
+.tpick:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#tsug{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#tsug ul{list-style:none;padding:0;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.tprivacy{max-width:68ch;margin-top:14px}
+.tprivacy p,.tprivacy ol{margin-top:12px}
+.tprivacy h3{font-size:20px;margin-top:26px}
+.tprivacy code{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+@media (max-width:760px){.tg2,.tg3,.tmine,#tl ul{grid-template-columns:1fr}.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RoleGig","item":"https://rolegig.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://rolegig.com/tools/"},{"@type":"ListItem","position":3,"name":"Text compare","item":"https://rolegig.com/tools/text-compare/"}]},{"@type":"WebApplication","name":"Text compare","url":"https://rolegig.com/tools/text-compare/","description":"Free text compare tool: paste two versions of a resume, cover letter or file to see added and removed lines, marked + and -, with a count of changes.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"HowTo","name":"How to use the text compare","step":[{"@type":"HowToStep","position":1,"text":"Paste the original text in the first box."},{"@type":"HowToStep","position":2,"text":"Paste the changed text in the second box."},{"@type":"HowToStep","position":3,"text":"Select Compare and read the lines marked - (removed) and + (added)."}]}]}</script>
+</head>
+<body data-tool="text-compare">
+<a class="skip" href="#main">Skip to the list</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a>
+<nav aria-label="Site"><a class="opt3" href="../../#editions">Editions</a><a class="opt" href="../../#archive">Archive</a><a href="../../learn/"><span class="opt">Free </span>AI courses</a><a class="opt2" href="../../ai-tools/">AI Toolkit</a><a href="../../tools/">Tools</a><a class="cta" href="../../#subscribe">Subscribe</a></nav>
+</div></header>
+<main id="main">
+<section class="mast"><div class="wrap">
+<p class="crumb"><a href="../../">RoleGig</a><i>/</i><a href="../../tools/">Tools</a><i>/</i><a href="../../tools/#text">Text</a></p>
+<h1>Text compare</h1>
+<p class="lede">Check what changed between two versions of your resume, a contract or a config file. Paste the old and new text, and every line that was removed or added is marked, with unchanged runs folded away.</p>
+<button class="btn2" id="fav" hidden aria-pressed="false">Save to your tools</button>
+</div></section>
+<section class="sec"><div class="wrap"><div class="tbox"><div class="tg2"><label>Original text<textarea id="a" rows="12" placeholder="Paste the first version"></textarea></label>
+<label>Changed text<textarea id="b" rows="12" placeholder="Paste the second version"></textarea></label></div>
+<p class="tact"><button class="btn" id="go">Compare</button></p>
+<div id="out" class="tout" aria-live="polite" hidden></div></div>
+<p class="tpriv">Your file stays on this device: this
+page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></div></section>
+<section class="sec alt"><div class="wrap">
+<h2>How to use it</h2><ol class="thow"><li>Paste the original text in the first box.</li><li>Paste the changed text in the second box.</li><li>Select Compare and read the lines marked - (removed) and + (added).</li></ol>
+<h2 class="h2b">More text tools</h2>
+<ul class="trel"><li><a href="../word-counter/">Word counter</a></li><li><a href="../case-converter/">Case converter</a></li><li><a href="../remove-duplicate-lines/">Remove duplicate lines</a></li><li><a href="../sort-lines/">Sort lines</a></li><li><a href="../find-and-replace/">Find and replace</a></li><li><a href="../slug-generator/">URL slug generator</a></li><li><a href="../">All tools</a></li></ul>
+</div></section>
+<script src="../tools.js?v=927c042f"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{// longest common subsequence over lines, after trimming the lines both texts share at the start and end
+function diff(a,b){let s=0;while(s<a.length&&s<b.length&&a[s]===b[s])s++;
+ let e=0;while(e<a.length-s&&e<b.length-s&&a[a.length-1-e]===b[b.length-1-e])e++;
+ const A=a.slice(s,a.length-e),B=b.slice(s,b.length-e),n=A.length,m=B.length,W=m+1;
+ if(n*m>4e6)return null;
+ const L=new Uint32Array((n+1)*W);
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i*W+j]=A[i]===B[j]?L[(i+1)*W+j+1]+1:Math.max(L[(i+1)*W+j],L[i*W+j+1]);
+ const out=a.slice(0,s).map(x=>[" ",x]);let i=0,j=0;
+ while(i<n&&j<m){if(A[i]===B[j]){out.push([" ",A[i]]);i++;j++}else if(L[(i+1)*W+j]>=L[i*W+j+1])out.push(["-",A[i++]]);else out.push(["+",B[j++]])}
+ while(i<n)out.push(["-",A[i++]]);while(j<m)out.push(["+",B[j++]]);
+ return out.concat(a.slice(a.length-e).map(x=>[" ",x]))}
+const ln=(k,s)=>`<span style="display:block${k==="-"?";color:#A12B2B;background:#FBEDED":k==="+"?";color:#0B6E4F;background:#E8F4EE":""}">${k} ${T.esc(s)}</span>`;
+function run(){const a=T.$("#a").value,b=T.$("#b").value;
+ if(!a.trim()||!b.trim()){T.say("#out","Paste text into both boxes.");return}
+ const d=diff(a.replace(/\r\n?/g,"\n").split("\n"),b.replace(/\r\n?/g,"\n").split("\n"));
+ if(!d){T.say("#out","These texts have too many changed lines to compare here. Try comparing them in smaller parts.");return}
+ const add=d.filter(x=>x[0]==="+").length,del=d.filter(x=>x[0]==="-").length;
+ if(!add&&!del){T.say("#out","The two texts are the same, line for line.");return}
+ let h="";
+ for(let i=0;i<d.length;){if(d[i][0]!==" "){h+=ln(...d[i]);i++;continue}
+  let j=i;while(j<d.length&&d[j][0]===" ")j++;
+  const pre=i?2:0,post=j<d.length?2:0;
+  if(j-i>pre+post+1){d.slice(i,i+pre).forEach(x=>h+=ln(...x));h+=`<span style="display:block;color:#69736E">  … ${T.num(j-i-pre-post)} unchanged lines …</span>`;d.slice(j-post,j).forEach(x=>h+=ln(...x))}
+  else d.slice(i,j).forEach(x=>h+=ln(...x));
+  i=j}
+ T.say("#out",`<p class="tbig">${T.num(add)} added, ${T.num(del)} removed <small>${T.num(d.length-add-del)} lines unchanged. A line that was edited shows as one removed and one added.</small></p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin-top:16px">${h}</pre>`,true)}
+T.$("#go").onclick=run;T.on("input",()=>{if(T.$("#a").value.trim()&&T.$("#b").value.trim())run()},["#a","#b"]);});</script>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fl"><a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a><p>Weekly job lists by role, put together by <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">Udaay Alney</a>.</p>
+<p class="fnav"><a href="../../about/">About</a><i>·</i><a href="../../privacy/">Privacy</a><i>·</i><a href="../../learn/">Learn AI</a><i>·</i><a href="../../ai-tools/">AI Toolkit</a><i>·</i><a href="../../tools/">Free tools</a></p></div>
+<div class="fr"><p>If you are hiring, send the role on <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">LinkedIn</a> or to <a href="mailto:hello@rolegig.com">hello@rolegig.com</a> and I'll add it.</p>
+<p>Your email address is kept with Kit, the service that sends the list, and is used for nothing else.</p></div>
+</div></footer>
+</body>
+</html>

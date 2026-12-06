@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salary converter: hourly to yearly: free, in your browser | RoleGig</title>
+<meta name="description" content="Free salary converter: turn an hourly, daily, weekly, monthly or yearly rate into every other period, using your own hours and weeks. Before tax.">
+<link rel="canonical" href="https://rolegig.com/tools/salary-converter/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B6E4F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoleGig">
+<meta property="og:title" content="Salary converter: hourly to yearly: free, in your browser | RoleGig">
+<meta property="og:description" content="Free salary converter: turn an hourly, daily, weekly, monthly or yearly rate into every other period, using your own hours and weeks. Before tax.">
+<meta property="og:url" content="https://rolegig.com/tools/salary-converter/">
+<meta property="og:image" content="https://rolegig.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoleGig: weekly job lists by role">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Outfit:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../styles.css?v=927c042f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<style>
+.tsearch{margin-top:24px;max-width:520px}
+.tsearch input,.tbox input:not([type=checkbox]):not([type=range]):not([type=file]),.tbox select,.tbox textarea{width:100%;font:400 16px var(--sans);
+color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:10px 12px}
+.tbox textarea{resize:vertical;line-height:1.5}
+.tbox .mono,.tbox textarea.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.tcats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:15px}
+.tcats button{font:inherit;background:none;border:0;padding:4px 0;color:var(--body);cursor:pointer;border-bottom:2px solid transparent}
+.tcats button[aria-pressed=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+#tn{margin-top:14px;font-size:14px;color:var(--muted)}
+.tmine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
+.tmine h2{font:600 15px var(--sans);color:var(--muted)}
+.tmine ul{list-style:none;padding:0;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+#tl section{margin-top:40px}
+#tl h2{font-size:24px}
+#tl h2+p{font-size:15px;color:var(--muted);margin-top:4px}
+#tl ul{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line)}
+#tl li{padding:14px 0;border-bottom:1px solid var(--line)}
+#tl li a{font-weight:600}
+#tl li p{font-size:15px;margin-top:3px}
+.tbox{margin-top:8px;overflow-wrap:anywhere}
+.tbox h2{font:600 19px/1.3 var(--sans);color:var(--ink);margin-top:28px;letter-spacing:0}
+.tbox h2:first-child{margin-top:0}
+.tout pre,.tout code{white-space:pre-wrap;overflow-wrap:anywhere}
+.tbox label{display:block;font-size:14px;font-weight:500;color:var(--ink)}
+.tbox label>input,.tbox label>select,.tbox label>textarea,.tbox label>.tin{margin-top:6px}
+.tg2,.tg3{display:grid;gap:18px;margin-top:18px}
+.tg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tg3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.tbox>label{margin-top:18px}
+.tin{display:flex;gap:6px}
+.tin select{width:auto!important}
+.tchk{display:flex!important;align-items:center;gap:8px;font-weight:400!important}
+.tact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+.tbox .btn{border:0;cursor:pointer;font-family:var(--sans)}
+.tbox .btn:disabled{background:#9AA7A1;cursor:default}
+.btn2{font:500 15px var(--sans);color:var(--accent);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn2:hover{border-color:var(--accent)}
+.btn2:disabled{color:#9AA7A1;cursor:default;border-color:var(--line)}
+.tout{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.tout h3{font:600 16px var(--sans);color:var(--ink)}
+.tout p+p{margin-top:8px}
+.tbig{font:600 28px/1.2 var(--serif);color:var(--ink)}
+.tbig small{display:block;font:400 15px var(--sans);color:var(--muted);margin-top:4px}
+.tnote{font-size:14px;color:var(--muted);margin-top:12px}
+.tkw{list-style:none;padding:0;margin-top:8px;font-size:15px}
+.tkw li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+.tkw span{color:var(--muted);font-variant-numeric:tabular-nums}
+.tstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tstats div{padding:12px 0;font-size:14px;color:var(--muted)}
+.tstats b{display:block;font:600 24px/1.2 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.tmore{margin-top:20px;font-size:15px}
+.tmore summary{cursor:pointer;color:var(--accent)}
+.tfile input{margin-top:8px;font:400 15px var(--sans)}
+.tbox input[type=file]{display:block;max-width:100%;min-width:0}
+.tlist{padding-left:22px;margin-top:16px}
+.tlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tlist small{color:var(--muted)}
+.tlist .btn2{padding:4px 10px;font-size:14px;margin-left:4px}
+.tprev{max-height:320px;width:auto;margin-top:16px;border:1px solid var(--line)}
+.thow{padding-left:22px;margin-top:12px}
+.thow li{margin-bottom:6px}
+.tpriv{margin-top:18px;font-size:15px}
+#fav{margin-top:18px}
+.trel{list-style:none;padding:0;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 22px}
+.tdrop{margin-top:26px;max-width:640px;border:1px dashed #AAB5AF;border-radius:10px;padding:20px 22px;font-size:16px}
+.tdrop.on{border-color:var(--accent);background:var(--soft)}
+.tpick{color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tpick input{position:absolute;width:1px;height:1px;opacity:0}
+.tpick:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#tsug{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#tsug ul{list-style:none;padding:0;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.tprivacy{max-width:68ch;margin-top:14px}
+.tprivacy p,.tprivacy ol{margin-top:12px}
+.tprivacy h3{font-size:20px;margin-top:26px}
+.tprivacy code{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+@media (max-width:760px){.tg2,.tg3,.tmine,#tl ul{grid-template-columns:1fr}.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RoleGig","item":"https://rolegig.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://rolegig.com/tools/"},{"@type":"ListItem","position":3,"name":"Salary converter: hourly to yearly","item":"https://rolegig.com/tools/salary-converter/"}]},{"@type":"WebApplication","name":"Salary converter: hourly to yearly","url":"https://rolegig.com/tools/salary-converter/","description":"Free salary converter: turn an hourly, daily, weekly, monthly or yearly rate into every other period, using your own hours and weeks. Before tax.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"HowTo","name":"How to use the salary converter: hourly to yearly","step":[{"@type":"HowToStep","position":1,"text":"Enter the amount and pick its period."},{"@type":"HowToStep","position":2,"text":"Check the hours a week, days a week and working weeks a year."},{"@type":"HowToStep","position":3,"text":"Read the same pay for every period below."}]}]}</script>
+</head>
+<body data-tool="salary-converter">
+<a class="skip" href="#main">Skip to the list</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a>
+<nav aria-label="Site"><a class="opt3" href="../../#editions">Editions</a><a class="opt" href="../../#archive">Archive</a><a href="../../learn/"><span class="opt">Free </span>AI courses</a><a class="opt2" href="../../ai-tools/">AI Toolkit</a><a href="../../tools/">Tools</a><a class="cta" href="../../#subscribe">Subscribe</a></nav>
+</div></header>
+<main id="main">
+<section class="mast"><div class="wrap">
+<p class="crumb"><a href="../../">RoleGig</a><i>/</i><a href="../../tools/">Tools</a><i>/</i><a href="../../tools/#career">Career</a></p>
+<h1>Salary converter: hourly to yearly</h1>
+<p class="lede">Job posts quote pay per hour, day, month or year, which makes them hard to compare. Enter an amount and its period, set your hours and working weeks, and see the same pay for every period. Figures are before tax and deductions.</p>
+<button class="btn2" id="fav" hidden aria-pressed="false">Save to your tools</button>
+</div></section>
+<section class="sec"><div class="wrap"><div class="tbox"><div class="tg2"><label>Pay<span class="tin"><input type="number" id="a" min="0" step="any" placeholder="eg 25"><select id="p"><option value="h">per hour</option><option value="d">per day</option><option value="w">per week</option><option value="m">per month</option><option value="y" selected>per year</option></select></span></label></div>
+<div class="tg3"><label>Hours a week<input type="number" id="h" min="1" max="168" step="any" value="40"></label>
+<label>Days a week<input type="number" id="dw" min="1" max="7" step="any" value="5"></label>
+<label>Paid weeks a year<input type="number" id="wy" min="1" max="53" step="any" value="52"></label></div>
+<div id="out" class="tout" aria-live="polite" hidden></div></div>
+<p class="tpriv">What you type stays on this device: this
+page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></div></section>
+<section class="sec alt"><div class="wrap">
+<h2>How to use it</h2><ol class="thow"><li>Enter the amount and pick its period.</li><li>Check the hours a week, days a week and working weeks a year.</li><li>Read the same pay for every period below.</li></ol>
+<h2 class="h2b">More career tools</h2>
+<ul class="trel"><li><a href="../resume-keyword-checker/">Resume keyword checker</a></li><li><a href="../notice-period-calculator/">Notice period calculator</a></li><li><a href="../resume-bullet-checker/">Resume bullet point checker</a></li><li><a href="../job-post-analyser/">Job post analyser</a></li><li><a href="../cover-letter-builder/">Cover letter builder</a></li><li><a href="../job-offer-comparison/">Job offer comparison calculator</a></li><li><a href="../pay-rise-calculator/">Pay rise calculator</a></li><li><a href="../experience-calculator/">Work experience calculator</a></li><li><a href="../">All tools</a></li></ul>
+</div></section>
+<script src="../tools.js?v=927c042f"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{function run(){const a=+T.$("#a").value,h=+T.$("#h").value,dw=+T.$("#dw").value,wy=+T.$("#wy").value,p=T.$("#p").value;
+ if(!T.$("#a").value){T.$("#out").hidden=true;return}
+ if(!(a>=0)||!(h>0)||!(dw>0)||!(wy>0)||dw>7||h>168){T.say("#out","Enter a pay amount of 0 or more, and hours, days and weeks above 0.");return}
+ const y={h:a*h*wy,d:a*dw*wy,w:a*wy,m:a*12,y:a}[p];
+ const rows=[["Per hour",y/(h*wy)],["Per day",y/(dw*wy)],["Per week",y/wy],["Per month",y/12],["Per year",y]];
+ T.say("#out",`<ul class="tkw">${rows.map(([k,n])=>`<li>${k}<span>${T.num(n,2)}</span></li>`).join("")}</ul>
+<p class="tnote">A day here is ${T.num(h/dw,2)} hours (hours a week divided by days a week). A month is a twelfth of a year. Before tax and deductions, in the same currency you entered.</p>`,true)}
+T.on("input change",run);run();});</script>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fl"><a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a><p>Weekly job lists by role, put together by <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">Udaay Alney</a>.</p>
+<p class="fnav"><a href="../../about/">About</a><i>·</i><a href="../../privacy/">Privacy</a><i>·</i><a href="../../learn/">Learn AI</a><i>·</i><a href="../../ai-tools/">AI Toolkit</a><i>·</i><a href="../../tools/">Free tools</a></p></div>
+<div class="fr"><p>If you are hiring, send the role on <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">LinkedIn</a> or to <a href="mailto:hello@rolegig.com">hello@rolegig.com</a> and I'll add it.</p>
+<p>Your email address is kept with Kit, the service that sends the list, and is used for nothing else.</p></div>
+</div></footer>
+</body>
+</html>

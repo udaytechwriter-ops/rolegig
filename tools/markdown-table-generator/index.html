@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown table generator: free, in your browser | RoleGig</title>
+<meta name="description" content="Free Markdown table generator: paste CSV or cells copied from Excel or Google Sheets and get a neat Markdown table with the column alignment you choose.">
+<link rel="canonical" href="https://rolegig.com/tools/markdown-table-generator/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B6E4F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoleGig">
+<meta property="og:title" content="Markdown table generator: free, in your browser | RoleGig">
+<meta property="og:description" content="Free Markdown table generator: paste CSV or cells copied from Excel or Google Sheets and get a neat Markdown table with the column alignment you choose.">
+<meta property="og:url" content="https://rolegig.com/tools/markdown-table-generator/">
+<meta property="og:image" content="https://rolegig.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoleGig: weekly job lists by role">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Outfit:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../styles.css?v=927c042f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<style>
+.tsearch{margin-top:24px;max-width:520px}
+.tsearch input,.tbox input:not([type=checkbox]):not([type=range]):not([type=file]),.tbox select,.tbox textarea{width:100%;font:400 16px var(--sans);
+color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:10px 12px}
+.tbox textarea{resize:vertical;line-height:1.5}
+.tbox .mono,.tbox textarea.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.tcats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:15px}
+.tcats button{font:inherit;background:none;border:0;padding:4px 0;color:var(--body);cursor:pointer;border-bottom:2px solid transparent}
+.tcats button[aria-pressed=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+#tn{margin-top:14px;font-size:14px;color:var(--muted)}
+.tmine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
+.tmine h2{font:600 15px var(--sans);color:var(--muted)}
+.tmine ul{list-style:none;padding:0;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+#tl section{margin-top:40px}
+#tl h2{font-size:24px}
+#tl h2+p{font-size:15px;color:var(--muted);margin-top:4px}
+#tl ul{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line)}
+#tl li{padding:14px 0;border-bottom:1px solid var(--line)}
+#tl li a{font-weight:600}
+#tl li p{font-size:15px;margin-top:3px}
+.tbox{margin-top:8px;overflow-wrap:anywhere}
+.tbox h2{font:600 19px/1.3 var(--sans);color:var(--ink);margin-top:28px;letter-spacing:0}
+.tbox h2:first-child{margin-top:0}
+.tout pre,.tout code{white-space:pre-wrap;overflow-wrap:anywhere}
+.tbox label{display:block;font-size:14px;font-weight:500;color:var(--ink)}
+.tbox label>input,.tbox label>select,.tbox label>textarea,.tbox label>.tin{margin-top:6px}
+.tg2,.tg3{display:grid;gap:18px;margin-top:18px}
+.tg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tg3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.tbox>label{margin-top:18px}
+.tin{display:flex;gap:6px}
+.tin select{width:auto!important}
+.tchk{display:flex!important;align-items:center;gap:8px;font-weight:400!important}
+.tact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+.tbox .btn{border:0;cursor:pointer;font-family:var(--sans)}
+.tbox .btn:disabled{background:#9AA7A1;cursor:default}
+.btn2{font:500 15px var(--sans);color:var(--accent);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn2:hover{border-color:var(--accent)}
+.btn2:disabled{color:#9AA7A1;cursor:default;border-color:var(--line)}
+.tout{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.tout h3{font:600 16px var(--sans);color:var(--ink)}
+.tout p+p{margin-top:8px}
+.tbig{font:600 28px/1.2 var(--serif);color:var(--ink)}
+.tbig small{display:block;font:400 15px var(--sans);color:var(--muted);margin-top:4px}
+.tnote{font-size:14px;color:var(--muted);margin-top:12px}
+.tkw{list-style:none;padding:0;margin-top:8px;font-size:15px}
+.tkw li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+.tkw span{color:var(--muted);font-variant-numeric:tabular-nums}
+.tstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tstats div{padding:12px 0;font-size:14px;color:var(--muted)}
+.tstats b{display:block;font:600 24px/1.2 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.tmore{margin-top:20px;font-size:15px}
+.tmore summary{cursor:pointer;color:var(--accent)}
+.tfile input{margin-top:8px;font:400 15px var(--sans)}
+.tbox input[type=file]{display:block;max-width:100%;min-width:0}
+.tlist{padding-left:22px;margin-top:16px}
+.tlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tlist small{color:var(--muted)}
+.tlist .btn2{padding:4px 10px;font-size:14px;margin-left:4px}
+.tprev{max-height:320px;width:auto;margin-top:16px;border:1px solid var(--line)}
+.thow{padding-left:22px;margin-top:12px}
+.thow li{margin-bottom:6px}
+.tpriv{margin-top:18px;font-size:15px}
+#fav{margin-top:18px}
+.trel{list-style:none;padding:0;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 22px}
+.tdrop{margin-top:26px;max-width:640px;border:1px dashed #AAB5AF;border-radius:10px;padding:20px 22px;font-size:16px}
+.tdrop.on{border-color:var(--accent);background:var(--soft)}
+.tpick{color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tpick input{position:absolute;width:1px;height:1px;opacity:0}
+.tpick:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#tsug{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#tsug ul{list-style:none;padding:0;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.tprivacy{max-width:68ch;margin-top:14px}
+.tprivacy p,.tprivacy ol{margin-top:12px}
+.tprivacy h3{font-size:20px;margin-top:26px}
+.tprivacy code{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+@media (max-width:760px){.tg2,.tg3,.tmine,#tl ul{grid-template-columns:1fr}.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RoleGig","item":"https://rolegig.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://rolegig.com/tools/"},{"@type":"ListItem","position":3,"name":"Markdown table generator","item":"https://rolegig.com/tools/markdown-table-generator/"}]},{"@type":"WebApplication","name":"Markdown table generator","url":"https://rolegig.com/tools/markdown-table-generator/","description":"Free Markdown table generator: paste CSV or cells copied from Excel or Google Sheets and get a neat Markdown table with the column alignment you choose.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"HowTo","name":"How to use the markdown table generator","step":[{"@type":"HowToStep","position":1,"text":"Paste CSV, or cells copied from a spreadsheet."},{"@type":"HowToStep","position":2,"text":"Choose the alignment and whether the first row is a header."},{"@type":"HowToStep","position":3,"text":"Copy the Markdown table."}]}]}</script>
+</head>
+<body data-tool="markdown-table-generator">
+<a class="skip" href="#main">Skip to the list</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a>
+<nav aria-label="Site"><a class="opt3" href="../../#editions">Editions</a><a class="opt" href="../../#archive">Archive</a><a href="../../learn/"><span class="opt">Free </span>AI courses</a><a class="opt2" href="../../ai-tools/">AI Toolkit</a><a href="../../tools/">Tools</a><a class="cta" href="../../#subscribe">Subscribe</a></nav>
+</div></header>
+<main id="main">
+<section class="mast"><div class="wrap">
+<p class="crumb"><a href="../../">RoleGig</a><i>/</i><a href="../../tools/">Tools</a><i>/</i><a href="../../tools/#data">Data</a></p>
+<h1>Markdown table generator</h1>
+<p class="lede">Markdown tables are fiddly to type by hand. Copy cells from Excel or Google Sheets, or paste a CSV, and get a table for GitHub, a README, Notion or a chat, with the columns lined up.</p>
+<button class="btn2" id="fav" hidden aria-pressed="false">Save to your tools</button>
+</div></section>
+<section class="sec"><div class="wrap"><div class="tbox"><label>CSV or spreadsheet cells<textarea id="t" rows="10" class="mono" spellcheck="false" placeholder="Paste CSV, or copy cells from Excel or Google Sheets and paste them here"></textarea></label>
+<div class="tg3"><label>Alignment<select id="al"><option value="l">Left</option><option value="c">Centre</option><option value="r">Right</option><option value="n">None</option></select></label>
+<label class="tchk"><input type="checkbox" id="hd" checked> First row is a header</label></div>
+<div id="out" class="tout" hidden><p id="msg" aria-live="polite"></p>
+<label>Markdown<textarea id="r" rows="10" class="mono" readonly></textarea></label>
+<p class="tact"><button class="btn" id="cp">Copy Markdown</button></p></div></div>
+<p class="tpriv">Your file stays on this device: this
+page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></div></section>
+<section class="sec alt"><div class="wrap">
+<h2>How to use it</h2><ol class="thow"><li>Paste CSV, or cells copied from a spreadsheet.</li><li>Choose the alignment and whether the first row is a header.</li><li>Copy the Markdown table.</li></ol>
+<h2 class="h2b">More data tools</h2>
+<ul class="trel"><li><a href="../csv-json-converter/">CSV to JSON converter</a></li><li><a href="../csv-cleaner/">CSV cleaner</a></li><li><a href="../csv-to-chart/">CSV to chart maker</a></li><li><a href="../">All tools</a></li></ul>
+</div></section>
+<script src="../tools.js?v=927c042f"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{function csv(s,d){s=s.replace(/^﻿/,"");const rows=[];let row=[],f="",q=false;
+ for(let i=0;i<s.length;i++){const c=s[i];
+  if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"'&&f==="")q=true;
+  else if(c===d){row.push(f);f=""}
+  else if(c==="\n"||c==="\r"){if(c==="\r"&&s[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}
+  else f+=c}
+ if(q)throw new Error("A quoted value is never closed. Look for a missing quote mark.");
+ if(f!==""||row.length){row.push(f);rows.push(row)}
+ return rows}
+// the delimiter used most in the first line, outside quotes (tab wins a tie, for cells pasted from a spreadsheet)
+function guess(s){const l=(s.replace(/^﻿/,"").match(/^[^\r\n]*/)||[""])[0];let best=",",n=0;
+ for(const d of ["\t",",",";"]){let c=0,q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===d&&!q)c++}if(c>n){n=c;best=d}}return best}
+const cell=(v,d)=>/[",\r\n]/.test(v)||v.includes(d)?'"'+v.replace(/"/g,'""')+'"':v;
+function run(){const s=T.$("#t").value,msg=T.$("#msg");T.$("#out").hidden=false;T.$("#r").value="";
+ if(!s.trim()){msg.textContent="Paste some rows first.";return}
+ let rows;try{rows=csv(s,guess(s)).filter(r=>r.length>1||r[0]!=="")}catch(e){msg.textContent=e.message;return}
+ const w=rows.reduce((m,r)=>Math.max(m,r.length),0),fix=v=>v.trim().replace(/\|/g,"\\|").replace(/\r?\n/g,"<br>");
+ rows=rows.map(r=>Array.from({length:w},(_,i)=>fix(r[i]||"")));
+ if(!T.$("#hd").checked)rows.unshift(rows[0].map((_,i)=>"Column "+(i+1)));
+ const len=v=>[...v].length,wd=rows[0].map((_,i)=>rows.reduce((m,r)=>Math.max(m,len(r[i])),3)),al=T.$("#al").value;
+ const line=r=>"| "+r.map((v,i)=>v+" ".repeat(wd[i]-len(v))).join(" | ")+" |";
+ const sep=wd.map(n=>al==="l"?":"+"-".repeat(n-1):al==="c"?":"+"-".repeat(n-2)+":":al==="r"?"-".repeat(n-1)+":":"-".repeat(n));
+ T.$("#r").value=[line(rows[0]),"| "+sep.join(" | ")+" |",...rows.slice(1).map(line)].join("\n");
+ msg.textContent=`${T.num(rows.length-1)} ${rows.length===2?"row":"rows"} and ${w} ${w===1?"column":"columns"}.`}
+T.on("input change",run);T.$("#cp").onclick=e=>T.copy(T.$("#r").value,e.target);});</script>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fl"><a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a><p>Weekly job lists by role, put together by <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">Udaay Alney</a>.</p>
+<p class="fnav"><a href="../../about/">About</a><i>·</i><a href="../../privacy/">Privacy</a><i>·</i><a href="../../learn/">Learn AI</a><i>·</i><a href="../../ai-tools/">AI Toolkit</a><i>·</i><a href="../../tools/">Free tools</a></p></div>
+<div class="fr"><p>If you are hiring, send the role on <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">LinkedIn</a> or to <a href="mailto:hello@rolegig.com">hello@rolegig.com</a> and I'll add it.</p>
+<p>Your email address is kept with Kit, the service that sends the list, and is used for nothing else.</p></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job post analyser: free, in your browser | RoleGig</title>
+<meta name="description" content="Free job post analyser: paste a job description to pull out years of experience, pay, remote or hybrid wording, visa sponsorship, skills and red flags.">
+<link rel="canonical" href="https://rolegig.com/tools/job-post-analyser/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B6E4F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoleGig">
+<meta property="og:title" content="Job post analyser: free, in your browser | RoleGig">
+<meta property="og:description" content="Free job post analyser: paste a job description to pull out years of experience, pay, remote or hybrid wording, visa sponsorship, skills and red flags.">
+<meta property="og:url" content="https://rolegig.com/tools/job-post-analyser/">
+<meta property="og:image" content="https://rolegig.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoleGig: weekly job lists by role">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Outfit:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../styles.css?v=927c042f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<style>
+.tsearch{margin-top:24px;max-width:520px}
+.tsearch input,.tbox input:not([type=checkbox]):not([type=range]):not([type=file]),.tbox select,.tbox textarea{width:100%;font:400 16px var(--sans);
+color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:10px 12px}
+.tbox textarea{resize:vertical;line-height:1.5}
+.tbox .mono,.tbox textarea.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.tcats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:15px}
+.tcats button{font:inherit;background:none;border:0;padding:4px 0;color:var(--body);cursor:pointer;border-bottom:2px solid transparent}
+.tcats button[aria-pressed=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+#tn{margin-top:14px;font-size:14px;color:var(--muted)}
+.tmine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
+.tmine h2{font:600 15px var(--sans);color:var(--muted)}
+.tmine ul{list-style:none;padding:0;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+#tl section{margin-top:40px}
+#tl h2{font-size:24px}
+#tl h2+p{font-size:15px;color:var(--muted);margin-top:4px}
+#tl ul{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line)}
+#tl li{padding:14px 0;border-bottom:1px solid var(--line)}
+#tl li a{font-weight:600}
+#tl li p{font-size:15px;margin-top:3px}
+.tbox{margin-top:8px;overflow-wrap:anywhere}
+.tbox h2{font:600 19px/1.3 var(--sans);color:var(--ink);margin-top:28px;letter-spacing:0}
+.tbox h2:first-child{margin-top:0}
+.tout pre,.tout code{white-space:pre-wrap;overflow-wrap:anywhere}
+.tbox label{display:block;font-size:14px;font-weight:500;color:var(--ink)}
+.tbox label>input,.tbox label>select,.tbox label>textarea,.tbox label>.tin{margin-top:6px}
+.tg2,.tg3{display:grid;gap:18px;margin-top:18px}
+.tg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tg3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.tbox>label{margin-top:18px}
+.tin{display:flex;gap:6px}
+.tin select{width:auto!important}
+.tchk{display:flex!important;align-items:center;gap:8px;font-weight:400!important}
+.tact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+.tbox .btn{border:0;cursor:pointer;font-family:var(--sans)}
+.tbox .btn:disabled{background:#9AA7A1;cursor:default}
+.btn2{font:500 15px var(--sans);color:var(--accent);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn2:hover{border-color:var(--accent)}
+.btn2:disabled{color:#9AA7A1;cursor:default;border-color:var(--line)}
+.tout{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.tout h3{font:600 16px var(--sans);color:var(--ink)}
+.tout p+p{margin-top:8px}
+.tbig{font:600 28px/1.2 var(--serif);color:var(--ink)}
+.tbig small{display:block;font:400 15px var(--sans);color:var(--muted);margin-top:4px}
+.tnote{font-size:14px;color:var(--muted);margin-top:12px}
+.tkw{list-style:none;padding:0;margin-top:8px;font-size:15px}
+.tkw li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+.tkw span{color:var(--muted);font-variant-numeric:tabular-nums}
+.tstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tstats div{padding:12px 0;font-size:14px;color:var(--muted)}
+.tstats b{display:block;font:600 24px/1.2 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.tmore{margin-top:20px;font-size:15px}
+.tmore summary{cursor:pointer;color:var(--accent)}
+.tfile input{margin-top:8px;font:400 15px var(--sans)}
+.tbox input[type=file]{display:block;max-width:100%;min-width:0}
+.tlist{padding-left:22px;margin-top:16px}
+.tlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tlist small{color:var(--muted)}
+.tlist .btn2{padding:4px 10px;font-size:14px;margin-left:4px}
+.tprev{max-height:320px;width:auto;margin-top:16px;border:1px solid var(--line)}
+.thow{padding-left:22px;margin-top:12px}
+.thow li{margin-bottom:6px}
+.tpriv{margin-top:18px;font-size:15px}
+#fav{margin-top:18px}
+.trel{list-style:none;padding:0;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 22px}
+.tdrop{margin-top:26px;max-width:640px;border:1px dashed #AAB5AF;border-radius:10px;padding:20px 22px;font-size:16px}
+.tdrop.on{border-color:var(--accent);background:var(--soft)}
+.tpick{color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tpick input{position:absolute;width:1px;height:1px;opacity:0}
+.tpick:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#tsug{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#tsug ul{list-style:none;padding:0;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.tprivacy{max-width:68ch;margin-top:14px}
+.tprivacy p,.tprivacy ol{margin-top:12px}
+.tprivacy h3{font-size:20px;margin-top:26px}
+.tprivacy code{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+@media (max-width:760px){.tg2,.tg3,.tmine,#tl ul{grid-template-columns:1fr}.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RoleGig","item":"https://rolegig.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://rolegig.com/tools/"},{"@type":"ListItem","position":3,"name":"Job post analyser","item":"https://rolegig.com/tools/job-post-analyser/"}]},{"@type":"WebApplication","name":"Job post analyser","url":"https://rolegig.com/tools/job-post-analyser/","description":"Free job post analyser: paste a job description to pull out years of experience, pay, remote or hybrid wording, visa sponsorship, skills and red flags.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"HowTo","name":"How to use the job post analyser","step":[{"@type":"HowToStep","position":1,"text":"Paste the full job post."},{"@type":"HowToStep","position":2,"text":"Select Analyse post."},{"@type":"HowToStep","position":3,"text":"Read each section. Where it says not stated, ask the recruiter before you spend time on the application."}]}]}</script>
+</head>
+<body data-tool="job-post-analyser">
+<a class="skip" href="#main">Skip to the list</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a>
+<nav aria-label="Site"><a class="opt3" href="../../#editions">Editions</a><a class="opt" href="../../#archive">Archive</a><a href="../../learn/"><span class="opt">Free </span>AI courses</a><a class="opt2" href="../../ai-tools/">AI Toolkit</a><a href="../../tools/">Tools</a><a class="cta" href="../../#subscribe">Subscribe</a></nav>
+</div></header>
+<main id="main">
+<section class="mast"><div class="wrap">
+<p class="crumb"><a href="../../">RoleGig</a><i>/</i><a href="../../tools/">Tools</a><i>/</i><a href="../../tools/#career">Career</a></p>
+<h1>Job post analyser</h1>
+<p class="lede">Job posts bury the details that decide whether to apply: years of experience, pay, where you would work and whether they sponsor visas. Paste a post and this lists each of those in its own section, with the skills it names and phrases worth asking about.</p>
+<button class="btn2" id="fav" hidden aria-pressed="false">Save to your tools</button>
+</div></section>
+<section class="sec"><div class="wrap"><div class="tbox"><label>Job post<textarea id="jd" rows="14" placeholder="Paste the job description"></textarea></label>
+<p class="tact"><button class="btn" id="go">Analyse post</button></p>
+<div id="out" class="tout" aria-live="polite" hidden></div></div>
+<p class="tpriv">What you type stays on this device: this
+page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></div></section>
+<section class="sec alt"><div class="wrap">
+<h2>How to use it</h2><ol class="thow"><li>Paste the full job post.</li><li>Select Analyse post.</li><li>Read each section. Where it says not stated, ask the recruiter before you spend time on the application.</li></ol>
+<h2 class="h2b">More career tools</h2>
+<ul class="trel"><li><a href="../resume-keyword-checker/">Resume keyword checker</a></li><li><a href="../notice-period-calculator/">Notice period calculator</a></li><li><a href="../resume-bullet-checker/">Resume bullet point checker</a></li><li><a href="../cover-letter-builder/">Cover letter builder</a></li><li><a href="../salary-converter/">Salary converter: hourly to yearly</a></li><li><a href="../job-offer-comparison/">Job offer comparison calculator</a></li><li><a href="../pay-rise-calculator/">Pay rise calculator</a></li><li><a href="../experience-calculator/">Work experience calculator</a></li><li><a href="../">All tools</a></li></ul>
+</div></section>
+<script src="../tools.js?v=927c042f"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const SK=("javascript|typescript|java|kotlin|scala|ruby|php|c++|c#|.net|asp.net|golang|rust|swift|objective-c|python|html|css|sass|"+
+"sql|nosql|graphql|rest|node.js|express|django|flask|fastapi|spring boot|rails|laravel|react|angular|vue|next.js|svelte|redux|"+
+"tailwind|jquery|webpack|vite|jest|mocha|pytest|junit|mongodb|postgresql|mysql|redis|elasticsearch|kafka|rabbitmq|dynamodb|"+
+"firebase|supabase|ios|android|react native|flutter|microservices|aws|azure|gcp|docker|kubernetes|terraform|ansible|jenkins|"+
+"github actions|gitlab|ci/cd|linux|bash|powershell|git|prometheus|grafana|datadog|llm|openai|langchain|pytorch|tensorflow|"+
+"machine learning|deep learning|nlp|computer vision|pandas|numpy|spark|hadoop|airflow|dbt|snowflake|bigquery|redshift|etl|"+
+"tableau|power bi|looker|excel|google analytics|ga4|statistics|data modelling|data modeling|a/b testing|test automation|"+
+"manual testing|regression testing|api testing|performance testing|selenium|cypress|playwright|appium|postman|jmeter|testrail|"+
+"cucumber|bdd|tdd|agile|scrum|kanban|jira|confluence|roadmap|okrs|user research|product discovery|stakeholder management|"+
+"amplitude|mixpanel|figma|sketch|adobe xd|photoshop|illustrator|ux|ui|accessibility|wcag|seo|sem|google ads|copywriting|"+
+"technical writing|content strategy|editing|proofreading|wordpress|markdown|salesforce|hubspot|sap|servicenow|zendesk|crm|"+
+"oauth|cybersecurity|networking").split("|");
+const WARN=["fast-paced","fast paced","wear many hats","rockstar","rock star","ninja","guru","unpaid","commission only","commission-only",
+"family","work hard, play hard","work hard play hard","hustle","high-pressure","high pressure","whatever it takes","urgent hire",
+"immediate start","other duties as assigned","thick skin","competitive salary","exposure"];
+const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const cnt=(t,s)=>(t.match(new RegExp("(?:^|[^a-z0-9+#])"+rx(s)+"(?![a-z0-9+#])","g"))||[]).length;
+const uniq=a=>[...new Set(a.map(x=>x.trim().replace(/\s+/g," ")))];
+const NS="<p>Not stated.</p>";
+const kw=a=>a.length?`<ul class="tkw">${a.map(([k,n])=>`<li>${T.esc(k)}<span>${n}×</span></li>`).join("")}</ul>`:NS;
+const ul=a=>a.length?`<ul>${a.map(x=>`<li>${T.esc(x)}</li>`).join("")}</ul>`:NS;
+const CUR="(?:[$\u00a3\u20ac\u20b9\u00a5]|\\b(?:USD|GBP|EUR|INR|AED|SAR|QAR|KWD|CAD|AUD|NZD|SGD|CHF|JPY|CNY)\\b|\\bRs\\.?)";
+const AMT="\\d[\\d,.]*\\s?(?:k|K|m|M|lakhs?|crores?|LPA)?";
+const PAY1=new RegExp(CUR+"\\s?"+AMT+"(?:\\s?(?:-|to|\u2013)\\s?"+CUR+"?\\s?"+AMT+")?","g");
+const PAY2=/\b\d[\d,.]*\s?(?:k|K)?\s?(?:USD|GBP|EUR|INR|AED|SAR|QAR|CAD|AUD|SGD|LPA|lakhs?|per annum|per hour|an hour|a year)\b/g;
+T.$("#go").onclick=()=>{const raw=T.$("#jd").value,t=raw.toLowerCase();
+ if(raw.trim().length<40){T.say("#out","Paste the whole job post. That is too short to analyse.");return}
+ const sent=raw.split(/\n+|[.!?]\s+/).map(s=>s.trim()).filter(Boolean);
+ const yrs=uniq(raw.match(/\b(?:minimum of |at least |over )?\d{1,2}\s*(?:\+|plus)?\s*(?:(?:-|to|\u2013)\s*\d{1,2}\s*\+?\s*)?(?:years?|yrs?)\b(?:\s+[A-Za-z]+){0,3}/gi)||[]).slice(0,8);
+ const sen={};(t.match(/\b(intern|internship|graduate|entry[- ]level|junior|associate|mid[- ]level|intermediate|senior|lead|principal|staff|head of|manager|director|vice president|vp|chief)\b/g)||[]).forEach(x=>sen[x]=(sen[x]||0)+1);
+ const p1=raw.match(PAY1)||[],pay=uniq([...p1,...(raw.match(PAY2)||[]).filter(x=>!p1.some(y=>y.includes(x.match(/\d[\d,.]*/)[0])))]).filter(x=>/\d/.test(x)).slice(0,8);
+ const mode=uniq(t.match(/\b(fully remote|remote[- ]first|remote|hybrid|on[- ]site|onsite|in[- ]office|office[- ]based|work from home|wfh|\d days? (?:a week |per week )?in (?:the )?office)\b/g)||[]);
+ const visa=sent.filter(s=>/sponsor|visa|right to work|authori[sz]ed to work|eligible to work|work permit|citizens? only|security clearance|green card/i.test(s)).slice(0,5);
+ const vtag=visa.some(s=>/\b(no|not|unable to|cannot|can't|won't|will not|do not|does not)\b[^.]{0,30}sponsor/i.test(s))?"<p><b>It appears not to sponsor visas.</b> Read the wording below.</p>":visa.some(s=>/sponsor/i.test(s))?"<p><b>It mentions sponsorship.</b> Read the wording below.</p>":"";
+ const sk=SK.map(s=>[s,cnt(t,s)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+ const wn=WARN.map(s=>[s,cnt(t,s)]).filter(x=>x[1]);
+ T.say("#out",`<h3>Experience asked for</h3>${ul(yrs)}
+<h3>Seniority words</h3>${kw(Object.entries(sen).sort((a,b)=>b[1]-a[1]))}
+<h3>Pay</h3>${ul(pay)}${pay.length?'<p class="tnote">Check the currency and whether it is per hour, month or year. A $ sign does not say which dollar.</p>':""}
+<h3>Where you would work</h3>${ul(mode)}
+<h3>Visa sponsorship and right to work</h3>${visa.length?vtag+ul(visa):NS}
+<h3>Skills named (${sk.length})</h3>${kw(sk)}
+<h3>Phrases to ask about</h3>${wn.length?kw(wn)+'<p class="tnote">These are not always bad signs. Ask what they mean in practice.</p>':"<p>None found.</p>"}
+<p class="tnote">This matches words and patterns, so it can miss things or pick up a number out of context. Read the post too.</p>`,true)};});</script>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fl"><a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a><p>Weekly job lists by role, put together by <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">Udaay Alney</a>.</p>
+<p class="fnav"><a href="../../about/">About</a><i>·</i><a href="../../privacy/">Privacy</a><i>·</i><a href="../../learn/">Learn AI</a><i>·</i><a href="../../ai-tools/">AI Toolkit</a><i>·</i><a href="../../tools/">Free tools</a></p></div>
+<div class="fr"><p>If you are hiring, send the role on <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">LinkedIn</a> or to <a href="mailto:hello@rolegig.com">hello@rolegig.com</a> and I'll add it.</p>
+<p>Your email address is kept with Kit, the service that sends the list, and is used for nothing else.</p></div>
+</div></footer>
+</body>
+</html>

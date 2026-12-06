@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV to chart maker: free, in your browser | RoleGig</title>
+<meta name="description" content="Free CSV to chart maker: paste or open a CSV, pick the label and value columns, and draw a bar or line chart. Download it as SVG or PNG.">
+<link rel="canonical" href="https://rolegig.com/tools/csv-to-chart/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B6E4F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoleGig">
+<meta property="og:title" content="CSV to chart maker: free, in your browser | RoleGig">
+<meta property="og:description" content="Free CSV to chart maker: paste or open a CSV, pick the label and value columns, and draw a bar or line chart. Download it as SVG or PNG.">
+<meta property="og:url" content="https://rolegig.com/tools/csv-to-chart/">
+<meta property="og:image" content="https://rolegig.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoleGig: weekly job lists by role">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Outfit:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../styles.css?v=927c042f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<style>
+.tsearch{margin-top:24px;max-width:520px}
+.tsearch input,.tbox input:not([type=checkbox]):not([type=range]):not([type=file]),.tbox select,.tbox textarea{width:100%;font:400 16px var(--sans);
+color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:10px 12px}
+.tbox textarea{resize:vertical;line-height:1.5}
+.tbox .mono,.tbox textarea.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.tcats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:15px}
+.tcats button{font:inherit;background:none;border:0;padding:4px 0;color:var(--body);cursor:pointer;border-bottom:2px solid transparent}
+.tcats button[aria-pressed=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+#tn{margin-top:14px;font-size:14px;color:var(--muted)}
+.tmine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
+.tmine h2{font:600 15px var(--sans);color:var(--muted)}
+.tmine ul{list-style:none;padding:0;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+#tl section{margin-top:40px}
+#tl h2{font-size:24px}
+#tl h2+p{font-size:15px;color:var(--muted);margin-top:4px}
+#tl ul{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line)}
+#tl li{padding:14px 0;border-bottom:1px solid var(--line)}
+#tl li a{font-weight:600}
+#tl li p{font-size:15px;margin-top:3px}
+.tbox{margin-top:8px;overflow-wrap:anywhere}
+.tbox h2{font:600 19px/1.3 var(--sans);color:var(--ink);margin-top:28px;letter-spacing:0}
+.tbox h2:first-child{margin-top:0}
+.tout pre,.tout code{white-space:pre-wrap;overflow-wrap:anywhere}
+.tbox label{display:block;font-size:14px;font-weight:500;color:var(--ink)}
+.tbox label>input,.tbox label>select,.tbox label>textarea,.tbox label>.tin{margin-top:6px}
+.tg2,.tg3{display:grid;gap:18px;margin-top:18px}
+.tg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tg3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.tbox>label{margin-top:18px}
+.tin{display:flex;gap:6px}
+.tin select{width:auto!important}
+.tchk{display:flex!important;align-items:center;gap:8px;font-weight:400!important}
+.tact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+.tbox .btn{border:0;cursor:pointer;font-family:var(--sans)}
+.tbox .btn:disabled{background:#9AA7A1;cursor:default}
+.btn2{font:500 15px var(--sans);color:var(--accent);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn2:hover{border-color:var(--accent)}
+.btn2:disabled{color:#9AA7A1;cursor:default;border-color:var(--line)}
+.tout{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.tout h3{font:600 16px var(--sans);color:var(--ink)}
+.tout p+p{margin-top:8px}
+.tbig{font:600 28px/1.2 var(--serif);color:var(--ink)}
+.tbig small{display:block;font:400 15px var(--sans);color:var(--muted);margin-top:4px}
+.tnote{font-size:14px;color:var(--muted);margin-top:12px}
+.tkw{list-style:none;padding:0;margin-top:8px;font-size:15px}
+.tkw li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+.tkw span{color:var(--muted);font-variant-numeric:tabular-nums}
+.tstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tstats div{padding:12px 0;font-size:14px;color:var(--muted)}
+.tstats b{display:block;font:600 24px/1.2 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.tmore{margin-top:20px;font-size:15px}
+.tmore summary{cursor:pointer;color:var(--accent)}
+.tfile input{margin-top:8px;font:400 15px var(--sans)}
+.tbox input[type=file]{display:block;max-width:100%;min-width:0}
+.tlist{padding-left:22px;margin-top:16px}
+.tlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tlist small{color:var(--muted)}
+.tlist .btn2{padding:4px 10px;font-size:14px;margin-left:4px}
+.tprev{max-height:320px;width:auto;margin-top:16px;border:1px solid var(--line)}
+.thow{padding-left:22px;margin-top:12px}
+.thow li{margin-bottom:6px}
+.tpriv{margin-top:18px;font-size:15px}
+#fav{margin-top:18px}
+.trel{list-style:none;padding:0;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 22px}
+.tdrop{margin-top:26px;max-width:640px;border:1px dashed #AAB5AF;border-radius:10px;padding:20px 22px;font-size:16px}
+.tdrop.on{border-color:var(--accent);background:var(--soft)}
+.tpick{color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tpick input{position:absolute;width:1px;height:1px;opacity:0}
+.tpick:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#tsug{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#tsug ul{list-style:none;padding:0;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.tprivacy{max-width:68ch;margin-top:14px}
+.tprivacy p,.tprivacy ol{margin-top:12px}
+.tprivacy h3{font-size:20px;margin-top:26px}
+.tprivacy code{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+@media (max-width:760px){.tg2,.tg3,.tmine,#tl ul{grid-template-columns:1fr}.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RoleGig","item":"https://rolegig.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://rolegig.com/tools/"},{"@type":"ListItem","position":3,"name":"CSV to chart maker","item":"https://rolegig.com/tools/csv-to-chart/"}]},{"@type":"WebApplication","name":"CSV to chart maker","url":"https://rolegig.com/tools/csv-to-chart/","description":"Free CSV to chart maker: paste or open a CSV, pick the label and value columns, and draw a bar or line chart. Download it as SVG or PNG.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"HowTo","name":"How to use the csv to chart maker","step":[{"@type":"HowToStep","position":1,"text":"Open a CSV file or paste CSV text with a header row."},{"@type":"HowToStep","position":2,"text":"Choose the label column, the value column and bar or line."},{"@type":"HowToStep","position":3,"text":"Download the chart as SVG or PNG."}]}]}</script>
+</head>
+<body data-tool="csv-to-chart">
+<a class="skip" href="#main">Skip to the list</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a>
+<nav aria-label="Site"><a class="opt3" href="../../#editions">Editions</a><a class="opt" href="../../#archive">Archive</a><a href="../../learn/"><span class="opt">Free </span>AI courses</a><a class="opt2" href="../../ai-tools/">AI Toolkit</a><a href="../../tools/">Tools</a><a class="cta" href="../../#subscribe">Subscribe</a></nav>
+</div></header>
+<main id="main">
+<section class="mast"><div class="wrap">
+<p class="crumb"><a href="../../">RoleGig</a><i>/</i><a href="../../tools/">Tools</a><i>/</i><a href="../../tools/#data">Data</a></p>
+<h1>CSV to chart maker</h1>
+<p class="lede">Show your applications per month, salary offers or any column of numbers as a simple chart for a report, a slide or a post. Open or paste a CSV with a header row, pick the columns and download the chart.</p>
+<button class="btn2" id="fav" hidden aria-pressed="false">Save to your tools</button>
+</div></section>
+<section class="sec"><div class="wrap"><div class="tbox"><label class="tfile">Open a CSV file<input type="file" id="f" accept=".csv,.tsv,.txt,text/csv"></label>
+<label>CSV with a header row<textarea id="t" rows="8" class="mono" spellcheck="false" placeholder="month,applications&#10;Jan,12&#10;Feb,19"></textarea></label>
+<div class="tg3"><label>Labels from<select id="lc"></select></label><label>Values from<select id="vc"></select></label>
+<label>Chart type<select id="ty"><option value="bar">Bar</option><option value="line">Line</option></select></label></div>
+<div id="out" class="tout" aria-live="polite" hidden></div>
+<p class="tnote">Numbers can include spaces, thousands commas, currency signs or %, and use a dot for decimals.</p></div>
+<p class="tpriv">Your file stays on this device: this
+page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></div></section>
+<section class="sec alt"><div class="wrap">
+<h2>How to use it</h2><ol class="thow"><li>Open a CSV file or paste CSV text with a header row.</li><li>Choose the label column, the value column and bar or line.</li><li>Download the chart as SVG or PNG.</li></ol>
+<h2 class="h2b">More data tools</h2>
+<ul class="trel"><li><a href="../csv-json-converter/">CSV to JSON converter</a></li><li><a href="../markdown-table-generator/">Markdown table generator</a></li><li><a href="../csv-cleaner/">CSV cleaner</a></li><li><a href="../">All tools</a></li></ul>
+</div></section>
+<script src="../tools.js?v=927c042f"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{function csv(s,d){s=s.replace(/^﻿/,"");const rows=[];let row=[],f="",q=false;
+ for(let i=0;i<s.length;i++){const c=s[i];
+  if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"'&&f==="")q=true;
+  else if(c===d){row.push(f);f=""}
+  else if(c==="\n"||c==="\r"){if(c==="\r"&&s[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}
+  else f+=c}
+ if(q)throw new Error("A quoted value is never closed. Look for a missing quote mark.");
+ if(f!==""||row.length){row.push(f);rows.push(row)}
+ return rows}
+// the delimiter used most in the first line, outside quotes (tab wins a tie, for cells pasted from a spreadsheet)
+function guess(s){const l=(s.replace(/^﻿/,"").match(/^[^\r\n]*/)||[""])[0];let best=",",n=0;
+ for(const d of ["\t",",",";"]){let c=0,q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===d&&!q)c++}if(c>n){n=c;best=d}}return best}
+const cell=(v,d)=>/[",\r\n]/.test(v)||v.includes(d)?'"'+v.replace(/"/g,'""')+'"':v;
+let name="chart",rows=[],head="",sv,pn,gen=0;
+const num=s=>{const x=String(s).trim().replace(/[\s,£$€¥₹%]/g,"");return x!==""&&isFinite(x)?+x:NaN};
+function load(){const s=T.$("#t").value;rows=[];
+ if(s.trim())try{rows=csv(s,guess(s)).filter(r=>r.some(v=>v.trim()))}catch(e){T.say("#out",T.esc(e.message));return false}
+ if(rows.length<2){T.say("#out","Paste a CSV with a header row and at least one row of data.");return false}
+ const h=rows[0],hj=JSON.stringify(h);if(hj===head)return true;head=hj;
+ const opt=h.map((x,i)=>`<option value="${i}">${T.esc(x.trim()||"Column "+(i+1))}</option>`).join("");
+ // first column after the labels where at least half the values are numbers
+ const vi=h.findIndex((_,i)=>i>0&&rows.slice(1).filter(r=>!isNaN(num(r[i]??""))).length>=(rows.length-1)/2);
+ T.$("#lc").innerHTML=opt;T.$("#vc").innerHTML=opt;T.$("#lc").value="0";T.$("#vc").value=String(vi>0?vi:Math.min(1,h.length-1));return true}
+function draw(){if(rows.length<2)return;const li=+T.$("#lc").value,vi=+T.$("#vc").value,line=T.$("#ty").value==="line",id=++gen;
+ const pts=[];let skip=0;rows.slice(1).forEach(r=>{const v=num(r[vi]??"");if(isNaN(v))skip++;else pts.push([String(r[li]??"").trim(),v])});
+ if(!pts.length){T.say("#out","The value column has no numbers. Choose another column.");return}
+ const n=pts.length,W=720,H=400,L=64,R=16,Tp=16,B=n>8?96:40,pw=W-L-R,ph=H-Tp-B;
+ const vs=pts.map(p=>p[1]);let lo=vs.reduce((a,b)=>Math.min(a,b),0),hi=vs.reduce((a,b)=>Math.max(a,b),0);if(lo===hi)hi=lo+1;
+ const raw=(hi-lo)/5,p10=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(x=>x*p10).find(x=>x>=raw);
+ lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;
+ const y=v=>Tp+ph-(v-lo)/(hi-lo)*ph,bw=pw/n,x=i=>L+bw*(i+.5),f1=v=>v.toFixed(1);
+ let g="",m="",lab="";
+ for(let k=0;k<=Math.round((hi-lo)/st);k++){const v=+(lo+k*st).toFixed(10),yy=f1(y(v));
+  g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#E3E7E4"/><text x="${L-8}" y="${yy}" dy="4" text-anchor="end">${T.esc(T.num(v,2))}</text>`}
+ const every=Math.ceil(n/40);
+ pts.forEach(([l,v],i)=>{const tip=`<title>${T.esc(l)}: ${T.esc(T.num(v,2))}</title>`;
+  if(!line){const y0=y(0),yv=y(v);m+=`<rect x="${f1(x(i)-bw*.35)}" y="${f1(Math.min(y0,yv))}" width="${f1(bw*.7)}" height="${f1(Math.abs(y0-yv))}" fill="#0B6E4F">${tip}</rect>`}
+  else if(n<=60)m+=`<circle cx="${f1(x(i))}" cy="${f1(y(v))}" r="3" fill="#0B6E4F">${tip}</circle>`;
+  if(i%every===0){const s=T.esc(l.length>16?l.slice(0,15)+"…":l);
+   lab+=n>8?`<text transform="translate(${f1(x(i))},${Tp+ph+12}) rotate(-45)" text-anchor="end">${s}</text>`:`<text x="${f1(x(i))}" y="${Tp+ph+20}" text-anchor="middle">${s}</text>`}});
+ if(line)m=`<polyline fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linejoin="round" points="${pts.map((p,i)=>f1(x(i))+","+f1(y(p[1]))).join(" ")}"/>`+m;
+ const title=`${rows[0][vi].trim()||"Values"} by ${rows[0][li].trim()||"label"}`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${T.esc((line?"Line":"Bar")+" chart of "+title)}" font-family="DM Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#69736E"><rect width="${W}" height="${H}" fill="#fff"/>${g}${m}<line x1="${L}" x2="${W-R}" y1="${f1(y(0))}" y2="${f1(y(0))}" stroke="#69736E"/>${lab}</svg>`;
+ if(sv)URL.revokeObjectURL(sv);sv=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));
+ T.say("#out",`<p>${T.esc(title)}: ${T.num(n)} ${n===1?"point":"points"}${skip?`. ${T.num(skip)} ${skip===1?"row was":"rows were"} skipped because the value is not a number`:""}.</p>
+${svg.replace("<svg ",'<svg style="width:100%;height:auto;max-width:720px;margin-top:12px" ')}
+<p class="tact"><a class="btn" href="${sv}" download="${T.esc(name)}.svg">Download SVG</a><span id="png"></span></p>`,true);
+ // PNG: draw the SVG file onto a canvas at twice the size
+ const im=new Image(),say=h=>{const el=T.$("#png");if(el&&id===gen)el.innerHTML=h};
+ im.onload=()=>{try{const c=document.createElement("canvas");c.width=W*2;c.height=H*2;const cx=c.getContext("2d");cx.scale(2,2);cx.drawImage(im,0,0,W,H);
+   c.toBlob(b=>{if(!b||id!==gen)return;if(pn)URL.revokeObjectURL(pn);pn=URL.createObjectURL(b);say(`<a class="btn2" href="${pn}" download="${T.esc(name)}.png">Download PNG</a>`)},"image/png")}
+  catch(e){say("This browser cannot make the PNG. The SVG download still works.")}};
+ im.onerror=()=>say("This browser cannot make the PNG. The SVG download still works.");im.src=sv}
+const all=()=>{if(load())draw()};
+T.$("#f").onchange=async e=>{const f=e.target.files[0];if(!f)return;name=f.name.replace(/\.[^.]+$/,"")||"chart";
+ try{T.$("#t").value=await f.text();all()}catch(err){T.say("#out","That file could not be read as text.")}};
+T.$("#t").addEventListener("input",all);T.on("change",draw,["#lc","#vc","#ty"]);});</script>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fl"><a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a><p>Weekly job lists by role, put together by <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">Udaay Alney</a>.</p>
+<p class="fnav"><a href="../../about/">About</a><i>·</i><a href="../../privacy/">Privacy</a><i>·</i><a href="../../learn/">Learn AI</a><i>·</i><a href="../../ai-tools/">AI Toolkit</a><i>·</i><a href="../../tools/">Free tools</a></p></div>
+<div class="fr"><p>If you are hiring, send the role on <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">LinkedIn</a> or to <a href="mailto:hello@rolegig.com">hello@rolegig.com</a> and I'll add it.</p>
+<p>Your email address is kept with Kit, the service that sends the list, and is used for nothing else.</p></div>
+</div></footer>
+</body>
+</html>
