@@ -165,11 +165,18 @@ if($("#g-list")){
  const run=()=>{const w=q.value.trim().toLowerCase();let n=0;
   es.forEach(x=>{const ok=(!cat||x.dataset.c===cat)&&(!w||x.textContent.toLowerCase().includes(w));x.hidden=!ok;n+=ok});
   ls.forEach(h=>{let s=h.nextElementSibling,v=false;while(s&&!s.classList.contains("g-l")){if(!s.hidden)v=true;s=s.nextElementSibling}h.hidden=!v});
-  $("#g-n").textContent=`${n} term${n===1?"":"s"}${cat?" in "+cat:""}`;$("#g-none").hidden=!!n;$("#g-clear").hidden=!(cat||w);
-  $$(".g-tile").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===cat)))};
+  $("#g-n").textContent=`${n} term${n===1?"":"s"}${cat?" in "+cat:""}${w?` matching “${q.value.trim()}”`:""}`;$("#g-none").hidden=!!n;$("#g-clear").hidden=!(cat||w);
+  $("#g-t").value=cat;$$("#g-tiles [data-c]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===cat)));
+  const u=new URLSearchParams();w&&u.set("q",q.value.trim());cat&&u.set("topic",cat);
+  history.replaceState(null,"",(u.toString()?"?"+u:location.pathname)+location.hash)};
+ const toTerms=()=>{if($("#terms").getBoundingClientRect().top<0)$("#terms").scrollIntoView({behavior:still?"auto":"smooth"})};
+ const pick=c=>{cat=c;run();toTerms()};
  q.addEventListener("input",run);
- $("#g-tiles").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=cat===b.dataset.c?"":b.dataset.c;run();$("#terms").scrollIntoView({behavior:still?"auto":"smooth"})});
+ $("#g-tiles").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b)pick(b.dataset.c)});
+ $("#g-t").addEventListener("change",e=>pick(e.target.value));
  $("#g-clear").addEventListener("click",()=>{cat="";q.value="";run()});
+ const p=new URLSearchParams(location.search);q.value=p.get("q")||"";cat=[...$("#g-t").options].some(o=>o.value&&o.value===p.get("topic"))?p.get("topic"):"";
+ if(q.value||cat)run();
 }
 })();
 /* frameworks page: filter by job */

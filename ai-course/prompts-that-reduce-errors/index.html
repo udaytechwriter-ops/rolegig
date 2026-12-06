@@ -251,20 +251,27 @@ button.btn{font:500 16px var(--sans);border:0;cursor:pointer;line-height:1.6}
 .c-opts button.wrong::after{content:" ✗";color:#A3402B;font-weight:600}
 /* glossary */
 .c-gl{margin-top:14px;font-size:15px;color:var(--muted)}
-.g-tiles{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
-.g-tile{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;min-height:64px;padding:14px 16px;font:inherit;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .15s}
-.g-tile:hover,.g-tile:focus-visible{border-color:var(--accent)}
-.g-tile[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.g-tile b{font:600 16px/1.3 var(--serif);color:var(--ink)}
-.g-tile span{font:600 24px/1 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums}
-.g-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
-.g-bar .c-search{flex:1 1 280px}
-.g-bar output{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
-.g-az{display:flex;flex-wrap:wrap;gap:2px 4px;margin:18px 0 6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.g-sec{padding-top:28px}
+.g-bar{position:sticky;top:63px;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;padding:12px 0 14px;background:#fff;border-bottom:1px solid var(--line);font-size:15px}
+.g-bar label{display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.g-bar .g-q{flex:1 1 300px}
+.g-bar input,.g-bar select{font:400 16px var(--sans);color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:9px 12px;min-height:44px;width:100%}
+.g-bar input:focus,.g-bar select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.g-bar .g-tsel{display:none}
+.g-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;margin-top:8px}
+.g-side{position:sticky;top:150px;align-self:start;max-height:calc(100vh - 170px);overflow-y:auto;scrollbar-width:thin;padding:14px 8px 24px 0}
+.g-side ul{list-style:none;margin:0;padding:0}
+.g-side button{display:flex;justify-content:space-between;gap:10px;width:100%;padding:7px 10px;font:inherit;font-size:15px;text-align:left;color:var(--body);background:none;border:0;border-left:2px solid transparent;cursor:pointer}
+.g-side button span{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.g-side button:hover{color:var(--accent)}
+.g-side button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-left-color:var(--accent);background:var(--soft)}
+.g-side button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.g-count{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-top:14px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.g-az{display:flex;flex-wrap:wrap;gap:2px 4px;margin:10px 0 6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .g-az a{display:inline-block;min-width:32px;padding:6px 0;text-align:center;font-weight:500;text-decoration:none}
 .g-az a:hover{text-decoration:underline}
-.g-l{font-size:26px;margin:34px 0 4px;color:var(--accent)}
-.g-e{padding:18px 0;border-bottom:1px solid var(--line);max-width:760px;scroll-margin-top:80px}
+.g-l{font-size:26px;margin:34px 0 4px;color:var(--accent);scroll-margin-top:150px}
+.g-e{padding:18px 0;border-bottom:1px solid var(--line);max-width:760px;scroll-margin-top:150px}
 .g-e h3{font-size:20px;line-height:1.3}
 .g-e p{margin-top:6px}
 .g-aka{font-size:14.5px;color:var(--muted)}
@@ -272,7 +279,7 @@ button.btn{font:500 16px var(--sans);border:0;cursor:pointer;line-height:1.6}
 .g-ex span{font-weight:600;color:var(--ink);margin-right:4px}
 .g-meta{font-size:14px;color:var(--muted)}
 .g-e:target{background:linear-gradient(90deg,rgba(11,110,79,.07),transparent);padding-left:12px;margin-left:-12px}
-@media (max-width:640px){.g-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g-tile{min-height:56px;padding:10px 12px;align-items:flex-start;flex-direction:column;gap:4px}.g-tile b{font-size:14.5px}.g-tile span{font-size:20px}}
+@media (max-width:900px){.g-layout{display:block}.g-side{display:none}.g-bar .g-tsel{display:flex;flex:1 1 100%}.g-bar{gap:8px 10px;padding:10px 0}.g-e,.g-l{scroll-margin-top:210px}}
 /* frameworks page */
 .f-tabs{display:flex;flex-wrap:wrap;gap:2px 22px;border-bottom:1px solid var(--line)}
 .f-tabs button{font:500 15.5px var(--sans);color:var(--body);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 0;min-height:44px;cursor:pointer}
@@ -290,6 +297,13 @@ button.btn{font:500 16px var(--sans);border:0;cursor:pointer;line-height:1.6}
 .f-tpl pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:14.5px/1.6 var(--sans);color:var(--ink)}
 .f-tpl mark{background:#E2EFE9;color:var(--accent-2);border-radius:3px;padding:0 2px}
 .f-meta{margin-top:12px;font-size:14px;color:var(--muted)}
+.c-fwband .c-maph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px}
+.c-fwlist{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 28px;border-top:1px solid var(--line)}
+.c-fwlist a{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--body)}
+.c-fwlist b{font:600 16.5px/1.35 var(--serif);color:var(--ink)}
+.c-fwlist span{font-size:14px;color:var(--muted)}
+.c-fwlist a:hover b{color:var(--accent);text-decoration:underline}
+@media (max-width:640px){.c-fwlist{grid-template-columns:1fr 1fr;gap:0 16px}.c-fwlist b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -299,7 +313,7 @@ button.btn{font:500 16px var(--sans);border:0;cursor:pointer;line-height:1.6}
 <nav aria-label="Site"><a class="opt3" href="../../#editions">Editions</a><a class="opt" href="../../#archive">Archive</a><a href="../../learn/"><span class="opt">Free </span>AI courses</a><a class="opt2" href="../../ai-tools/">AI Toolkit</a><a href="../../tools/">Tools</a><a class="cta" href="../../#subscribe">Subscribe</a></nav>
 </div></header>
 <main id="main">
-<nav class="lnav" aria-label="Learn AI"><div class="wrap"><a href="../../learn/">Overview</a><a href="../../ai-course/" aria-current="page">Everyday AI</a><a href="../../ai-courses/">Course Atlas</a><a href="../../ai-course/glossary/">AI Glossary</a><a href="../../ai-tools/">AI Toolkit</a><a href="../../ai-tool-directory/">AI Tools Directory</a></div></nav>
+<nav class="lnav" aria-label="Learn AI"><div class="wrap"><a href="../../learn/">Overview</a><a href="../../ai-course/" aria-current="page">Everyday AI</a><a href="../../ai-course/frameworks/">Prompt Frameworks</a><a href="../../ai-courses/">Course Atlas</a><a href="../../ai-course/glossary/">AI Glossary</a><a href="../../ai-tools/">AI Toolkit</a><a href="../../ai-tool-directory/">AI Tools Directory</a></div></nav>
 <div class="c-read" aria-hidden="true"><i id="c-readbar"></i></div>
 <article class="c-lesson" data-id="l11"><div class="wrap c-col">
 <p class="crumb"><a href="../">Everyday AI</a><i>/</i><a href="../#part-3">Part 3: Getting accurate answers</a></p>
