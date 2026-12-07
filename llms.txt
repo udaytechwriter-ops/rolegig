@@ -58,6 +58,7 @@ RoleGig is put together by Udaay Alney and comes out every Friday. Each list is 
 ## Free SEO, AEO and GEO course
 
 - [SEO, AEO and GEO course](https://rolegig.com/seo-course/): a free course in 31 short lessons, from crawling and indexing to answer boxes and being cited by AI tools.
+- [SEO Toolkit](https://rolegig.com/seo-toolkit/): five short lessons on AI assistants for SEO (skills, MCP connectors, agents, AI visibility) and a library of open-source SEO projects on GitHub sorted by job and stars.
 - [SEO glossary](https://rolegig.com/seo-course/glossary/): SEO, AEO and GEO terms in plain English, each with an official source.
 - [SEO templates](https://rolegig.com/seo-course/templates/): audit checklist, content brief, robots.txt for AI crawlers, schema and prompt tracker to copy.
 - [SEO Course Atlas](https://rolegig.com/seo-courses/): free SEO courses and official guides from Google, Bing and SEO tool makers.
