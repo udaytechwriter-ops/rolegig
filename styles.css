@@ -1,5 +1,5 @@
 :root{--ink:#17201C;--body:#38423D;--muted:#69736E;--line:#E3E7E4;--soft:#F4F6F4;--accent:#0B6E4F;--accent-2:#085A40;
---serif:'Outfit','Figtree',Helvetica,Arial,sans-serif;--sans:'Figtree',Helvetica,Arial,sans-serif;--geo:'Outfit','Figtree',Helvetica,Arial,sans-serif}
+--serif:'Outfit',Helvetica,Arial,sans-serif;--sans:'Outfit',Helvetica,Arial,sans-serif;--geo:'Outfit',Helvetica,Arial,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--body);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
@@ -360,6 +360,26 @@ body{font-size:16px}
 .hw .signup button{background:#A8E6C9;color:#071C15;font-weight:600;padding:0 22px}
 .hw .signup button:hover{background:#fff}
 .hw .fine{color:rgba(255,255,255,.6)}
+/* hero: copy left, form right on wide screens; one load sequence */
+.hw h1 span{display:inline-block}
+@media (min-width:1000px){
+.hw{min-height:100svh}
+.hw-front{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:clamp(40px,6vw,96px);align-items:center;text-align:left;max-width:1240px;padding-top:120px;padding-bottom:64px}
+.hw h1{margin-left:0;font-size:clamp(56px,6.4vw,92px)}
+.hw-lede{margin-left:0;max-width:44ch}
+.hw .signup{max-width:none;margin:0}
+.hw-form .fine{text-align:center}
+.hw::after{background:linear-gradient(90deg,#071C15 0%,rgba(7,28,21,.92) 42%,rgba(7,28,21,.74) 66%,rgba(7,28,21,.6))}}
+@media (prefers-reduced-motion:no-preference){
+.hw-wall{animation:hwfade 1.2s ease both}
+.hw-date,.hw h1 span,.hw-lede{animation:hwrise .8s cubic-bezier(.2,.7,.2,1) both}
+.hw-date{animation-delay:.05s}.hw h1 span:nth-child(1){animation-delay:.15s}.hw h1 span:nth-child(2){animation-delay:.28s}.hw h1 span:nth-child(3){animation-delay:.41s}.hw-lede{animation-delay:.6s}
+.hw-form{animation:hwslide .9s cubic-bezier(.2,.7,.2,1) .75s both}
+.hw-wall{translate:var(--px,0) var(--py,0);transition:translate .6s ease-out}}
+@keyframes hwfade{from{opacity:0}}
+@keyframes hwrise{from{opacity:0;transform:translateY(28px)}}
+@keyframes hwslide{from{opacity:0;transform:translateX(40px)}}
+@media (max-width:999px) and (prefers-reduced-motion:no-preference){@keyframes hwslide{from{opacity:0;transform:translateY(28px)}}}
 /* on the home page the top bar sits on the wall */
 .top:has(+ #main > .hw:first-child){position:relative;background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 .top:has(+ #main > .hw:first-child) .mark,.top:has(+ #main > .hw:first-child) nav>a,.top:has(+ #main > .hw:first-child) .dd>summary{color:#fff}

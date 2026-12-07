@@ -22,8 +22,8 @@
 <link rel="apple-touch-icon" href="../../assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Figtree:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../styles.css?v=a112122f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../../styles.css?v=9c8e1317">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
 <style>
 .tsearch{margin-top:24px;max-width:520px}
@@ -137,7 +137,7 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More developer tools</h2>
 <ul class="trel"><li><a href="../json-formatter/">JSON formatter and validator</a></li><li><a href="../base64-encoder/">Base64 encoder and decoder</a></li><li><a href="../url-encoder/">URL encoder and decoder</a></li><li><a href="../jwt-decoder/">JWT decoder</a></li><li><a href="../uuid-generator/">UUID generator</a></li><li><a href="../hash-generator/">Hash generator (SHA-256 and more)</a></li><li><a href="../regex-tester/">Regex tester</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../tools.js?v=a112122f3e9d"></script>
+<script src="../tools.js?v=9c8e13173e9d"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{const pad=n=>String(n).padStart(2,"0");
 function tick(){T.$("#now").innerHTML=`${Math.floor(Date.now()/1000)}<small>is the Unix time now, in seconds</small>`}
 tick();setInterval(tick,1000);
@@ -173,6 +173,6 @@ T.on("input change",fromTs,["#ts","#unit"]);T.on("input change",fromDate,["#dt",
 <p>Your email address is kept with Sender, the service that sends the list, and is used for nothing else.</p></div></footer>
 <script>document.addEventListener("click",function(v){document.querySelectorAll(".top details[open]").forEach(function(d){if(!d.contains(v.target))d.open=false})});
 document.addEventListener("keydown",function(v){if(v.key==="Escape")document.querySelectorAll(".top details[open]").forEach(function(d){d.open=false;d.querySelector("summary").focus()})});</script>
-<script>document.querySelectorAll(".ls").forEach(d=>{const s=d.firstElementChild,w=()=>matchMedia("(min-width:641px)").matches;if(!w())d.open=false;s.addEventListener("mouseenter",()=>{if(w()&&matchMedia("(hover:hover)").matches)d.open=true});s.addEventListener("click",v=>{if(w()&&d.open)v.preventDefault()});d.addEventListener("toggle",()=>{if(d.open)document.querySelectorAll(".ls").forEach(o=>{if(o!==d)o.open=false})})})</script>
+<script>(()=>{const w=document.querySelector(".hw-wall");if(!w||matchMedia("(prefers-reduced-motion:reduce),(hover:none)").matches)return;addEventListener("pointermove",e=>{w.style.setProperty("--px",(e.clientX/innerWidth-.5)*-28+"px");w.style.setProperty("--py",(e.clientY/innerHeight-.5)*-18+"px")},{passive:true})})();</script><script>document.querySelectorAll(".ls").forEach(d=>{const s=d.firstElementChild,w=()=>matchMedia("(min-width:641px)").matches;if(!w())d.open=false;s.addEventListener("mouseenter",()=>{if(w()&&matchMedia("(hover:hover)").matches)d.open=true});s.addEventListener("click",v=>{if(w()&&d.open)v.preventDefault()});d.addEventListener("toggle",()=>{if(d.open)document.querySelectorAll(".ls").forEach(o=>{if(o!==d)o.open=false})})})</script>
 </body>
 </html>
