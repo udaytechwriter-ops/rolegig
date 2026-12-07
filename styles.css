@@ -72,7 +72,6 @@ letter-spacing:-.2px}
 .lede{font-size:19px;line-height:1.55;margin-top:18px;max-width:62ch}
 .fine{font-size:13px;color:var(--muted);margin-top:8px}
 .signup{margin-top:26px;max-width:480px}
-.signup .formkit-fields{display:flex;gap:8px}
 .signup input{flex:1 1 200px;min-width:0;font:400 16px var(--sans);color:var(--ink);background:#fff;border:1px solid #BFC8C3;
 border-radius:8px;padding:12px 13px}
 .signup input::placeholder{color:#8A948F}
@@ -80,11 +79,6 @@ border-radius:8px;padding:12px 13px}
 padding:12px 18px;cursor:pointer;white-space:nowrap;transition:background .15s ease}
 .signup button:hover{background:var(--accent-2)}
 .signup button:active{transform:translateY(1px)}
-.formkit-alert{list-style:none;margin:0;padding:0}
-.formkit-alert:empty{display:none}
-.formkit-alert-error{color:#A12B2B;font-size:14px;margin-bottom:8px}
-.formkit-alert-success{background:var(--soft);border-left:3px solid var(--accent);border-radius:4px;padding:12px 14px;
-color:var(--ink);font-size:16px;text-align:left}
 .by{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;color:var(--muted)}
 .by img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none}
 .by a{color:var(--ink)}
@@ -308,7 +302,6 @@ body{font-size:16px}
 .top nav .opt,.top nav .opt2{display:none}
 .lsteps>li{grid-template-columns:40px minmax(0,1fr);gap:0 12px}
 .lsteps .n{font-size:30px}
-.signup .formkit-fields{flex-direction:column}
 .signup input{flex:none;width:100%}
 .signup button{width:100%}
 .ed{padding:22px}
@@ -366,7 +359,6 @@ body{font-size:16px}
 .hw .signup button{background:#A8E6C9;color:#071C15;font-weight:600;padding:0 22px}
 .hw .signup button:hover{background:#fff}
 .hw .fine{color:rgba(255,255,255,.6)}
-.hw .formkit-alert-success{background:#0C2B21;color:#fff;border-radius:10px;padding:16px 18px;list-style:none}
 /* on the home page the top bar sits on the wall */
 .top:has(+ #main > .hw:first-child){position:relative;top:0;background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 .top:has(+ #main > .hw:first-child) .mark,.top:has(+ #main > .hw:first-child) nav>a,.top:has(+ #main > .hw:first-child) .dd>summary{color:#fff}
