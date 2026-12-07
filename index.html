@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="./styles.css?v=f1842dd5">
+<link rel="stylesheet" href="./styles.css?v=a6626feb">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://rolegig.com/#site","url":"https://rolegig.com/","name":"RoleGig","inLanguage":"en","publisher":{"@id":"https://rolegig.com/#org"},"description":"Free weekly lists of developer, QA, AI and ML, product manager and technical writer jobs in India, the US, Canada, Europe, Australia, the Gulf and remote."},{"@type":"Organization","@id":"https://rolegig.com/#org","name":"RoleGig","url":"https://rolegig.com/","logo":"https://rolegig.com/assets/icon-512.png","email":"hello@rolegig.com","founder":{"@id":"https://rolegig.com/#udaay"}},{"@type":"Person","@id":"https://rolegig.com/#udaay","name":"Udaay Alney","url":"https://www.linkedin.com/in/alneyuday/","sameAs":["https://www.linkedin.com/in/alneyuday/"]}]}</script>
 </head>
 <body>
@@ -67,7 +67,7 @@ are left out. <a href="about/">How a list is made</a></p></div>
 <script>
 (function(){
 var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-document.querySelectorAll(".h-rail").forEach(function(r,i){
+document.querySelectorAll(".h-rail").forEach(function(r){
  var t=r.querySelector(".h-track"),a=r.querySelector(".h-arrows");a.hidden=false;
  a.addEventListener("click",function(ev){var b=ev.target.closest("button");if(b)t.scrollBy({left:b.dataset.dir*t.clientWidth*.85,behavior:still?"auto":"smooth"})});
  var x0=null,s0=0,moved=false;
@@ -76,19 +76,22 @@ document.querySelectorAll(".h-rail").forEach(function(r,i){
  window.addEventListener("pointerup",function(){x0=null;t.classList.remove("drag")});
  t.addEventListener("click",function(ev){if(moved){ev.preventDefault();moved=false}},true);
  if(still)return;
- // carousel: move one card every few seconds; stop while the reader is on the row or it is off screen
- var hold=false,seen=false,rest=0;
- r.addEventListener("mouseenter",function(){hold=true});r.addEventListener("mouseleave",function(){hold=false});
+ // continuous glide, as on a fashion lookbook: loops forever, stops on hover, focus, off screen or the pause button
+ var lis=[].slice.call(t.children),W;
+ lis.forEach(function(li){var c=li.cloneNode(true);c.setAttribute("aria-hidden","true");c.querySelectorAll("a").forEach(function(x){x.tabIndex=-1});t.appendChild(c)});
+ W=t.children[lis.length].offsetLeft-t.children[0].offsetLeft;t.style.scrollSnapType="none";
+ var pb=document.createElement("button");pb.type="button";pb.className="h-pause";pb.setAttribute("aria-label","Pause "+r.querySelector("h3").textContent);pb.textContent="❚❚";a.insertBefore(pb,a.firstChild);
+ var off=false,hold=false,seen=false,rest=0,pos=0,last=0,mine=0;
+ pb.addEventListener("click",function(){off=!off;pb.textContent=off?"▶":"❚❚";pb.setAttribute("aria-label",(off?"Play ":"Pause ")+r.querySelector("h3").textContent)});
+ t.addEventListener("mouseenter",function(){hold=true});t.addEventListener("mouseleave",function(){hold=false});
  r.addEventListener("focusin",function(){hold=true});r.addEventListener("focusout",function(){hold=false});
- t.addEventListener("pointerdown",function(){rest=Date.now()+8000});a.addEventListener("click",function(){rest=Date.now()+8000});
- new IntersectionObserver(function(e){seen=e[0].isIntersecting},{threshold:.4}).observe(t);
- setTimeout(function(){setInterval(function(){
-  if(hold||!seen||document.hidden||Date.now()<rest)return;
-  var li=t.querySelector("li"),step=li.getBoundingClientRect().width+14;
-  var from=t.scrollLeft,to=from+t.clientWidth>=t.scrollWidth-8?0:Math.min(from+step,t.scrollWidth-t.clientWidth),t0=performance.now(),d=to?650:900;
-  t.style.scrollSnapType="none";
-  (function f(now){var k=Math.min(1,(now-t0)/d),ease=1-Math.pow(1-k,3);t.scrollLeft=from+(to-from)*ease;if(k<1)requestAnimationFrame(f);else t.style.scrollSnapType=""})(t0);
- },3800)},i*700);
+ t.addEventListener("pointerdown",function(){rest=Date.now()+6000});a.addEventListener("click",function(ev){if(ev.target!==pb)rest=Date.now()+6000});
+ t.addEventListener("wheel",function(){rest=Date.now()+6000},{passive:true});t.addEventListener("touchstart",function(){rest=Date.now()+6000},{passive:true});
+ t.addEventListener("scroll",function(){if(Date.now()>mine){pos=t.scrollLeft;if(pos>=W)t.scrollLeft=pos-=W}},{passive:true});
+ new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(t);
+ (function f(now){var dt=last?Math.min(now-last,100):0;last=now;
+  if(!off&&!hold&&seen&&!document.hidden&&Date.now()>rest){pos+=dt*.032;if(pos>=W)pos-=W;mine=Date.now()+60;t.scrollLeft=pos}
+  requestAnimationFrame(f)})(0);
 });
 })();
 </script>
