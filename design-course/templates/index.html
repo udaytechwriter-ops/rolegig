@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design templates: 25 to copy, from research plans to handoff | RoleGig</title>
+<meta name="description" content="25 free UX and UI templates to copy: research plan, interview guide, usability test script, heuristic review, accessibility audit, component spec and handoff checklist.">
+<link rel="canonical" href="https://rolegig.com/design-course/templates/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B6E4F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoleGig">
+<meta property="og:title" content="Design templates: 25 to copy, from research plans to handoff | RoleGig">
+<meta property="og:description" content="25 free UX and UI templates to copy: research plan, interview guide, usability test script, heuristic review, accessibility audit, component spec and handoff checklist.">
+<meta property="og:url" content="https://rolegig.com/design-course/templates/">
+<meta property="og:image" content="https://rolegig.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoleGig: weekly job lists by role">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../../styles.css?v=a6626feb">
+<style>.c-kick{font:500 13px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.c-h2s{font-size:24px}
+.c-fine{font-size:13.5px;color:var(--muted);margin-top:16px}
+.c-link{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.c-intro{color:var(--body)}
+.c-mast h1{max-width:22ch}
+.c-start{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;margin-top:28px}
+.c-audpick{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:15px;color:var(--muted)}
+[role=tablist]{display:flex;gap:4px;flex-wrap:wrap}
+[role=tab]{font:500 15px var(--sans);color:var(--body);background:none;border:0;border-bottom:2px solid transparent;padding:8px 6px;min-height:40px;cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+[role=tab]:hover{color:var(--ink)}
+/* dashboard */
+.c-dash{padding-bottom:40px}
+.c-dgrid{display:grid;grid-template-columns:150px minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:22px}
+.c-ring{position:relative;width:150px;height:150px}
+.c-ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.c-ring circle{fill:none;stroke:var(--line);stroke-width:10}
+.c-ring .c-ring-v{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1s ease}
+.c-ring p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.c-ring b{font:600 30px var(--serif);color:var(--ink)}
+.c-ring span{font-size:13px;color:var(--muted)}
+.c-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.c-stats div{border-top:1px solid var(--line);padding-top:10px}
+.c-stats dt{font-size:13.5px;color:var(--muted)}
+.c-stats dd{font:600 20px/1.3 var(--serif);color:var(--ink);margin-top:2px}
+.c-next{border-left:2px solid var(--accent);padding-left:20px}
+.c-next-t{font:600 21px/1.25 var(--serif);color:var(--ink);margin:6px 0 14px}
+/* course map */
+.c-map{border-top:1px solid var(--line)}
+.c-maph{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.c-filter{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:15px}
+.c-filter label{display:flex;align-items:center;gap:8px}
+.c-filter select,.c-filter input,.c-w select,.c-w input,.c-w textarea,.c-name input{font:400 16px var(--sans);color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:9px 12px;min-height:44px}
+.c-search input{width:min(320px,100%)}
+.c-search{flex:1 1 220px}
+.c-empty{margin-top:24px;color:var(--muted)}
+.c-part{margin-top:44px}
+.c-part-h{display:grid;grid-template-columns:76px minmax(0,1fr);gap:20px;align-items:start}
+.c-part-h h2{font-size:28px;margin-top:4px}
+.c-part-h p:not(.c-kick){margin-top:6px;color:var(--body)}
+.c-art{width:76px;height:72px;color:var(--accent)}
+.c-art path,.c-art circle{stroke-dasharray:100;stroke-dashoffset:0}
+.c-art.draw path,.c-art.draw circle{animation:c-draw 1.4s ease forwards}
+@keyframes c-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.c-pbar{height:3px;background:var(--line);margin-top:14px;max-width:320px;border-radius:2px;overflow:hidden}
+.c-pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .8s ease}
+.c-list{list-style:none;padding:0;margin:18px 0 0 96px;border-top:1px solid var(--line)}
+.c-list li{border-bottom:1px solid var(--line)}
+.c-list a{display:grid;grid-template-columns:36px minmax(0,1fr) auto 24px;gap:14px;align-items:baseline;padding:14px 0;text-decoration:none;color:var(--ink)}
+.c-list a:hover .c-t{text-decoration:underline}
+.c-n{font:500 14px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.c-t{font-weight:500}
+.c-t small{display:block;font-weight:400;font-size:14.5px;color:var(--muted);margin-top:2px}
+.c-m{font-size:14px;color:var(--muted);white-space:nowrap}
+.c-tick{width:20px;height:20px;border:1.5px solid #BFC8C3;border-radius:50%;align-self:center}
+.c-list li.done .c-tick{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--accent)}
+.c-name{display:grid;gap:6px;max-width:420px;margin-top:20px;font-size:15px}
+/* lesson page */
+.c-read{position:sticky;top:60px;z-index:9;height:3px;background:transparent}
+.c-read i{display:block;height:3px;width:0;background:var(--accent)}
+.c-lesson{padding:36px 0 64px}
+.c-col{max-width:760px}
+.c-lh{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:20px;align-items:start;margin:16px 0 8px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.c-lh>div{grid-row:1;grid-column:1}
+.c-art-s{grid-column:2;width:64px;height:60px}
+.c-lh h1{font-size:40px;line-height:1.12;letter-spacing:-.5px;margin-top:8px}
+.c-goal{font-size:19px;margin-top:12px;color:var(--ink)}
+.c-text,.c-steps,.c-ex,.c-prompt,.c-note,.c-w,.c-quiz{margin-top:30px}
+.c-text p+p,.c-text p+ul,.c-text ul+p{margin-top:14px}
+.c-text ul,.c-note ul{padding-left:22px}
+.c-text li{margin-top:6px}
+.c-steps{padding-left:0;list-style:none;counter-reset:s}
+.c-steps li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line)}
+.c-steps li:last-child{border-bottom:1px solid var(--line)}
+.c-steps li::before{content:counter(s);position:absolute;left:0;top:10px;font:600 22px var(--serif);color:var(--accent)}
+.c-note{border-left:2px solid var(--accent);padding:2px 0 2px 18px;color:var(--ink)}
+.c-ex{border-top:1px solid var(--line);padding-top:12px}
+.c-ex-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.c-ex>p{margin-top:8px;font-size:17px;color:var(--ink)}
+.c-ex>p[hidden]{display:none}
+.c-prompt{margin-left:0;margin-right:0;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.c-prompt figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px 0 16px;font-size:14px;font-weight:500;color:var(--muted)}
+.c-prompt pre{margin:0;padding:10px 16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.6 var(--sans);color:var(--ink)}
+.c-prompt mark,.c-out mark{background:#E2EFE9;color:var(--accent-2);border-radius:3px;padding:0 2px}
+.c-copy,.c-b2{font:500 14.5px var(--sans);color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:7px 14px;min-height:38px;cursor:pointer}
+.c-copy:hover,.c-b2:hover{border-color:var(--ink)}
+.c-copy.ok{color:var(--accent);border-color:var(--accent)}
+.c-w{border-top:2px solid var(--ink);padding-top:16px}
+.c-w h3{font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.c-score{margin-top:12px;font-weight:500;color:var(--ink)}
+.c-why{font-size:15px;color:var(--body);margin-top:4px}
+.c-ok{color:var(--accent)}.c-no{color:#A3402B}
+/* sort */
+.c-sitems{list-style:none;padding:0;margin:14px 0 0}
+.c-sitems>li{padding:14px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.c-sitems>li:first-child{border-top:1px solid var(--line)}
+.c-sitems .c-st{font-weight:500;color:var(--ink)}
+.c-bins{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.c-bins button{font:400 14.5px var(--sans);color:var(--body);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:6px 12px;min-height:38px;cursor:pointer}
+.c-bins button[aria-pressed=true].right{background:var(--accent);border-color:var(--accent);color:#fff}
+.c-bins button[aria-pressed=true].wrong{background:#A3402B;border-color:#A3402B;color:#fff}
+.c-bins button.answer{border-color:var(--accent);color:var(--accent);font-weight:500}
+.c-sitems>li.got{animation:c-pop .4s ease}
+@keyframes c-pop{0%{background:#EEF5F1}100%{background:transparent}}
+/* spot */
+.c-spot{margin-top:14px;padding:18px 20px;background:var(--soft);border:1px solid var(--line);border-radius:10px;line-height:1.75}
+.c-spot button{font:inherit;color:var(--ink);background:none;border:0;padding:1px 2px;border-radius:3px;text-align:left;cursor:pointer;display:inline}
+.c-spot button:hover{background:#E8ECE9}
+.c-spot button[aria-pressed=true]{background:#F6E3C9;text-decoration:underline wavy #B87514;text-underline-offset:4px}
+.c-spot.checked button.bad{background:#F3D9D2;text-decoration:underline wavy #A3402B}
+.c-spot.checked button.miss{outline:2px dashed #A3402B}
+.c-spotwhy{margin-top:12px;padding-left:0;list-style:none}
+.c-spotwhy li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.c-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+/* builder */
+.c-bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:14px;align-items:start}
+.c-fields{display:grid;gap:14px}
+.c-fields label{display:grid;gap:4px;font-weight:500;font-size:15px;color:var(--ink)}
+.c-fields small{font-weight:400;color:var(--muted);font-size:13.5px}
+.c-fields textarea{min-height:64px;resize:vertical;font-size:16px;overflow:hidden}
+.c-out{position:sticky;top:84px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.c-out pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--sans);color:var(--ink);max-height:520px;overflow:auto}
+.c-meter{display:flex;gap:4px;margin-top:4px}
+.c-meter i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .25s}
+.c-meter i.on{background:var(--accent)}
+.c-outh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+/* compare */
+.c-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.c-cmp>div{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.c-cmp>div:last-child{border-color:var(--accent)}
+.c-cmp h4{margin:0 0 6px;font:600 14px var(--sans);color:var(--muted)}
+.c-cmp>div:last-child h4{color:var(--accent)}
+.c-cmp pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--sans);color:var(--ink)}
+.c-cmpnotes{margin-top:12px;padding-left:22px}
+.c-cmpnotes li{margin-top:4px}
+.c-cmptabs{display:none}
+/* stepper */
+.c-dots{display:flex;gap:6px;margin-top:14px}
+.c-dots button{flex:1;height:30px;font:500 13px var(--sans);color:var(--muted);background:none;border:0;border-bottom:3px solid var(--line);cursor:pointer;padding:0}
+.c-dots button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.c-dots button.seen{border-bottom-color:#9CC9B6}
+.c-stepbody{margin-top:16px;min-height:120px}
+.c-stepbody h4{font:600 22px var(--serif);color:var(--ink);margin:0}
+.c-stepbody p,.c-stepbody ul{margin-top:10px}
+.c-stepbody.in{animation:c-in .35s ease}
+@keyframes c-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+/* table */
+.c-tbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:15px}
+.c-tbar label{display:flex;gap:8px;align-items:center}
+.c-tw{overflow-x:auto;margin-top:12px}
+.c-tw table{width:100%;border-collapse:collapse;font-size:15px}
+.c-tw th{text-align:left;font-weight:600;color:var(--ink);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+.c-tw td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+/* checklist */
+.c-chk{list-style:none;padding:0;margin:12px 0 0}
+.c-chk label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.c-chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+.c-chk input:checked+span{color:var(--muted);text-decoration:line-through}
+/* quiz */
+.c-quiz{border-top:2px solid var(--ink);padding-top:18px;margin-top:48px}
+.c-quiz h2{font-size:26px}
+.c-q{margin-top:22px}
+.c-q p{font-weight:500;color:var(--ink)}
+.c-opts{display:grid;gap:8px;margin-top:10px}
+.c-opts button{font:400 16px var(--sans);text-align:left;color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:11px 14px;min-height:46px;cursor:pointer}
+.c-opts button:hover:not(:disabled){border-color:var(--ink)}
+.c-opts button:disabled{cursor:default}
+.c-opts button.right{border-color:var(--accent);background:#EEF5F1}
+.c-opts button.wrong{border-color:#A3402B;background:#FBEDEA}
+.c-done{margin-top:24px;padding:18px 20px;background:#EEF5F1;border-radius:10px;color:var(--ink)}
+.c-done b{font:600 20px var(--serif)}
+.c-src{margin-top:40px;font-size:15px}
+.c-src summary{cursor:pointer;font-weight:500;min-height:40px;display:flex;align-items:center}
+.c-src ul{padding-left:20px}
+.c-src li{margin-top:6px}
+.c-pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.c-pn a{text-decoration:none;color:var(--ink);font-weight:500}
+.c-pn a:hover{text-decoration:underline}
+.c-pn small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.c-nextl{text-align:right}
+@media (max-width:900px){
+.c-dgrid{grid-template-columns:120px minmax(0,1fr);gap:24px}
+.c-ring,.c-ring svg{width:120px;height:120px}
+.c-next{grid-column:1/-1}
+.c-list{margin-left:0}
+.c-bgrid,.c-cmp{grid-template-columns:minmax(0,1fr)}
+.c-out{order:-1;position:sticky;top:62px;z-index:5;box-shadow:0 6px 12px -8px rgba(23,32,28,.25)}
+.c-out{padding:10px 12px}
+.c-out pre{max-height:20vh;font-size:14px}
+.c-outh{flex-wrap:nowrap}
+.c-outh>span:last-child{display:flex;gap:6px;flex:none}
+.c-cnt{font-size:13px}
+.c-outh .c-b2,.c-outh .c-copy{padding:5px 10px;min-height:34px;font-size:13.5px}
+.c-lh h1{font-size:30px}
+}
+@media (max-width:640px){
+.c-lh{grid-template-columns:minmax(0,1fr)}
+.c-art-s{display:none}
+.c-lh h1{font-size:28px}
+.c-dgrid{grid-template-columns:minmax(0,1fr)}
+.c-ring{margin:0 auto}
+.c-part-h{grid-template-columns:52px minmax(0,1fr);gap:14px}
+.c-art{width:52px;height:50px}
+.c-list a{grid-template-columns:28px minmax(0,1fr) 22px}
+.c-m{display:none}
+.c-cmptabs{display:flex}
+.c-cmp.one>div:not(.show){display:none}
+.c-tw thead{display:none}
+.c-tw tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+.c-tw td{display:block;border:0;padding:3px 0}
+.c-tw td::before{content:attr(data-h) ": ";font-weight:600;color:var(--ink)}
+.c-tw td:first-child{font:600 19px/1.3 var(--serif);color:var(--ink);padding-bottom:4px}
+.c-tw td:first-child::before{content:none}
+}
+@media (prefers-reduced-motion:reduce){.c-art.draw path,.c-art.draw circle,.c-stepbody.in,.c-sitems>li.got{animation:none}.c-ring .c-ring-v,.c-pbar i{transition:none}}
+@media print{
+body *{visibility:hidden}
+}
+
+button.btn{font:500 16px var(--sans);border:0;cursor:pointer;line-height:1.6}
+.c-acts .c-b2{min-height:44px;padding:0 16px}
+.c-q .c-why{font-weight:400;color:var(--body)}
+.c-opts button.right::after{content:" ✓";color:var(--accent);font-weight:600}
+.c-opts button.wrong::after{content:" ✗";color:#A3402B;font-weight:600}
+/* glossary */
+.c-gl{margin-top:14px;font-size:15px;color:var(--muted)}
+.g-sec{padding-top:28px}
+.g-bar{position:sticky;top:63px;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;padding:12px 0 14px;background:#fff;border-bottom:1px solid var(--line);font-size:15px}
+.g-bar label{display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.g-bar .g-q{flex:1 1 300px}
+.g-bar input,.g-bar select{font:400 16px var(--sans);color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:9px 12px;min-height:44px;width:100%}
+.g-bar input:focus,.g-bar select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.g-bar .g-tsel{display:none}
+.g-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;margin-top:8px}
+.g-side{position:sticky;top:150px;align-self:start;max-height:calc(100vh - 170px);overflow-y:auto;scrollbar-width:thin;padding:14px 8px 24px 0}
+.g-side ul{list-style:none;margin:0;padding:0}
+.g-side button{display:flex;justify-content:space-between;gap:10px;width:100%;padding:7px 10px;font:inherit;font-size:15px;text-align:left;color:var(--body);background:none;border:0;border-left:2px solid transparent;cursor:pointer}
+.g-side button span{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.g-side button:hover{color:var(--accent)}
+.g-side button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-left-color:var(--accent);background:var(--soft)}
+.g-side button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.g-count{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-top:14px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.g-az{display:flex;flex-wrap:wrap;gap:2px 4px;margin:10px 0 6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.g-az a{display:inline-block;min-width:32px;padding:6px 0;text-align:center;font-weight:500;text-decoration:none}
+.g-az a:hover{text-decoration:underline}
+.g-l{font-size:26px;margin:34px 0 4px;color:var(--accent);scroll-margin-top:150px}
+.g-e{padding:18px 0;border-bottom:1px solid var(--line);max-width:760px;scroll-margin-top:150px}
+.g-e h3{font-size:20px;line-height:1.3}
+.g-e p{margin-top:6px}
+.g-aka{font-size:14.5px;color:var(--muted)}
+.g-ex{font-size:15.5px;color:var(--body);overflow-wrap:anywhere}
+.g-ex span{font-weight:600;color:var(--ink);margin-right:4px}
+.g-meta{font-size:14px;color:var(--muted)}
+.g-e:target{background:linear-gradient(90deg,rgba(11,110,79,.07),transparent);padding-left:12px;margin-left:-12px}
+@media (max-width:900px){.g-layout{display:block}.g-side{display:none}.g-bar .g-tsel{display:flex;flex:1 1 100%}.g-bar{gap:8px 10px;padding:10px 0}.g-e,.g-l{scroll-margin-top:210px}}
+/* frameworks page */
+.f-tabs{display:flex;flex-wrap:wrap;gap:2px 22px;border-bottom:1px solid var(--line)}
+.f-tabs button{font:500 15.5px var(--sans);color:var(--body);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 0;min-height:44px;cursor:pointer}
+.f-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.f-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:0 40px;margin-top:8px}
+.f-card{border-bottom:1px solid var(--line);padding:24px 0 26px;min-width:0;scroll-margin-top:90px}
+.f-job{font-size:13px;color:var(--accent);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.f-card h2{font-size:24px;margin-top:4px}
+.f-use{margin-top:6px;font-size:16px}
+.f-parts{list-style:none;padding:0;margin-top:10px;font-size:15px}
+.f-parts li{padding:3px 0}
+.f-parts b{color:var(--ink);margin-right:4px}
+.f-tpl{margin:14px 0 0;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 16px 16px}
+.f-tpl figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--muted)}
+.f-tpl pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:14.5px/1.6 var(--sans);color:var(--ink)}
+.f-tpl mark{background:#E2EFE9;color:var(--accent-2);border-radius:3px;padding:0 2px}
+.f-meta{margin-top:12px;font-size:14px;color:var(--muted)}
+.c-fwband .c-maph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px}
+.c-fwlist{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 28px;border-top:1px solid var(--line)}
+.c-fwlist a{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--body)}
+.c-fwlist b{font:600 16.5px/1.35 var(--serif);color:var(--ink)}
+.c-fwlist span{font-size:14px;color:var(--muted)}
+.c-fwlist a:hover b{color:var(--accent);text-decoration:underline}
+@media (max-width:640px){.c-fwlist{grid-template-columns:1fr 1fr;gap:0 16px}.c-fwlist b{font-size:15px}}
+.c-terms{margin:28px 0 8px;padding:16px 18px;border:1px solid var(--line,#ddd);border-radius:10px}.c-terms h2{font-size:1rem;margin:0 0 6px}.c-terms p{margin:0;line-height:1.9}.c-tbar label{max-width:100%;min-width:0;flex-wrap:wrap}.c-tbar select.c-tf{max-width:100%;min-width:0}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the list</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a>
+<nav aria-label="Site">
+<details class="dd"><summary>Jobs</summary><div class="dd-p"><p class="dd-h">Job lists by role</p><ul class="dd-j"><li><a href="../../technical-writing/"><svg class="ico" viewBox="0 0 38 38" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h14l6 6v20H9z"/><path d="M23 6v6h6M14 18h10M14 23h10M14 28h6"/></svg><span>Technical Writing &amp; Documentation</span></a></li><li><a href="../../product/"><svg class="ico" viewBox="0 0 38 38" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="12"/><circle cx="19" cy="19" r="6"/><path d="M19 3v6M19 29v6M3 19h6M29 19h6"/></svg><span>Product</span></a></li><li><a href="../../qa-testing/"><svg class="ico" viewBox="0 0 38 38" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h24v20H7z"/><path d="M12 19l5 5 9-10"/></svg><span>QA &amp; Testing</span></a></li><li><a href="../../ai-ml/"><svg class="ico" viewBox="0 0 38 38" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="10" r="3"/><circle cx="9" cy="28" r="3"/><circle cx="29" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 11l5 6M12 27l5-6M22 19h4"/></svg><span>AI &amp; ML</span></a></li><li><a href="../../developer/"><svg class="ico" viewBox="0 0 38 38" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 11l-8 8 8 8M24 11l8 8-8 8M21 7l-4 24"/></svg><span>Developer</span></a></li></ul>
+<p class="dd-f"><a href="../../#editions">Latest lists</a><a href="../../#archive">Earlier issues</a></p></div></details>
+<details class="dd dd-w"><summary>Learn</summary><div class="dd-p"><p class="dd-h">Courses and references, no account needed</p><div class="dd-g"><details class="ls" name="ls" open><summary>AI</summary><ul><li class="lg">Courses</li><li><a href="../../ai-course/"><b>Everyday AI</b><span>An AI course in 22 ten-minute lessons, from your first prompt to real work</span></a></li><li><a href="../../ai-tools/"><b>AI Toolkit</b><span>Six short lessons on skills, plugins and connectors, plus 457 open-source projects</span></a></li><li><a href="../../ai-courses/"><b>Course Atlas</b><span>197 AI courses from universities and AI labs, filtered by level, time and certificate</span></a></li><li class="lg">Reference</li><li><a href="../../ai-course/glossary/"><b>Glossary</b><span>217 AI terms in plain English, each with an example</span></a></li><li><a href="../../ai-course/frameworks/"><b>Prompt frameworks</b><span>Fill-in templates for asking AI well, ready to copy into any chat</span></a></li><li class="lg">Tools</li><li><a href="../../ai-tool-directory/"><b>AI tools directory</b><span>4,946 AI tools sorted by the task they do</span></a></li></ul></details><details class="ls" name="ls"><summary>SEO, AEO and GEO</summary><ul><li class="lg">Courses</li><li><a href="../../seo-course/"><b>SEO course</b><span>31 lessons, from crawling to being cited by AI</span></a></li><li><a href="../../seo-toolkit/"><b>SEO Toolkit</b><span>Five short lessons on AI assistants for SEO, plus 109 open-source projects</span></a></li><li><a href="../../seo-courses/"><b>Course Atlas</b><span>88 free SEO courses and official guides</span></a></li><li class="lg">Reference</li><li><a href="../../seo-course/glossary/"><b>Glossary</b><span>181 SEO terms in plain English, each with a source</span></a></li><li><a href="../../seo-course/templates/"><b>SEO templates</b><span>10 templates to copy: briefs, audits, schema and more</span></a></li><li class="lg">Tools</li><li><a href="../../seo-tools/"><b>Free SEO tools</b><span>93 free SEO tools and free tiers, sorted by job</span></a></li></ul></details><details class="ls" name="ls"><summary>UI/UX and Design</summary><ul><li class="lg">Courses</li><li><a href="../../design-course/"><b>Design course</b><span>40 lessons, from user research to accessible, tested screens</span></a></li><li><a href="../../design-toolkit/"><b>Design Toolkit</b><span>Six short lessons on AI in design work, plus 758 open-source projects</span></a></li><li><a href="../../design-courses/"><b>Course Atlas</b><span>167 free UX, UI and accessibility courses</span></a></li><li class="lg">Reference</li><li><a href="../../design-course/glossary/"><b>Glossary</b><span>490 design terms in plain English, each with a source</span></a></li><li><a href="../../design-course/templates/"><b>Design templates</b><span>25 templates to copy: research plans, test scripts, audits and more</span></a></li><li class="lg">Tools</li><li><a href="../../design-tools/"><b>Free design tools</b><span>180 free design tools and free tiers, sorted by job</span></a></li></ul></details></div><p class="dd-f"><a href="../../learn/">All courses and references</a></p></div></details>
+<a class="opt3" href="../../tools/">Tools</a><a class="opt2" href="../../about/">About</a></nav><a class="cta" href="../../#subscribe">Subscribe</a>
+</div></header>
+<main id="main">
+<nav class="lnav" aria-label="Learn"><div class="wrap"><a href="../../learn/">Overview</a><a href="../../design-course/">Design course</a><a href="../../design-toolkit/">Design Toolkit</a><a href="../../design-courses/">Design Course Atlas</a><a href="../../design-course/templates/" aria-current="page">Design Templates</a><a href="../../design-course/glossary/">Design Glossary</a><a href="../../design-tools/">Design Tools</a></div></nav>
+<section class="mast c-mast"><div class="wrap">
+<p class="crumb"><a href="../../">RoleGig</a><i>/</i><a href="../../learn/">Learn</a><i>/</i><a href="../">UI/UX and Design</a><i>/</i>Templates</p>
+<h1>Design templates: 25 to copy</h1>
+<p class="lede">The working files the course uses: a design brief, research plan, interview guide, usability test
+script, heuristic review, journey map, form and component specs, an accessibility audit, a handoff checklist, a SUS
+scorecard and a case study outline. Copy one, fill in the [brackets], and open its lesson if you want the why.</p>
+</div></section>
+<section class="sec" id="templates"><div class="wrap">
+<div class="f-tabs" id="f-tabs" role="tablist" aria-label="Filter templates by job"><button type="button" role="tab" aria-selected="true" data-job="All">All</button><button type="button" role="tab" aria-selected="false" data-job="Planning">Planning</button><button type="button" role="tab" aria-selected="false" data-job="Research">Research</button><button type="button" role="tab" aria-selected="false" data-job="Strategy">Strategy</button><button type="button" role="tab" aria-selected="false" data-job="Interaction">Interaction</button><button type="button" role="tab" aria-selected="false" data-job="Content">Content</button><button type="button" role="tab" aria-selected="false" data-job="Accessibility">Accessibility</button><button type="button" role="tab" aria-selected="false" data-job="Design systems">Design systems</button><button type="button" role="tab" aria-selected="false" data-job="Handoff">Handoff</button><button type="button" role="tab" aria-selected="false" data-job="Measurement">Measurement</button><button type="button" role="tab" aria-selected="false" data-job="Career">Career</button></div>
+<div class="f-grid"><article class="f-card" id="tpl-design-brief" data-job="Planning"><p class="f-job">Planning</p><h2>Design brief</h2><p class="f-use">Write it before you open a design tool, and agree it with whoever owns the problem.</p><ul class="f-parts"><li><b>P</b> Problem: what is wrong today, in the user&#x27;s words</li><li><b>U</b> Users: who, and what they are trying to get done</li><li><b>G</b> Goals: what changes if this works, and how you will measure it</li><li><b>C</b> Constraints: time, tech, brand, legal</li><li><b>S</b> Scope: what is in, what is out</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Project: <mark>[name]</mark>   Owner: <mark>[person]</mark>   Date: <mark>[date]</mark>
+
+PROBLEM
+What is going wrong today: <mark>[one or two sentences]</mark>
+Evidence: <mark>[support tickets, analytics, research notes; link each]</mark>
+
+USERS
+Main users: <mark>[who]</mark>
+What they are trying to get done: <mark>[job, in their words]</mark>
+Where and on what device: <mark>[context]</mark>
+
+GOALS
+For users: <mark>[outcome]</mark>
+For the organisation: <mark>[outcome]</mark>
+How we will measure it: <mark>[metric, current value, target, source]</mark>
+
+CONSTRAINTS
+Deadline: <mark>[date]</mark>   Platforms: <mark>[web / iOS / Android]</mark>
+Must follow: <mark>[design system, brand, accessibility standard, legal]</mark>
+
+SCOPE
+In: <mark>[screens, flows]</mark>
+Out: <mark>[what we will not touch this time]</mark>
+
+RISKS AND OPEN QUESTIONS
+- <mark>[question]</mark> -&gt; who answers: <mark>[name]</mark> by <mark>[date]</mark>
+
+Sign-off: <mark>[name, date]</mark></pre></figure><p class="f-meta">Learn it in <a href="../ui-ux-and-product-design-and-how-the-work-flows/">lesson 1: UI, UX and product design, and how the work flows</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-research-plan" data-job="Research"><p class="f-job">Research</p><h2>Research plan</h2><p class="f-use">One page that says what you want to learn, from whom, how and by when.</p><ul class="f-parts"><li><b>Q</b> Research questions: what you need to learn</li><li><b>M</b> Method and why it fits the question</li><li><b>P</b> Participants: who, how many, how you recruit</li><li><b>L</b> Logistics: dates, tools, consent, incentives</li><li><b>O</b> Outputs: what you will share and when</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Study: <mark>[name]</mark>   Researcher: <mark>[name]</mark>   Dates: <mark>[from]</mark> to <mark>[to]</mark>
+
+BACKGROUND
+Decision this research supports: <mark>[decision]</mark>
+What we already know: <mark>[findings, with links]</mark>
+
+RESEARCH QUESTIONS (3 to 5)
+1. <mark>[question]</mark>
+2. <mark>[question]</mark>
+
+METHOD
+Method: <mark>[interviews / usability test / survey / card sort / tree test / diary study]</mark>
+Why this method: <mark>[what kind of answer it gives: attitudes or behaviour, why or how many]</mark>
+Moderated or unmoderated: <mark>[ ]</mark>   Remote or in person: <mark>[ ]</mark>
+
+PARTICIPANTS
+Who: <mark>[criteria]</mark>   How many: <mark>[number]</mark> and why: <mark>[reason]</mark>
+Recruit from: <mark>[channel]</mark>   Screener: <mark>[link]</mark>
+Incentive: <mark>[amount or gift]</mark>
+
+ETHICS
+Consent form: <mark>[link]</mark>   Recording: <mark>[yes/no, where stored, deleted by: date]</mark>
+Personal data kept: <mark>[what, why, for how long]</mark>
+
+SCHEDULE
+Pilot session: <mark>[date]</mark>   Sessions: <mark>[dates]</mark>   Synthesis: <mark>[dates]</mark>   Share-out: <mark>[date]</mark>
+
+OUTPUTS
+<mark>[report / highlight reel / updated journey map]</mark>, shared with <mark>[people]</mark></pre></figure><p class="f-meta">Learn it in <a href="../planning-research-questions-methods-and-recruiting/">lesson 9: Planning research: questions, methods and recruiting</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-recruit-screener" data-job="Research"><p class="f-job">Research</p><h2>Recruitment screener</h2><p class="f-use">Filter sign-ups so you talk to people who match the study, without telling them the right answers.</p><ul class="f-parts"><li><b>I</b> Intro: what the study is, time, incentive</li><li><b>Q</b> Questions that qualify or rule people out</li><li><b>A</b> Answer options that don&#x27;t hint at the &#x27;right&#x27; one</li><li><b>L</b> Logistics and consent</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Thanks for your interest. This is a <mark>[length]</mark>-minute <mark>[remote/in-person]</mark> session about <mark>[general topic]</mark>.
+You will get <mark>[incentive]</mark>. Your answers decide whether the study is a fit; we will contact you by <mark>[date]</mark>.
+
+1. Which of these have you done in the last <mark>[period]</mark>? (tick all that apply)
+   <mark>[ ]</mark> <mark>[qualifying behaviour]</mark>   <mark>[ ]</mark> <mark>[decoy behaviour]</mark>   <mark>[ ]</mark> <mark>[decoy behaviour]</mark>   <mark>[ ]</mark> None of these
+   -&gt; Qualifies if: <mark>[rule]</mark>
+
+2. How often do you <mark>[task]</mark>?
+   ( ) Every day ( ) Every week ( ) Every month ( ) Less often ( ) Never
+   -&gt; Qualifies if: <mark>[rule]</mark>
+
+3. Which device would you use for the session?
+   ( ) Laptop or desktop ( ) Phone ( ) Tablet
+
+4. Do you work in <mark>[design / research / marketing / the client&#x27;s company]</mark>?   ( ) Yes ( ) No
+   -&gt; Rule out: Yes
+
+5. In one or two sentences, tell us about the last time you <mark>[task]</mark>.   <mark>[open text]</mark>
+   -&gt; Use to spot people who answer clearly
+
+Contact email: <mark>[field]</mark>   Times you are free: <mark>[field]</mark>
+<mark>[ ]</mark> I agree to be contacted about this study. Privacy notice: <mark>[link]</mark></pre></figure><p class="f-meta">Learn it in <a href="../planning-research-questions-methods-and-recruiting/">lesson 9: Planning research: questions, methods and recruiting</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-interview-guide" data-job="Research"><p class="f-job">Research</p><h2>Interview guide</h2><p class="f-use">A loose script for a 30 to 60 minute user interview: warm up, past behaviour, wrap up.</p><ul class="f-parts"><li><b>W</b> Welcome and consent</li><li><b>C</b> Context: who they are and how the task fits their life</li><li><b>S</b> Stories: the last time they did the task, step by step</li><li><b>P</b> Probes: why, how, what happened next</li><li><b>E</b> End: anything we missed, thanks, next steps</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Study: <mark>[name]</mark>   Participant: <mark>[code, not their name]</mark>   Date: <mark>[date]</mark>   Notetaker: <mark>[name]</mark>
+
+WELCOME (5 min)
+- Thanks. There are no right or wrong answers; we are learning, not testing you.
+- Consent: OK to record? Recording is used for <mark>[purpose]</mark> and deleted by <mark>[date]</mark>.
+
+CONTEXT (5 min)
+- Tell me a little about your <mark>[work / home situation]</mark> as it relates to <mark>[topic]</mark>.
+
+THE LAST TIME (20 min)
+- Think about the last time you <mark>[task]</mark>. Walk me through it from the start.
+- What happened next? / What did you do then?
+- What was the hardest part? Why?
+- What did you use to help? (tools, people, notes)
+- How did you know it had worked?
+
+PROBES (use any time)
+- Can you tell me more about that?   - Why was that important?
+- What did you expect to happen?     - Can you show me?
+
+AVOID
+- Leading questions (&quot;Wouldn&#x27;t it be easier if...?&quot;)
+- Asking about the future (&quot;Would you use...?&quot;) instead of the past
+
+WRAP UP (5 min)
+- Is there anything I should have asked but didn&#x27;t?
+- Thanks, incentive: <mark>[how and when]</mark></pre></figure><p class="f-meta">Learn it in <a href="../user-interviews-that-get-real-answers/">lesson 10: User interviews that get real answers</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-survey-check" data-job="Research"><p class="f-job">Research</p><h2>Survey question check</h2><p class="f-use">Run every question through this before the survey goes out.</p><ul class="f-parts"><li><b>1</b> One idea per question</li><li><b>2</b> Neutral wording</li><li><b>3</b> Answer options cover every case</li><li><b>4</b> Order and length</li><li><b>5</b> Pilot it</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Survey: <mark>[name]</mark>   Goal: <mark>[decision it supports]</mark>   Audience: <mark>[who]</mark>   Target responses: <mark>[number]</mark>
+
+FOR EACH QUESTION
+Q<mark>[n]</mark>: <mark>[question text]</mark>
+<mark>[ ]</mark> Asks about one thing only (no &quot;and&quot;)
+<mark>[ ]</mark> Neutral: no loaded or leading words
+<mark>[ ]</mark> About past behaviour or current facts, not guesses about the future
+<mark>[ ]</mark> Every respondent can answer (has &quot;None&quot;, &quot;Not sure&quot; or &quot;Other&quot; where needed)
+<mark>[ ]</mark> Answer ranges don&#x27;t overlap (eg 1 to 5, 6 to 10, not 1 to 5, 5 to 10)
+<mark>[ ]</mark> Scale is balanced (same number of positive and negative points)
+<mark>[ ]</mark> Needed for the goal; cut if &quot;nice to know&quot;
+
+WHOLE SURVEY
+<mark>[ ]</mark> Easy questions first, sensitive ones near the end
+<mark>[ ]</mark> Time to complete stated up front: <mark>[minutes]</mark>
+<mark>[ ]</mark> Works on a phone
+<mark>[ ]</mark> Tested on <mark>[3 to 5]</mark> people before launch; changes made: <mark>[list]</mark>
+<mark>[ ]</mark> Privacy notice and how answers are stored: <mark>[link]</mark></pre></figure><p class="f-meta">Learn it in <a href="../surveys-that-don-t-mislead/">lesson 11: Surveys that don&#x27;t mislead</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-synthesis-board" data-job="Research"><p class="f-job">Research</p><h2>Research synthesis board</h2><p class="f-use">Turn interview or test notes into themes and insights you can act on.</p><ul class="f-parts"><li><b>N</b> Notes: one observation per sticky</li><li><b>C</b> Clusters: group by similarity, then name the group</li><li><b>I</b> Insight: what it means and why it matters</li><li><b>E</b> Evidence: how many participants, which quotes</li><li><b>A</b> Action: what we should do about it</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Study: <mark>[name]</mark>   Sessions: <mark>[number]</mark>   Synthesised by: <mark>[names]</mark>   Date: <mark>[date]</mark>
+
+STEP 1: NOTES (one per sticky, with participant code)
+<mark>[P1]</mark> <mark>[observation or quote]</mark>
+<mark>[P2]</mark> <mark>[observation or quote]</mark>
+
+STEP 2: CLUSTERS
+Theme: <mark>[name the group as a short sentence]</mark>
+- notes: <mark>[P1, P3, P4, P6]</mark>
+
+STEP 3: INSIGHTS
+Insight: <mark>[what is going on, in one sentence]</mark>
+Why it matters: <mark>[impact on the user and the goal]</mark>
+Evidence: <mark>[n]</mark> of <mark>[total]</mark> participants; quotes: &quot;<mark>[quote]</mark>&quot; <mark>[P3]</mark>
+Confidence: <mark>[high / medium / low]</mark> because <mark>[reason]</mark>
+
+STEP 4: ACTIONS
+How might we <mark>[opportunity]</mark>?
+Next step: <mark>[design change / more research]</mark>   Owner: <mark>[name]</mark>
+
+OUTLIERS WORTH WATCHING
+- <mark>[note that didn&#x27;t fit, and why it might matter]</mark></pre></figure><p class="f-meta">Learn it in <a href="../synthesis-from-notes-to-insights/">lesson 12: Synthesis: from notes to insights</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-persona" data-job="Strategy"><p class="f-job">Strategy</p><h2>Persona (evidence-based)</h2><p class="f-use">Summarise a group of real users you have researched. Every line should trace back to research.</p><ul class="f-parts"><li><b>N</b> Name and one-line summary</li><li><b>G</b> Goals and the job they hire the product for</li><li><b>B</b> Behaviours seen in research</li><li><b>P</b> Pains and workarounds</li><li><b>E</b> Evidence behind it</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Persona name: <mark>[name]</mark>   Based on: <mark>[n]</mark> interviews and <mark>[other sources]</mark>, <mark>[dates]</mark>
+
+ONE-LINE SUMMARY
+<mark>[who they are and what they need, in one sentence]</mark>
+
+CONTEXT
+Where and when they use it: <mark>[context]</mark>   Devices: <mark>[ ]</mark>   Confidence with tech: <mark>[low / mid / high, from research]</mark>
+
+GOALS
+- <mark>[goal]</mark>
+
+WHEN <mark>[situation]</mark>, THEY WANT TO <mark>[motivation]</mark>, SO THEY CAN <mark>[outcome]</mark>
+
+BEHAVIOURS WE SAW
+- <mark>[behaviour]</mark> (P2, P5, P7)
+
+PAINS AND WORKAROUNDS
+- <mark>[pain]</mark> -&gt; today they <mark>[workaround]</mark>
+
+QUOTE
+&quot;<mark>[short real quote]</mark>&quot; <mark>[participant code]</mark>
+
+WHAT THIS MEANS FOR DESIGN
+- <mark>[implication]</mark>
+
+Review by: <mark>[date]</mark>. Retire or update it when new research disagrees.</pre></figure><p class="f-meta">Learn it in <a href="../personas-jobs-to-be-done-and-problem-statements/">lesson 13: Personas, jobs to be done and problem statements</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-problem-statement" data-job="Strategy"><p class="f-job">Strategy</p><h2>Problem statement and how might we</h2><p class="f-use">Frame the problem before you jump to solutions, then open it up with how-might-we questions.</p><ul class="f-parts"><li><b>U</b> User</li><li><b>N</b> Need, as a verb</li><li><b>I</b> Insight: why it matters</li><li><b>H</b> How might we questions</li><li><b>M</b> Measure of success</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>PROBLEM STATEMENT
+<mark>[User]</mark> needs a way to <mark>[need, as a verb]</mark> because <mark>[insight from research]</mark>.
+
+EVIDENCE
+<mark>[what you saw or heard, with participant codes or data]</mark>
+
+HOW MIGHT WE (write 5 to 10, then pick 1 to 3)
+- How might we <mark>[make the hard part easier]</mark>?
+- How might we <mark>[remove a step]</mark>?
+- How might we <mark>[use what they already have]</mark>?
+
+WE WILL KNOW WE HAVE SOLVED IT WHEN
+<mark>[metric or observable behaviour]</mark> moves from <mark>[now]</mark> to <mark>[target]</mark>
+
+NOT TRYING TO SOLVE
+<mark>[related problems we are parking]</mark></pre></figure><p class="f-meta">Learn it in <a href="../personas-jobs-to-be-done-and-problem-statements/">lesson 13: Personas, jobs to be done and problem statements</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-journey-map" data-job="Strategy"><p class="f-job">Strategy</p><h2>Customer journey map</h2><p class="f-use">Map one persona doing one goal across every stage and channel, with thoughts, feelings and pain points.</p><ul class="f-parts"><li><b>A</b> Actor and scenario</li><li><b>S</b> Stages of the journey</li><li><b>D</b> Doing, thinking, feeling at each stage</li><li><b>T</b> Touchpoints and channels</li><li><b>O</b> Opportunities</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Persona: <mark>[name]</mark>   Scenario: <mark>[goal, in one sentence]</mark>   Expectations: <mark>[what they expect]</mark>
+Based on: <mark>[research sources]</mark>
+
+STAGE           | <mark>[Discover]</mark>   | <mark>[Decide]</mark>     | <mark>[Do]</mark>         | <mark>[Follow up]</mark>
+Doing           | <mark>[actions]</mark>    | <mark>[actions]</mark>    | <mark>[actions]</mark>    | <mark>[actions]</mark>
+Touchpoints     | <mark>[channel]</mark>    | <mark>[channel]</mark>    | <mark>[channel]</mark>    | <mark>[channel]</mark>
+Thinking        | &quot;<mark>[thought]</mark>&quot;  | &quot;<mark>[thought]</mark>&quot;  | &quot;<mark>[thought]</mark>&quot;  | &quot;<mark>[thought]</mark>&quot;
+Feeling (1-5)   | <mark>[score]</mark>      | <mark>[score]</mark>      | <mark>[score]</mark>      | <mark>[score]</mark>
+Pain points     | <mark>[pain]</mark>       | <mark>[pain]</mark>       | <mark>[pain]</mark>       | <mark>[pain]</mark>
+Opportunities   | <mark>[idea]</mark>       | <mark>[idea]</mark>       | <mark>[idea]</mark>       | <mark>[idea]</mark>
+
+BIGGEST MOMENT OF FRICTION
+<mark>[stage]</mark>: <mark>[why, with evidence]</mark>
+
+OWNERS
+<mark>[opportunity]</mark> -&gt; <mark>[team or person]</mark></pre></figure><p class="f-meta">Learn it in <a href="../journey-maps-and-service-blueprints/">lesson 14: Journey maps and service blueprints</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-ia-card-sort" data-job="Strategy"><p class="f-job">Strategy</p><h2>Card sort and tree test plan</h2><p class="f-use">Plan an open card sort to learn how people group content, then a tree test to check the menu you build.</p><ul class="f-parts"><li><b>C</b> Cards: 30 to 60 real content items</li><li><b>S</b> Sort type: open, closed or hybrid</li><li><b>T</b> Tree: the menu to test</li><li><b>K</b> Tasks: find-it tasks with one right answer</li><li><b>R</b> Results to read</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Site or app: <mark>[name]</mark>   Tool: <mark>[card sort / tree test tool]</mark>   Participants: <mark>[number]</mark>
+
+CARD SORT
+Type: <mark>[open / closed / hybrid]</mark>
+Cards (use the words users would use, not internal jargon):
+- <mark>[content item]</mark>
+- <mark>[content item]</mark>
+Instructions: &quot;Group these in a way that makes sense to you, then name each group.&quot;
+
+WHAT TO LOOK FOR
+- Cards that are often grouped together (similarity matrix)
+- Group names people agree on
+- Cards with no clear home
+
+TREE TEST
+Tree (text only, no visual design):
+Home
+  <mark>[Section]</mark>
+    <mark>[Page]</mark>
+Tasks (6 to 10, each with one correct location):
+1. &quot;Where would you go to <mark>[task]</mark>?&quot;   Correct: <mark>[path]</mark>
+
+READ THE RESULTS
+Success rate per task: <mark>[ ]</mark>   Directness (no backtracking): <mark>[ ]</mark>   Where people went wrong first: <mark>[ ]</mark>
+Changes to the tree: <mark>[list]</mark></pre></figure><p class="f-meta">Learn it in <a href="../information-architecture-card-sorting-and-tree-testing/">lesson 15: Information architecture, card sorting and tree testing</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-usability-test-script" data-job="Research"><p class="f-job">Research</p><h2>Usability test script</h2><p class="f-use">Run the same script in every session so results compare: intro, tasks, probes and wrap-up.</p><ul class="f-parts"><li><b>I</b> Intro and consent</li><li><b>W</b> Warm-up questions</li><li><b>T</b> Tasks as realistic scenarios</li><li><b>O</b> What to observe and note</li><li><b>D</b> Debrief</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Prototype or site: <mark>[link]</mark>   Version: <mark>[ ]</mark>   Moderator: <mark>[name]</mark>   Notetaker: <mark>[name]</mark>
+
+INTRO (read aloud)
+&quot;We are testing the design, not you. If something is hard, that is useful for us.
+Please think aloud as you go: tell me what you are looking at and what you expect.
+I may not answer questions during the tasks, because I want to see what you would do on your own.
+Is it OK to record the screen and audio? We use it only for <mark>[purpose]</mark> and delete it by <mark>[date]</mark>.&quot;
+
+WARM-UP
+- How do you currently <mark>[task]</mark>?
+
+TASKS (scenario, not instructions; don&#x27;t use the words on the buttons)
+1. &quot;<mark>[Scenario: you need to... ]</mark>&quot;   Success = <mark>[end state]</mark>   Time limit: <mark>[minutes]</mark>
+2. &quot;<mark>[Scenario]</mark>&quot;                     Success = <mark>[end state]</mark>
+
+NOTE FOR EACH TASK
+Completed: <mark>[yes / with help / no]</mark>   Time: <mark>[ ]</mark>   Errors: <mark>[ ]</mark>   Quotes: &quot;<mark>[ ]</mark>&quot;
+Where they hesitated: <mark>[ ]</mark>   What they expected: <mark>[ ]</mark>
+
+DEBRIEF
+- What was easiest? Hardest?
+- In one word, how would you describe it?
+- <mark>[Optional]</mark> SUS questionnaire
+
+Thanks and incentive: <mark>[how]</mark></pre></figure><p class="f-meta">Learn it in <a href="../usability-testing-moderated-and-unmoderated/">lesson 16: Usability testing, moderated and unmoderated</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-heuristic-review" data-job="Research"><p class="f-job">Research</p><h2>Heuristic evaluation sheet</h2><p class="f-use">Review an interface against Nielsen&#x27;s 10 usability heuristics and rate how bad each problem is.</p><ul class="f-parts"><li><b>H</b> Heuristic broken</li><li><b>W</b> Where: screen and element</li><li><b>I</b> Issue: what goes wrong for the user</li><li><b>S</b> Severity 0 to 4</li><li><b>F</b> Fix suggested</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Product: <mark>[name]</mark>   Screens reviewed: <mark>[list]</mark>   Reviewer: <mark>[name]</mark>   Date: <mark>[date]</mark>
+
+SEVERITY SCALE (Nielsen Norman Group)
+0 Not a usability problem   1 Cosmetic   2 Minor   3 Major   4 Usability catastrophe
+
+THE 10 HEURISTICS
+1 Visibility of system status        6 Recognition rather than recall
+2 Match between the system and the real world 7 Flexibility and efficiency of use
+3 User control and freedom           8 Aesthetic and minimalist design
+4 Consistency and standards          9 Help users recognize, diagnose and recover from errors
+5 Error prevention                   10 Help and documentation
+
+FINDINGS
+# | Heuristic | Screen / element | What goes wrong for the user | Severity | Suggested fix
+1 | <mark>[n]</mark>       | <mark>[where]</mark>          | <mark>[issue]</mark>                      | <mark>[0-4]</mark>    | <mark>[fix]</mark>
+
+Ideally three to five people review the interface independently, then merge findings before rating.</pre></figure><p class="f-meta">Learn it in <a href="../heuristic-evaluation-with-nielsen-s-10-heuristics/">lesson 17: Heuristic evaluation with Nielsen&#x27;s 10 heuristics</a> · Source: <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">Nielsen Norman Group: 10 usability heuristics, severity ratings and how to run a heuristic evaluation</a></p></article><article class="f-card" id="tpl-critique-notes" data-job="Planning"><p class="f-job">Planning</p><h2>Design critique notes</h2><p class="f-use">Structure a critique so feedback is about goals, not taste.</p><ul class="f-parts"><li><b>G</b> Goal of the design and stage it is at</li><li><b>F</b> Feedback wanted, and not wanted</li><li><b>O</b> Observations tied to the goal</li><li><b>Q</b> Questions</li><li><b>N</b> Next steps</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Design: <mark>[link]</mark>   Presenter: <mark>[name]</mark>   Stage: <mark>[early idea / mid / near final]</mark>   Date: <mark>[date]</mark>
+
+PRESENTER SETS UP (2 min)
+Who it is for and what they are trying to do: <mark>[ ]</mark>
+What this design should achieve: <mark>[goal]</mark>
+Feedback I want on: <mark>[eg flow, hierarchy]</mark>   Not on: <mark>[eg colours, copy for now]</mark>
+
+REVIEWERS (one at a time)
+&quot;Because the goal is <mark>[goal]</mark>, I noticed <mark>[observation]</mark>, which might <mark>[effect on user]</mark>.&quot;
+Questions: &quot;What led you to <mark>[decision]</mark>?&quot;
+
+NOTES
+Feedback                        | Linked goal | Act on? (yes / no / test it)
+<mark>[note]</mark>                          | <mark>[goal]</mark>      | <mark>[ ]</mark>
+
+NEXT STEPS
+- <mark>[change]</mark> by <mark>[date]</mark></pre></figure><p class="f-meta">Learn it in <a href="../design-critique-giving-and-taking-feedback/">lesson 8: Design critique: giving and taking feedback</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-flow-spec" data-job="Interaction"><p class="f-job">Interaction</p><h2>User flow spec</h2><p class="f-use">Describe a flow step by step, including the unhappy paths, before you draw screens.</p><ul class="f-parts"><li><b>E</b> Entry points</li><li><b>S</b> Steps and decisions</li><li><b>U</b> Unhappy paths: errors, empty states, timeouts</li><li><b>X</b> Exit: success and where the user goes next</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Flow: <mark>[name]</mark>   User goal: <mark>[goal]</mark>   Persona: <mark>[name]</mark>
+
+ENTRY POINTS
+- <mark>[where the user starts: link, notification, search]</mark>
+
+HAPPY PATH
+1. <mark>[Screen]</mark>: user <mark>[action]</mark> -&gt; system <mark>[response]</mark>
+2. <mark>[Screen]</mark>: user <mark>[action]</mark> -&gt; system <mark>[response]</mark>
+Decision: if <mark>[condition]</mark> go to <mark>[step]</mark>, else <mark>[step]</mark>
+
+UNHAPPY PATHS
+- Validation error at step <mark>[n]</mark>: <mark>[message, how to recover]</mark>
+- No results / empty state: <mark>[what we show]</mark>
+- Network lost / timeout: <mark>[what we show, what is saved]</mark>
+- User goes back or cancels: <mark>[what happens to their data]</mark>
+
+SUCCESS
+Confirmation: <mark>[what we show]</mark>   Then: <mark>[next step offered]</mark>
+
+OPEN QUESTIONS
+- <mark>[ ]</mark></pre></figure><p class="f-meta">Learn it in <a href="../sketching-user-flows-and-wireframes/">lesson 18: Sketching, user flows and wireframes</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-form-spec" data-job="Interaction"><p class="f-job">Interaction</p><h2>Form field spec</h2><p class="f-use">List every field with its label, hint, validation and error message before building a form.</p><ul class="f-parts"><li><b>W</b> Why we ask for it</li><li><b>L</b> Label and hint text</li><li><b>T</b> Input type and autocomplete</li><li><b>V</b> Validation rule</li><li><b>E</b> Error message</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Form: <mark>[name]</mark>   Purpose: <mark>[what the user gets]</mark>   One thing per page? <mark>[yes / no]</mark>
+
+FIELD: <mark>[name]</mark>
+Why we need it: <mark>[reason; delete the field if there isn&#x27;t one]</mark>
+Label: <mark>[visible label]</mark>   Hint: <mark>[example or format help]</mark>
+Required: <mark>[yes / no; mark optional fields &quot;(optional)&quot;]</mark>
+Input type: <mark>[text / email / tel / date / select / radio]</mark>   autocomplete: <mark>[eg email, postal-code]</mark>
+Validation: <mark>[rule]</mark>   When it runs: <mark>[on submit / on leaving the field]</mark>
+Error message: <mark>[say what went wrong and how to fix it, eg &quot;Enter a postcode, like SW1A 1AA&quot;]</mark>
+
+(repeat per field)
+
+SUMMARY OF ERRORS
+Shown at the top on submit, each linking to its field: <mark>[yes]</mark>
+
+CHECK
+<mark>[ ]</mark> Labels stay visible (not only placeholders)   <mark>[ ]</mark> Works with keyboard only
+<mark>[ ]</mark> Errors don&#x27;t rely on colour alone             <mark>[ ]</mark> Tested on a phone</pre></figure><p class="f-meta">Learn it in <a href="../forms-and-input-design/">lesson 21: Forms and input design</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-ux-writing-guide" data-job="Content"><p class="f-job">Content</p><h2>UX writing style sheet</h2><p class="f-use">Keep words consistent across a product: voice, terms, and patterns for buttons and messages.</p><ul class="f-parts"><li><b>V</b> Voice and tone</li><li><b>T</b> Terms to use and avoid</li><li><b>B</b> Buttons and links</li><li><b>M</b> Messages: errors, success, empty states</li><li><b>F</b> Formatting: dates, numbers, case</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Product: <mark>[name]</mark>   Owner: <mark>[name]</mark>   Updated: <mark>[date]</mark>
+
+VOICE (always)          TONE (changes with the moment)
+<mark>[eg plain, calm, direct]</mark> Errors: <mark>[calm, helpful]</mark>   Success: <mark>[brief]</mark>   Onboarding: <mark>[friendly]</mark>
+
+TERMS
+Use: <mark>[word]</mark>        Not: <mark>[word]</mark>        Why: <mark>[users say this]</mark>
+Use: <mark>[sign in]</mark>     Not: <mark>[log in / login]</mark>
+
+BUTTONS
+Start with a verb that says what happens: <mark>[Book collection]</mark>, not <mark>[Submit]</mark>
+Sentence case: <mark>[Save changes]</mark>
+
+ERROR MESSAGES
+Pattern: <mark>[what happened]</mark> + <mark>[how to fix it]</mark>
+Example: <mark>[Enter a date in the future]</mark>
+
+EMPTY STATES
+Pattern: <mark>[why it is empty]</mark> + <mark>[what to do next]</mark> + <mark>[button]</mark>
+
+FORMATTING
+Dates: <mark>[8 December 2026]</mark>   Times: <mark>[2:30pm]</mark>   Numbers: <mark>[1,000]</mark>   Currency: <mark>[£12.50]</mark></pre></figure><p class="f-meta">Learn it in <a href="../ux-writing-and-content-design/">lesson 25: UX writing and content design</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-accessibility-audit" data-job="Accessibility"><p class="f-job">Accessibility</p><h2>Accessibility audit checklist</h2><p class="f-use">A quick pass against common WCAG 2.2 AA problems, by hand and with free tools.</p><ul class="f-parts"><li><b>A</b> Automated scan with a free checker</li><li><b>K</b> Keyboard only</li><li><b>S</b> Screen reader spot check</li><li><b>C</b> Colour and contrast</li><li><b>Z</b> Zoom and reflow</li><li><b>F</b> Forms and errors</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Page or flow: <mark>[URL]</mark>   Date: <mark>[date]</mark>   Tester: <mark>[name]</mark>   Standard: WCAG 2.2 AA
+
+AUTOMATED (catches only part of the problems)
+<mark>[ ]</mark> Ran <mark>[axe / WAVE / Lighthouse]</mark>: <mark>[n]</mark> issues, exported to <mark>[link]</mark>
+
+KEYBOARD
+<mark>[ ]</mark> Every control reachable with Tab, in a sensible order
+<mark>[ ]</mark> Focus is always visible and not hidden behind sticky headers
+<mark>[ ]</mark> No keyboard trap; Esc closes dialogs; skip link works
+
+SCREEN READER (<mark>[NVDA / VoiceOver]</mark>)
+<mark>[ ]</mark> Page title and one h1 make sense; headings outline the page
+<mark>[ ]</mark> Images have useful alt text (or empty alt if decorative)
+<mark>[ ]</mark> Buttons and links say what they do out of context
+
+COLOUR AND CONTRAST
+<mark>[ ]</mark> Text 4.5:1 (large text 3:1); UI parts and focus indicators 3:1
+<mark>[ ]</mark> Meaning never shown by colour alone
+
+ZOOM AND REFLOW
+<mark>[ ]</mark> Readable and usable at 200% zoom and at 320 CSS px wide without sideways scrolling
+
+FORMS
+<mark>[ ]</mark> Visible labels; errors in text, linked to the field; no time limits without a way to extend
+
+TARGETS AND MOTION
+<mark>[ ]</mark> Targets at least 24 by 24 CSS px (or enough spacing)
+<mark>[ ]</mark> Motion can be paused; respects reduced-motion settings
+
+FINDINGS
+# | WCAG criterion | Where | Problem | Who it affects | Fix | Priority</pre></figure><p class="f-meta">Learn it in <a href="../accessibility-basics-and-wcag-2-2/">lesson 27: Accessibility basics and WCAG 2.2</a> · Source: <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">W3C Web Accessibility Initiative: WCAG 2.2</a></p></article><article class="f-card" id="tpl-component-spec" data-job="Design systems"><p class="f-job">Design systems</p><h2>Component spec</h2><p class="f-use">Document one component so designers and developers build and use it the same way.</p><ul class="f-parts"><li><b>P</b> Purpose and when to use it</li><li><b>A</b> Anatomy</li><li><b>V</b> Variants and states</li><li><b>B</b> Behaviour and keyboard</li><li><b>A11y</b> Accessibility notes</li><li><b>C</b> Content rules</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Component: <mark>[name]</mark>   Status: <mark>[draft / stable / deprecated]</mark>   Owner: <mark>[name]</mark>   Figma: <mark>[link]</mark>   Code: <mark>[link]</mark>
+
+PURPOSE
+Use it to: <mark>[job]</mark>   Don&#x27;t use it for: <mark>[job]</mark> (use <mark>[other component]</mark> instead)
+
+ANATOMY
+1 <mark>[part]</mark>   2 <mark>[part]</mark>   3 <mark>[part]</mark>
+
+VARIANTS
+<mark>[primary / secondary / tertiary]</mark>   Sizes: <mark>[S / M / L]</mark>
+
+STATES
+Default | Hover | Focus | Active | Disabled | Loading | Error
+
+TOKENS USED
+Colour: <mark>[token]</mark>   Spacing: <mark>[token]</mark>   Radius: <mark>[token]</mark>   Type: <mark>[token]</mark>
+
+BEHAVIOUR
+Keyboard: <mark>[Tab focuses; Enter / Space activates]</mark>
+Responsive: <mark>[how it changes on small screens]</mark>
+
+ACCESSIBILITY
+Role and name: <mark>[ ]</mark>   Focus visible: <mark>[ ]</mark>   Contrast checked: <mark>[ ]</mark>   Target size: <mark>[ ]</mark>
+
+CONTENT
+Label rules: <mark>[verb first, max [n]</mark> words, sentence case]
+
+DO / DON&#x27;T
+Do: <mark>[ ]</mark>   Don&#x27;t: <mark>[ ]</mark></pre></figure><p class="f-meta">Learn it in <a href="../components-variants-and-auto-layout/">lesson 32: Components, variants and auto layout</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-token-sheet" data-job="Design systems"><p class="f-job">Design systems</p><h2>Design token sheet</h2><p class="f-use">Name and record the core decisions (colour, type, spacing) as tokens before building components.</p><ul class="f-parts"><li><b>P</b> Primitive tokens: raw values</li><li><b>S</b> Semantic tokens: what the value is for</li><li><b>M</b> Modes: light, dark, brand</li><li><b>N</b> Naming rules</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>System: <mark>[name]</mark>   Format: <mark>[Figma variables / JSON in the Design Tokens format]</mark>   Updated: <mark>[date]</mark>
+
+NAMING RULE
+<mark>[category]</mark>-<mark>[property]</mark>-<mark>[variant]</mark>-<mark>[state]</mark>, eg color-text-primary, space-200
+
+PRIMITIVES (raw values, not used directly in designs)
+color-blue-600: <mark>[#hex]</mark>
+color-grey-900: <mark>[#hex]</mark>
+space-100: <mark>[4px]</mark>   space-200: <mark>[8px]</mark>   space-300: <mark>[16px]</mark>
+font-size-300: <mark>[16px]</mark>   line-height-300: <mark>[24px]</mark>
+
+SEMANTIC (what designs and code use)
+Token                    | Light mode         | Dark mode          | Notes
+color-text-primary       | {color-grey-900}   | {color-grey-50}    | body text, contrast checked <mark>[ ]</mark>
+color-action-primary     | {color-blue-600}   | {color-blue-300}   | buttons, links
+color-border-focus       | <mark>[ ]</mark>                | <mark>[ ]</mark>                | 3:1 against background
+
+CHANGE LOG
+<mark>[date]</mark>: <mark>[token]</mark> changed from <mark>[value]</mark> to <mark>[value]</mark> because <mark>[reason]</mark></pre></figure><p class="f-meta">Learn it in <a href="../design-tokens-and-variables/">lesson 31: Design tokens and variables</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-handoff-checklist" data-job="Handoff"><p class="f-job">Handoff</p><h2>Design handoff checklist</h2><p class="f-use">Check a design is ready for build: states, specs, content and edge cases, before the developer starts.</p><ul class="f-parts"><li><b>F</b> Flows and screens linked</li><li><b>S</b> States and edge cases</li><li><b>T</b> Tokens and components named</li><li><b>C</b> Content final</li><li><b>A</b> Accessibility notes</li><li><b>Q</b> Questions agreed</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Feature: <mark>[name]</mark>   Designer: <mark>[name]</mark>   Developer: <mark>[name]</mark>   File: <mark>[link]</mark>   Ticket: <mark>[link]</mark>
+
+<mark>[ ]</mark> Flow diagram linked; every screen named the same as in the ticket
+<mark>[ ]</mark> All states drawn: default, hover, focus, active, disabled, loading, empty, error, success
+<mark>[ ]</mark> Edge cases: long names, missing data, 0 / 1 / many items, slow network
+<mark>[ ]</mark> Responsive: <mark>[small / medium / large]</mark> layouts or rules for each
+<mark>[ ]</mark> Only system components and tokens used; any new component flagged: <mark>[name]</mark>
+<mark>[ ]</mark> Real or final content, not lorem ipsum; error messages written
+<mark>[ ]</mark> Accessibility: heading order, focus order, alt text, labels, target sizes noted
+<mark>[ ]</mark> Motion described: what moves, duration, easing, reduced-motion fallback
+<mark>[ ]</mark> Assets exported or marked for export (SVG icons, images at the right sizes)
+<mark>[ ]</mark> Walkthrough done with the developer on <mark>[date]</mark>; questions logged: <mark>[link]</mark></pre></figure><p class="f-meta">Learn it in <a href="../handoff-and-working-with-developers/">lesson 34: Handoff and working with developers</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-design-qa" data-job="Handoff"><p class="f-job">Handoff</p><h2>Design QA log</h2><p class="f-use">Compare the built feature with the design before release and log what to fix.</p><ul class="f-parts"><li><b>E</b> Environment and build checked</li><li><b>I</b> Issues found</li><li><b>S</b> Severity</li><li><b>O</b> Owner and status</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Feature: <mark>[name]</mark>   Build / URL: <mark>[link]</mark>   Checked by: <mark>[name]</mark>   Date: <mark>[date]</mark>
+Devices and browsers: <mark>[list]</mark>   Zoom: <mark>[100% / 200%]</mark>
+
+# | Screen | Expected (design link) | Actual (screenshot) | Type | Severity | Owner | Status
+1 | <mark>[ ]</mark>    | <mark>[ ]</mark>                    | <mark>[ ]</mark>                 | <mark>[spacing / type / colour / state / copy / a11y / behaviour]</mark> | <mark>[blocker / must fix / nice to have]</mark> | <mark>[ ]</mark> | <mark>[open / fixed / won&#x27;t fix]</mark>
+
+CHECK EVERY TIME
+<mark>[ ]</mark> Focus states   <mark>[ ]</mark> Error and empty states   <mark>[ ]</mark> Long content   <mark>[ ]</mark> Small screen   <mark>[ ]</mark> Keyboard only
+
+Sign-off: <mark>[ ]</mark> Ready to release   Notes: <mark>[ ]</mark></pre></figure><p class="f-meta">Learn it in <a href="../handoff-and-working-with-developers/">lesson 34: Handoff and working with developers</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-ab-test-plan" data-job="Measurement"><p class="f-job">Measurement</p><h2>A/B test plan</h2><p class="f-use">Write the hypothesis, metric and stopping rule before the test starts, so the result means something.</p><ul class="f-parts"><li><b>H</b> Hypothesis</li><li><b>M</b> Primary metric and guardrails</li><li><b>S</b> Sample size and duration</li><li><b>D</b> Decision rule</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Test: <mark>[name]</mark>   Owner: <mark>[name]</mark>   Start: <mark>[date]</mark>
+
+HYPOTHESIS
+Because we saw <mark>[evidence]</mark>, we believe that <mark>[change]</mark> for <mark>[users]</mark> will cause <mark>[effect on metric]</mark>.
+
+VARIANTS
+A (control): <mark>[current]</mark>   B: <mark>[change; only one thing changed]</mark>
+
+METRICS
+Primary: <mark>[metric, current value]</mark>
+Guardrails (must not get worse): <mark>[eg errors, refunds, support contacts]</mark>
+
+SAMPLE AND DURATION
+Minimum detectable effect: <mark>[ ]</mark>   Sample per variant (from a calculator): <mark>[ ]</mark>   Run for: <mark>[full weeks]</mark>
+Traffic split: <mark>[50/50]</mark>
+
+DECISION RULE (decided now, not after)
+Ship B if <mark>[primary metric]</mark> improves by at least <mark>[ ]</mark> with <mark>[confidence level]</mark> and no guardrail gets worse.
+Otherwise: <mark>[keep A / iterate]</mark>.
+
+RESULT
+<mark>[metric A]</mark> vs <mark>[metric B]</mark>, <mark>[confidence]</mark>   Decision: <mark>[ ]</mark>   Learned: <mark>[ ]</mark></pre></figure><p class="f-meta">Learn it in <a href="../analytics-heatmaps-and-a-b-tests/">lesson 36: Analytics, heatmaps and A/B tests</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-sus-scorecard" data-job="Measurement"><p class="f-job">Measurement</p><h2>System Usability Scale (SUS) scorecard</h2><p class="f-use">Give the 10 standard SUS statements after a test, then score them.</p><ul class="f-parts"><li><b>Q</b> The 10 statements, rated 1 (strongly disagree) to 5 (strongly agree)</li><li><b>O</b> Odd items: score minus 1</li><li><b>E</b> Even items: 5 minus score</li><li><b>T</b> Total x 2.5 = SUS score from 0 to 100</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Product: <mark>[name]</mark>   Participant: <mark>[code]</mark>   Date: <mark>[date]</mark>
+Rate each from 1 (strongly disagree) to 5 (strongly agree).
+
+1. I think that I would like to use this system frequently.                      <mark>[ ]</mark>
+2. I found the system unnecessarily complex.                                     <mark>[ ]</mark>
+3. I thought the system was easy to use.                                         <mark>[ ]</mark>
+4. I think that I would need the support of a technical person to be able to use this system. <mark>[ ]</mark>
+5. I found the various functions in this system were well integrated.            <mark>[ ]</mark>
+6. I thought there was too much inconsistency in this system.                    <mark>[ ]</mark>
+7. I would imagine that most people would learn to use this system very quickly. <mark>[ ]</mark>
+8. I found the system very cumbersome to use.                                    <mark>[ ]</mark>
+9. I felt very confident using the system.                                       <mark>[ ]</mark>
+10. I needed to learn a lot of things before I could get going with this system. <mark>[ ]</mark>
+
+SCORING
+Odd items (1, 3, 5, 7, 9): score minus 1 = <mark>[ ]</mark>
+Even items (2, 4, 6, 8, 10): 5 minus score = <mark>[ ]</mark>
+Add them up: <mark>[ ]</mark> x 2.5 = SUS <mark>[ ]</mark> (0 to 100)</pre></figure><p class="f-meta">Learn it in <a href="../ux-metrics-task-success-sus-and-heart/">lesson 35: UX metrics: task success, SUS and HEART</a> · Source: <a href="https://en.wikipedia.org/wiki/System_usability_scale" target="_blank" rel="noopener">System usability scale (Wikipedia), items and scoring from John Brooke&#x27;s SUS</a></p></article><article class="f-card" id="tpl-case-study-outline" data-job="Career"><p class="f-job">Career</p><h2>UX case study outline</h2><p class="f-use">Structure a portfolio case study around the problem, your role, decisions and results.</p><ul class="f-parts"><li><b>C</b> Context and your role</li><li><b>P</b> Problem and goal</li><li><b>R</b> Research and what you learned</li><li><b>D</b> Decisions, with the options you dropped</li><li><b>O</b> Outcome and what you would do next</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Title: <mark>[what you did and for whom, in plain words]</mark>
+One-line summary: <mark>[problem -&gt; what you did -&gt; result]</mark>
+
+CONTEXT
+Company or project: <mark>[ ]</mark>   Timeline: <mark>[ ]</mark>   Team: <mark>[ ]</mark>
+My role: <mark>[what you did yourself, and what others did]</mark>
+
+PROBLEM
+<mark>[what was wrong, for whom, with evidence]</mark>
+Goal and how success was measured: <mark>[ ]</mark>
+
+PROCESS (show the 3 to 4 moments that mattered, not every step)
+1. <mark>[Research]</mark>: what I did, what I learned, one artefact
+2. <mark>[Decision]</mark>: options considered, why I chose this one
+3. <mark>[Testing]</mark>: what changed after testing
+
+OUTCOME
+Result: <mark>[metric or observed change, with source]</mark> or, if not launched, what testing showed
+What I would do next: <mark>[ ]</mark>
+What I learned: <mark>[ ]</mark>
+
+Confidentiality: <mark>[anything changed or hidden, and why]</mark></pre></figure><p class="f-meta">Learn it in <a href="../writing-a-ux-case-study/">lesson 39: Writing a UX case study</a> · Source: RoleGig design course</p></article><article class="f-card" id="tpl-portfolio-checklist" data-job="Career"><p class="f-job">Career</p><h2>Portfolio checklist</h2><p class="f-use">Check your portfolio before you send it to anyone.</p><ul class="f-parts"><li><b>F</b> First screen: who you are and what work you want</li><li><b>C</b> 2 to 4 case studies</li><li><b>A</b> Accessible and fast</li><li><b>P</b> Proof: links, contact, CV</li></ul><figure class="f-tpl"><figcaption>Template to copy <button type="button" class="c-copy">Copy</button></figcaption><pre>Portfolio URL: <mark>[link]</mark>   Target roles: <mark>[eg product designer, UX researcher]</mark>
+
+FIRST SCREEN
+<mark>[ ]</mark> Your name, the kind of work you want, and where you are based or can work
+<mark>[ ]</mark> Links to your best 2 to 4 case studies, visible without scrolling far
+
+EACH CASE STUDY
+<mark>[ ]</mark> Your role is clear (what you did yourself)
+<mark>[ ]</mark> Problem, process highlights, decisions and outcome
+<mark>[ ]</mark> Images have captions that explain the point; nothing confidential shown
+<mark>[ ]</mark> Readable in 3 to 5 minutes, with a short summary at the top
+
+QUALITY
+<mark>[ ]</mark> Works on a phone; text readable without zooming
+<mark>[ ]</mark> Images have alt text; contrast checked; works with keyboard
+<mark>[ ]</mark> Loads quickly; no broken links
+<mark>[ ]</mark> Proofread by someone else
+
+CONTACT
+<mark>[ ]</mark> Email or contact form; LinkedIn; CV as a PDF
+<mark>[ ]</mark> Password-protected work: password shared on request, and noted on the page</pre></figure><p class="f-meta">Learn it in <a href="../your-portfolio-and-finding-design-work/">lesson 40: Your portfolio and finding design work</a> · Source: RoleGig design course</p></article></div>
+</div></section>
+<script type="application/json" id="c-data">{"lessons": [{"id": "d1.1", "n": 1, "part": 1, "title": "UI, UX and product design, and how the work flows", "slug": "ui-ux-and-product-design-and-how-the-work-flows", "minutes": 20, "goal": "Explain the difference between UI and UX, map a project onto the four phases of the double diamond, and set up a practice project in a free design tool."}, {"id": "d1.2", "n": 2, "part": 1, "title": "Visual hierarchy and Gestalt principles", "slug": "visual-hierarchy-and-gestalt-principles", "minutes": 18, "goal": "Arrange a screen so the eye lands on the most important thing first, using size, contrast and grouping, and check it with a squint test."}, {"id": "d1.3", "n": 3, "part": 1, "title": "Layout, grids and spacing systems", "slug": "layout-grids-and-spacing-systems", "minutes": 20, "goal": "Set up a column grid and a spacing scale for your practice project and lay out a screen for mobile and desktop with them."}, {"id": "d1.4", "n": 4, "part": 1, "title": "Typography for screens", "slug": "typography-for-screens", "minutes": 20, "goal": "Build a small type scale for your practice project with readable sizes, line heights and line lengths that still work when people enlarge or respace the text."}, {"id": "d1.5", "n": 5, "part": 1, "title": "Colour: palettes, meaning and contrast", "slug": "colour-palettes-meaning-and-contrast", "minutes": 22, "goal": "Build a small colour palette with clear roles that passes WCAG contrast checks and never relies on colour alone to carry meaning."}, {"id": "d1.6", "n": 6, "part": 1, "title": "Icons, images and illustration", "slug": "icons-images-and-illustration", "minutes": 18, "goal": "Choose icons people understand, label them, and decide the right text alternative for every image in your practice project."}, {"id": "d1.7", "n": 7, "part": 1, "title": "The laws of UX: Fitts, Hick, Jakob, Miller and friends", "slug": "the-laws-of-ux-fitts-hick-jakob-miller-and-friends", "minutes": 22, "goal": "Use Fitts's, Hick's, Jakob's, Miller's and Tesler's laws to explain and improve design decisions, without treating them as hard rules."}, {"id": "d1.8", "n": 8, "part": 1, "title": "Design critique: giving and taking feedback", "slug": "design-critique-giving-and-taking-feedback", "minutes": 18, "goal": "Run a short design critique on your practice project, give feedback tied to goals, and sort and respond to the feedback you receive."}, {"id": "d2.1", "n": 9, "part": 2, "title": "Planning research: questions, methods and recruiting", "slug": "planning-research-questions-methods-and-recruiting", "minutes": 20, "goal": "Turn your team's assumptions into research questions, pick a method that fits each question, and plan who to recruit and how."}, {"id": "d2.2", "n": 10, "part": 2, "title": "User interviews that get real answers", "slug": "user-interviews-that-get-real-answers", "minutes": 20, "goal": "Write and run a short interview guide that gets people talking about real past events, without leading them, and with proper consent."}, {"id": "d2.3", "n": 11, "part": 2, "title": "Surveys that don't mislead", "slug": "surveys-that-don-t-mislead", "minutes": 18, "goal": "Decide whether a survey is the right method, then write, pilot and send a short survey with neutral, answerable questions."}, {"id": "d2.4", "n": 12, "part": 2, "title": "Synthesis: from notes to insights", "slug": "synthesis-from-notes-to-insights", "minutes": 20, "goal": "Turn raw research notes into grouped observations, evidence-backed findings and agreed next actions, with your team."}, {"id": "d2.5", "n": 13, "part": 2, "title": "Personas, jobs to be done and problem statements", "slug": "personas-jobs-to-be-done-and-problem-statements", "minutes": 18, "goal": "Turn your synthesis into a research-based persona, job statements and a focused problem statement that leaves out solutions."}, {"id": "d2.6", "n": 14, "part": 2, "title": "Journey maps and service blueprints", "slug": "journey-maps-and-service-blueprints", "minutes": 20, "goal": "Map one user's journey through a scenario from research, then extend it into a service blueprint that shows what happens behind the scenes."}, {"id": "d2.7", "n": 15, "part": 2, "title": "Information architecture, card sorting and tree testing", "slug": "information-architecture-card-sorting-and-tree-testing", "minutes": 22, "goal": "Run an open card sort to learn how people group your content, build a draft menu from it, and tree test that menu before designing screens."}, {"id": "d2.8", "n": 16, "part": 2, "title": "Usability testing, moderated and unmoderated", "slug": "usability-testing-moderated-and-unmoderated", "minutes": 25, "goal": "Plan, run and report a small usability test with realistic tasks, neutral facilitation and proper consent, choosing moderated or unmoderated deliberately."}, {"id": "d2.9", "n": 17, "part": 2, "title": "Heuristic evaluation with Nielsen's 10 heuristics", "slug": "heuristic-evaluation-with-nielsen-s-10-heuristics", "minutes": 22, "goal": "Run a heuristic evaluation with several evaluators, rate each problem's severity on Nielsen's 0 to 4 scale, and turn the results into a prioritised fix list."}, {"id": "d3.1", "n": 18, "part": 3, "title": "Sketching, user flows and wireframes", "slug": "sketching-user-flows-and-wireframes", "minutes": 20, "goal": "Map one task in your practice project as a user flow, then turn it into low-fidelity wireframes and a wireflow you can test."}, {"id": "d3.2", "n": 19, "part": 3, "title": "Prototyping and testing a clickable flow", "slug": "prototyping-and-testing-a-clickable-flow", "minutes": 20, "goal": "Choose the right fidelity for a prototype, build a clickable version of one flow, and run a short test that tells you what to change."}, {"id": "d3.3", "n": 20, "part": 3, "title": "Navigation patterns", "slug": "navigation-patterns", "minutes": 18, "goal": "Choose and justify a navigation pattern for your practice project on mobile and desktop, using evidence on visible versus hidden menus."}, {"id": "d3.4", "n": 21, "part": 3, "title": "Forms and input design", "slug": "forms-and-input-design", "minutes": 25, "goal": "Design a form that asks only what it needs, one clear question at a time, with labels, hints, inputs and error messages that follow GOV.UK and Baymard guidance."}, {"id": "d3.5", "n": 22, "part": 3, "title": "Buttons, states and feedback", "slug": "buttons-states-and-feedback", "minutes": 20, "goal": "Specify every state of a key component and screen in your project, including empty, loading and error states, so the interface always tells people what is happening."}, {"id": "d3.6", "n": 23, "part": 3, "title": "Responsive and mobile-first design", "slug": "responsive-and-mobile-first-design", "minutes": 22, "goal": "Lay out a screen mobile first, choose breakpoints from your content, and size touch targets to WCAG 2.2, Apple and Android minimums."}, {"id": "d3.7", "n": 24, "part": 3, "title": "Motion and microinteractions", "slug": "motion-and-microinteractions", "minutes": 18, "goal": "Use motion only where it explains something, set durations and easing that feel responsive, and respect people who ask for reduced motion."}, {"id": "d3.8", "n": 25, "part": 3, "title": "UX writing and content design", "slug": "ux-writing-and-content-design", "minutes": 20, "goal": "Write interface text that people can scan, that names actions clearly, and that helps them recover from problems, and keep it consistent in a short guide."}, {"id": "d3.9", "n": 26, "part": 3, "title": "Dark patterns and ethical design", "slug": "dark-patterns-and-ethical-design", "minutes": 18, "goal": "Recognise the main types of deceptive pattern, check your own designs for them, and propose fair alternatives that still meet business goals."}, {"id": "d4.1", "n": 27, "part": 4, "title": "Accessibility basics and WCAG 2.2", "slug": "accessibility-basics-and-wcag-2-2", "minutes": 20, "goal": "Explain what WCAG 2.2 asks of a design, read any success criterion by its number and level, and run a first accessibility pass on your own screens."}, {"id": "d4.2", "n": 28, "part": 4, "title": "Colour contrast and not relying on colour", "slug": "colour-contrast-and-not-relying-on-colour", "minutes": 18, "goal": "Measure and fix text and non-text contrast in your palette, and make sure no meaning in your design depends on seeing colour."}, {"id": "d4.3", "n": 29, "part": 4, "title": "Keyboard, focus and screen readers", "slug": "keyboard-focus-and-screen-readers", "minutes": 22, "goal": "Design a flow that works from the keyboard alone, specify a visible focus style and focus order, and annotate what a screen reader should announce."}, {"id": "d4.4", "n": 30, "part": 4, "title": "Accessible forms, errors and ARIA basics", "slug": "accessible-forms-errors-and-aria-basics", "minutes": 22, "goal": "Design a form with clear labels and helpful error messages, and annotate custom controls with the name, role and state developers need."}, {"id": "d4.5", "n": 31, "part": 4, "title": "Design tokens and variables", "slug": "design-tokens-and-variables", "minutes": 20, "goal": "Set up a small token set of primitives and semantic aliases, in Figma variables and in the W3C community group's token format, with light and dark modes."}, {"id": "d4.6", "n": 32, "part": 4, "title": "Components, variants and auto layout", "slug": "components-variants-and-auto-layout", "minutes": 22, "goal": "Build a reusable component in Figma with sensible variants, properties and auto layout that survives long text and every state."}, {"id": "d4.7", "n": 33, "part": 4, "title": "Building and documenting a design system", "slug": "building-and-documenting-a-design-system", "minutes": 22, "goal": "Decide whether your project needs a design system, document foundations and components so others can use them, and set simple rules for adding to it."}, {"id": "d4.8", "n": 34, "part": 4, "title": "Handoff and working with developers", "slug": "handoff-and-working-with-developers", "minutes": 20, "goal": "Prepare a design for build with a complete spec, use Figma Dev Mode or free alternatives, and run a design QA pass on what was built."}, {"id": "d5.1", "n": 35, "part": 5, "title": "UX metrics: task success, SUS and HEART", "slug": "ux-metrics-task-success-sus-and-heart", "minutes": 20, "goal": "Choose UX metrics from your product's goals, score a System Usability Scale questionnaire correctly and report task success honestly."}, {"id": "d5.2", "n": 36, "part": 5, "title": "Analytics, heatmaps and A/B tests", "slug": "analytics-heatmaps-and-a-b-tests", "minutes": 20, "goal": "Use analytics to find where people drop out, use heatmaps and recordings to see what they do there, and decide whether an A/B test is worth running."}, {"id": "d5.3", "n": 37, "part": 5, "title": "AI in the design workflow, and its limits", "slug": "ai-in-the-design-workflow-and-its-limits", "minutes": 20, "goal": "Use AI tools for drafting and analysis in your design work while checking every output, protecting participant data and knowing where AI must not replace real users."}, {"id": "d5.4", "n": 38, "part": 5, "title": "Designing products that use AI", "slug": "designing-products-that-use-ai", "minutes": 22, "goal": "Design an AI feature that sets honest expectations, shows confidence usefully, fails gracefully and lets people correct it, using Google PAIR and Microsoft HAX guidance."}, {"id": "d5.5", "n": 39, "part": 5, "title": "Writing a UX case study", "slug": "writing-a-ux-case-study", "minutes": 18, "goal": "Write a case study that shows the problem, your role, your process and decisions, and the outcome, honestly and in plain English."}, {"id": "d5.6", "n": 40, "part": 5, "title": "Your portfolio and finding design work", "slug": "your-portfolio-and-finding-design-work", "minutes": 18, "goal": "Build a focused portfolio of three to five case studies tailored to the roles you want, and plan how to gain experience and apply."}], "key": "dsgn"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "@id": "https://rolegig.com/design-course/templates/#list", "name": "Design templates: 25 to copy", "url": "https://rolegig.com/design-course/templates/", "numberOfItems": 25, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Design brief", "url": "https://rolegig.com/design-course/templates/#tpl-design-brief"}, {"@type": "ListItem", "position": 2, "name": "Research plan", "url": "https://rolegig.com/design-course/templates/#tpl-research-plan"}, {"@type": "ListItem", "position": 3, "name": "Recruitment screener", "url": "https://rolegig.com/design-course/templates/#tpl-recruit-screener"}, {"@type": "ListItem", "position": 4, "name": "Interview guide", "url": "https://rolegig.com/design-course/templates/#tpl-interview-guide"}, {"@type": "ListItem", "position": 5, "name": "Survey question check", "url": "https://rolegig.com/design-course/templates/#tpl-survey-check"}, {"@type": "ListItem", "position": 6, "name": "Research synthesis board", "url": "https://rolegig.com/design-course/templates/#tpl-synthesis-board"}, {"@type": "ListItem", "position": 7, "name": "Persona (evidence-based)", "url": "https://rolegig.com/design-course/templates/#tpl-persona"}, {"@type": "ListItem", "position": 8, "name": "Problem statement and how might we", "url": "https://rolegig.com/design-course/templates/#tpl-problem-statement"}, {"@type": "ListItem", "position": 9, "name": "Customer journey map", "url": "https://rolegig.com/design-course/templates/#tpl-journey-map"}, {"@type": "ListItem", "position": 10, "name": "Card sort and tree test plan", "url": "https://rolegig.com/design-course/templates/#tpl-ia-card-sort"}, {"@type": "ListItem", "position": 11, "name": "Usability test script", "url": "https://rolegig.com/design-course/templates/#tpl-usability-test-script"}, {"@type": "ListItem", "position": 12, "name": "Heuristic evaluation sheet", "url": "https://rolegig.com/design-course/templates/#tpl-heuristic-review"}, {"@type": "ListItem", "position": 13, "name": "Design critique notes", "url": "https://rolegig.com/design-course/templates/#tpl-critique-notes"}, {"@type": "ListItem", "position": 14, "name": "User flow spec", "url": "https://rolegig.com/design-course/templates/#tpl-flow-spec"}, {"@type": "ListItem", "position": 15, "name": "Form field spec", "url": "https://rolegig.com/design-course/templates/#tpl-form-spec"}, {"@type": "ListItem", "position": 16, "name": "UX writing style sheet", "url": "https://rolegig.com/design-course/templates/#tpl-ux-writing-guide"}, {"@type": "ListItem", "position": 17, "name": "Accessibility audit checklist", "url": "https://rolegig.com/design-course/templates/#tpl-accessibility-audit"}, {"@type": "ListItem", "position": 18, "name": "Component spec", "url": "https://rolegig.com/design-course/templates/#tpl-component-spec"}, {"@type": "ListItem", "position": 19, "name": "Design token sheet", "url": "https://rolegig.com/design-course/templates/#tpl-token-sheet"}, {"@type": "ListItem", "position": 20, "name": "Design handoff checklist", "url": "https://rolegig.com/design-course/templates/#tpl-handoff-checklist"}, {"@type": "ListItem", "position": 21, "name": "Design QA log", "url": "https://rolegig.com/design-course/templates/#tpl-design-qa"}, {"@type": "ListItem", "position": 22, "name": "A/B test plan", "url": "https://rolegig.com/design-course/templates/#tpl-ab-test-plan"}, {"@type": "ListItem", "position": 23, "name": "System Usability Scale (SUS) scorecard", "url": "https://rolegig.com/design-course/templates/#tpl-sus-scorecard"}, {"@type": "ListItem", "position": 24, "name": "UX case study outline", "url": "https://rolegig.com/design-course/templates/#tpl-case-study-outline"}, {"@type": "ListItem", "position": 25, "name": "Portfolio checklist", "url": "https://rolegig.com/design-course/templates/#tpl-portfolio-checklist"}]}</script>
+<script src="../course.js" defer></script>
+
+</main>
+<footer class="foot"><div class="wrap f-cols">
+<div class="f-brand"><a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a><p>Jobs for your role, checked and sent every Friday. Put together by <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">Udaay Alney</a>.</p>
+<p><a class="f-cta" href="../../#subscribe">Get the Friday email</a></p></div>
+<div><p class="f-h">Jobs</p><ul><li><a href="../../technical-writing/">Technical writing</a></li><li><a href="../../product/">Product</a></li><li><a href="../../qa-testing/">QA &amp; Testing</a></li><li><a href="../../ai-ml/">AI &amp; ML</a></li><li><a href="../../developer/">Developer</a></li><li><a href="../../#archive">Earlier issues</a></li></ul></div>
+<div><p class="f-h">Learn AI</p><ul><li><a href="../../ai-course/">Everyday AI</a></li><li><a href="../../ai-tools/">AI Toolkit</a></li><li><a href="../../ai-courses/">Course Atlas</a></li><li><a href="../../ai-course/glossary/">Glossary</a></li><li><a href="../../ai-course/frameworks/">Prompt frameworks</a></li><li><a href="../../ai-tool-directory/">AI tools directory</a></li></ul></div><div><p class="f-h">Learn SEO</p><ul><li><a href="../../seo-course/">SEO course</a></li><li><a href="../../seo-toolkit/">SEO Toolkit</a></li><li><a href="../../seo-courses/">Course Atlas</a></li><li><a href="../../seo-course/glossary/">Glossary</a></li><li><a href="../../seo-course/templates/">SEO templates</a></li><li><a href="../../seo-tools/">Free SEO tools</a></li></ul></div><div><p class="f-h">Learn UI/UX and Design</p><ul><li><a href="../../design-course/">Design course</a></li><li><a href="../../design-toolkit/">Design Toolkit</a></li><li><a href="../../design-courses/">Course Atlas</a></li><li><a href="../../design-course/glossary/">Glossary</a></li><li><a href="../../design-course/templates/">Design templates</a></li><li><a href="../../design-tools/">Free design tools</a></li></ul></div>
+<div><p class="f-h">RoleGig</p><ul><li><a href="../../about/">About</a></li><li><a href="../../learn/">All free courses</a></li><li><a href="../../tools/">Free tools</a></li><li><a href="../../privacy/">Privacy</a></li>
+<li><a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+</div><div class="wrap f-base"><p>Hiring? Send the role on <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">LinkedIn</a> or to <a href="mailto:hello@rolegig.com">hello@rolegig.com</a> and I'll add it.</p>
+<p>Your email address is kept with Sender, the service that sends the list, and is used for nothing else.</p></div></footer>
+<script>document.addEventListener("click",function(v){document.querySelectorAll(".top details[open]").forEach(function(d){if(!d.contains(v.target))d.open=false})});
+document.addEventListener("keydown",function(v){if(v.key==="Escape")document.querySelectorAll(".top details[open]").forEach(function(d){d.open=false;d.querySelector("summary").focus()})});</script>
+<script>(()=>{const w=document.querySelector(".hw-wall");if(!w||matchMedia("(prefers-reduced-motion:reduce),(hover:none)").matches)return;addEventListener("pointermove",e=>{w.style.setProperty("--px",(e.clientX/innerWidth-.5)*-28+"px");w.style.setProperty("--py",(e.clientY/innerHeight-.5)*-18+"px")},{passive:true})})();</script><script>document.querySelectorAll(".ls").forEach(d=>{const s=d.firstElementChild,w=()=>matchMedia("(min-width:641px)").matches;if(!w())d.open=false;s.addEventListener("mouseenter",()=>{if(w()&&matchMedia("(hover:hover)").matches)d.open=true});s.addEventListener("click",v=>{if(w()&&d.open)v.preventDefault()});d.addEventListener("toggle",()=>{if(d.open)document.querySelectorAll(".ls").forEach(o=>{if(o!==d)o.open=false})})})</script>
+</body>
+</html>
