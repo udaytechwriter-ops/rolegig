@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivering to clients: masters, deliverables and QC</title>
+<meta name="description" content="Build a deliverables list, export a master and its versions, and run a quality control pass before anything leaves your hands. A free 14-minute lesson with a quiz.">
+<link rel="canonical" href="https://rolegig.com/video-course/delivering-to-clients-masters-deliverables-and-qc/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B6E4F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoleGig">
+<meta property="og:title" content="Delivering to clients: masters, deliverables and QC">
+<meta property="og:description" content="Build a deliverables list, export a master and its versions, and run a quality control pass before anything leaves your hands. A free 14-minute lesson with a quiz.">
+<meta property="og:url" content="https://rolegig.com/video-course/delivering-to-clients-masters-deliverables-and-qc/">
+<meta property="og:image" content="https://rolegig.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoleGig: weekly job lists by role">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../../styles.css?v=a6626feb">
+<style>.c-kick{font:500 13px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.c-h2s{font-size:24px}
+.c-fine{font-size:13.5px;color:var(--muted);margin-top:16px}
+.c-link{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.c-intro{color:var(--body)}
+.c-mast h1{max-width:22ch}
+.c-start{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;margin-top:28px}
+.c-audpick{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:15px;color:var(--muted)}
+[role=tablist]{display:flex;gap:4px;flex-wrap:wrap}
+[role=tab]{font:500 15px var(--sans);color:var(--body);background:none;border:0;border-bottom:2px solid transparent;padding:8px 6px;min-height:40px;cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+[role=tab]:hover{color:var(--ink)}
+/* dashboard */
+.c-dash{padding-bottom:40px}
+.c-dgrid{display:grid;grid-template-columns:150px minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:22px}
+.c-ring{position:relative;width:150px;height:150px}
+.c-ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.c-ring circle{fill:none;stroke:var(--line);stroke-width:10}
+.c-ring .c-ring-v{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1s ease}
+.c-ring p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.c-ring b{font:600 30px var(--serif);color:var(--ink)}
+.c-ring span{font-size:13px;color:var(--muted)}
+.c-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.c-stats div{border-top:1px solid var(--line);padding-top:10px}
+.c-stats dt{font-size:13.5px;color:var(--muted)}
+.c-stats dd{font:600 20px/1.3 var(--serif);color:var(--ink);margin-top:2px}
+.c-next{border-left:2px solid var(--accent);padding-left:20px}
+.c-next-t{font:600 21px/1.25 var(--serif);color:var(--ink);margin:6px 0 14px}
+/* course map */
+.c-map{border-top:1px solid var(--line)}
+.c-maph{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.c-filter{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:15px}
+.c-filter label{display:flex;align-items:center;gap:8px}
+.c-filter select,.c-filter input,.c-w select,.c-w input,.c-w textarea,.c-name input{font:400 16px var(--sans);color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:9px 12px;min-height:44px}
+.c-search input{width:min(320px,100%)}
+.c-search{flex:1 1 220px}
+.c-empty{margin-top:24px;color:var(--muted)}
+.c-part{margin-top:44px}
+.c-part-h{display:grid;grid-template-columns:76px minmax(0,1fr);gap:20px;align-items:start}
+.c-part-h h2{font-size:28px;margin-top:4px}
+.c-part-h p:not(.c-kick){margin-top:6px;color:var(--body)}
+.c-art{width:76px;height:72px;color:var(--accent)}
+.c-art path,.c-art circle{stroke-dasharray:100;stroke-dashoffset:0}
+.c-art.draw path,.c-art.draw circle{animation:c-draw 1.4s ease forwards}
+@keyframes c-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.c-pbar{height:3px;background:var(--line);margin-top:14px;max-width:320px;border-radius:2px;overflow:hidden}
+.c-pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .8s ease}
+.c-list{list-style:none;padding:0;margin:18px 0 0 96px;border-top:1px solid var(--line)}
+.c-list li{border-bottom:1px solid var(--line)}
+.c-list a{display:grid;grid-template-columns:36px minmax(0,1fr) auto 24px;gap:14px;align-items:baseline;padding:14px 0;text-decoration:none;color:var(--ink)}
+.c-list a:hover .c-t{text-decoration:underline}
+.c-n{font:500 14px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.c-t{font-weight:500}
+.c-t small{display:block;font-weight:400;font-size:14.5px;color:var(--muted);margin-top:2px}
+.c-m{font-size:14px;color:var(--muted);white-space:nowrap}
+.c-tick{width:20px;height:20px;border:1.5px solid #BFC8C3;border-radius:50%;align-self:center}
+.c-list li.done .c-tick{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--accent)}
+.c-name{display:grid;gap:6px;max-width:420px;margin-top:20px;font-size:15px}
+/* lesson page */
+.c-read{position:sticky;top:60px;z-index:9;height:3px;background:transparent}
+.c-read i{display:block;height:3px;width:0;background:var(--accent)}
+.c-lesson{padding:36px 0 64px}
+.c-col{max-width:760px}
+.c-lh{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:20px;align-items:start;margin:16px 0 8px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.c-lh>div{grid-row:1;grid-column:1}
+.c-art-s{grid-column:2;width:64px;height:60px}
+.c-lh h1{font-size:40px;line-height:1.12;letter-spacing:-.5px;margin-top:8px}
+.c-goal{font-size:19px;margin-top:12px;color:var(--ink)}
+.c-text,.c-steps,.c-ex,.c-prompt,.c-note,.c-w,.c-quiz{margin-top:30px}
+.c-text p+p,.c-text p+ul,.c-text ul+p{margin-top:14px}
+.c-text ul,.c-note ul{padding-left:22px}
+.c-text li{margin-top:6px}
+.c-steps{padding-left:0;list-style:none;counter-reset:s}
+.c-steps li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line)}
+.c-steps li:last-child{border-bottom:1px solid var(--line)}
+.c-steps li::before{content:counter(s);position:absolute;left:0;top:10px;font:600 22px var(--serif);color:var(--accent)}
+.c-note{border-left:2px solid var(--accent);padding:2px 0 2px 18px;color:var(--ink)}
+.c-ex{border-top:1px solid var(--line);padding-top:12px}
+.c-ex-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.c-ex>p{margin-top:8px;font-size:17px;color:var(--ink)}
+.c-ex>p[hidden]{display:none}
+.c-prompt{margin-left:0;margin-right:0;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.c-prompt figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px 0 16px;font-size:14px;font-weight:500;color:var(--muted)}
+.c-prompt pre{margin:0;padding:10px 16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.6 var(--sans);color:var(--ink)}
+.c-prompt mark,.c-out mark{background:#E2EFE9;color:var(--accent-2);border-radius:3px;padding:0 2px}
+.c-copy,.c-b2{font:500 14.5px var(--sans);color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:7px 14px;min-height:38px;cursor:pointer}
+.c-copy:hover,.c-b2:hover{border-color:var(--ink)}
+.c-copy.ok{color:var(--accent);border-color:var(--accent)}
+.c-w{border-top:2px solid var(--ink);padding-top:16px}
+.c-w h3{font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.c-score{margin-top:12px;font-weight:500;color:var(--ink)}
+.c-why{font-size:15px;color:var(--body);margin-top:4px}
+.c-ok{color:var(--accent)}.c-no{color:#A3402B}
+/* sort */
+.c-sitems{list-style:none;padding:0;margin:14px 0 0}
+.c-sitems>li{padding:14px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.c-sitems>li:first-child{border-top:1px solid var(--line)}
+.c-sitems .c-st{font-weight:500;color:var(--ink)}
+.c-bins{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.c-bins button{font:400 14.5px var(--sans);color:var(--body);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:6px 12px;min-height:38px;cursor:pointer}
+.c-bins button[aria-pressed=true].right{background:var(--accent);border-color:var(--accent);color:#fff}
+.c-bins button[aria-pressed=true].wrong{background:#A3402B;border-color:#A3402B;color:#fff}
+.c-bins button.answer{border-color:var(--accent);color:var(--accent);font-weight:500}
+.c-sitems>li.got{animation:c-pop .4s ease}
+@keyframes c-pop{0%{background:#EEF5F1}100%{background:transparent}}
+/* spot */
+.c-spot{margin-top:14px;padding:18px 20px;background:var(--soft);border:1px solid var(--line);border-radius:10px;line-height:1.75}
+.c-spot button{font:inherit;color:var(--ink);background:none;border:0;padding:1px 2px;border-radius:3px;text-align:left;cursor:pointer;display:inline}
+.c-spot button:hover{background:#E8ECE9}
+.c-spot button[aria-pressed=true]{background:#F6E3C9;text-decoration:underline wavy #B87514;text-underline-offset:4px}
+.c-spot.checked button.bad{background:#F3D9D2;text-decoration:underline wavy #A3402B}
+.c-spot.checked button.miss{outline:2px dashed #A3402B}
+.c-spotwhy{margin-top:12px;padding-left:0;list-style:none}
+.c-spotwhy li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.c-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+/* builder */
+.c-bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:14px;align-items:start}
+.c-fields{display:grid;gap:14px}
+.c-fields label{display:grid;gap:4px;font-weight:500;font-size:15px;color:var(--ink)}
+.c-fields small{font-weight:400;color:var(--muted);font-size:13.5px}
+.c-fields textarea{min-height:64px;resize:vertical;font-size:16px;overflow:hidden}
+.c-out{position:sticky;top:84px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.c-out pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--sans);color:var(--ink);max-height:520px;overflow:auto}
+.c-meter{display:flex;gap:4px;margin-top:4px}
+.c-meter i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .25s}
+.c-meter i.on{background:var(--accent)}
+.c-outh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+/* compare */
+.c-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.c-cmp>div{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.c-cmp>div:last-child{border-color:var(--accent)}
+.c-cmp h4{margin:0 0 6px;font:600 14px var(--sans);color:var(--muted)}
+.c-cmp>div:last-child h4{color:var(--accent)}
+.c-cmp pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--sans);color:var(--ink)}
+.c-cmpnotes{margin-top:12px;padding-left:22px}
+.c-cmpnotes li{margin-top:4px}
+.c-cmptabs{display:none}
+/* stepper */
+.c-dots{display:flex;gap:6px;margin-top:14px}
+.c-dots button{flex:1;height:30px;font:500 13px var(--sans);color:var(--muted);background:none;border:0;border-bottom:3px solid var(--line);cursor:pointer;padding:0}
+.c-dots button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.c-dots button.seen{border-bottom-color:#9CC9B6}
+.c-stepbody{margin-top:16px;min-height:120px}
+.c-stepbody h4{font:600 22px var(--serif);color:var(--ink);margin:0}
+.c-stepbody p,.c-stepbody ul{margin-top:10px}
+.c-stepbody.in{animation:c-in .35s ease}
+@keyframes c-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+/* table */
+.c-tbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:15px}
+.c-tbar label{display:flex;gap:8px;align-items:center}
+.c-tw{overflow-x:auto;margin-top:12px}
+.c-tw table{width:100%;border-collapse:collapse;font-size:15px}
+.c-tw th{text-align:left;font-weight:600;color:var(--ink);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+.c-tw td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+/* checklist */
+.c-chk{list-style:none;padding:0;margin:12px 0 0}
+.c-chk label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.c-chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+.c-chk input:checked+span{color:var(--muted);text-decoration:line-through}
+/* quiz */
+.c-quiz{border-top:2px solid var(--ink);padding-top:18px;margin-top:48px}
+.c-quiz h2{font-size:26px}
+.c-q{margin-top:22px}
+.c-q p{font-weight:500;color:var(--ink)}
+.c-opts{display:grid;gap:8px;margin-top:10px}
+.c-opts button{font:400 16px var(--sans);text-align:left;color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:11px 14px;min-height:46px;cursor:pointer}
+.c-opts button:hover:not(:disabled){border-color:var(--ink)}
+.c-opts button:disabled{cursor:default}
+.c-opts button.right{border-color:var(--accent);background:#EEF5F1}
+.c-opts button.wrong{border-color:#A3402B;background:#FBEDEA}
+.c-done{margin-top:24px;padding:18px 20px;background:#EEF5F1;border-radius:10px;color:var(--ink)}
+.c-done b{font:600 20px var(--serif)}
+.c-src{margin-top:40px;font-size:15px}
+.c-src summary{cursor:pointer;font-weight:500;min-height:40px;display:flex;align-items:center}
+.c-src ul{padding-left:20px}
+.c-src li{margin-top:6px}
+.c-pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.c-pn a{text-decoration:none;color:var(--ink);font-weight:500}
+.c-pn a:hover{text-decoration:underline}
+.c-pn small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.c-nextl{text-align:right}
+@media (max-width:900px){
+.c-dgrid{grid-template-columns:120px minmax(0,1fr);gap:24px}
+.c-ring,.c-ring svg{width:120px;height:120px}
+.c-next{grid-column:1/-1}
+.c-list{margin-left:0}
+.c-bgrid,.c-cmp{grid-template-columns:minmax(0,1fr)}
+.c-out{order:-1;position:sticky;top:62px;z-index:5;box-shadow:0 6px 12px -8px rgba(23,32,28,.25)}
+.c-out{padding:10px 12px}
+.c-out pre{max-height:20vh;font-size:14px}
+.c-outh{flex-wrap:nowrap}
+.c-outh>span:last-child{display:flex;gap:6px;flex:none}
+.c-cnt{font-size:13px}
+.c-outh .c-b2,.c-outh .c-copy{padding:5px 10px;min-height:34px;font-size:13.5px}
+.c-lh h1{font-size:30px}
+}
+@media (max-width:640px){
+.c-lh{grid-template-columns:minmax(0,1fr)}
+.c-art-s{display:none}
+.c-lh h1{font-size:28px}
+.c-dgrid{grid-template-columns:minmax(0,1fr)}
+.c-ring{margin:0 auto}
+.c-part-h{grid-template-columns:52px minmax(0,1fr);gap:14px}
+.c-art{width:52px;height:50px}
+.c-list a{grid-template-columns:28px minmax(0,1fr) 22px}
+.c-m{display:none}
+.c-cmptabs{display:flex}
+.c-cmp.one>div:not(.show){display:none}
+.c-tw thead{display:none}
+.c-tw tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+.c-tw td{display:block;border:0;padding:3px 0}
+.c-tw td::before{content:attr(data-h) ": ";font-weight:600;color:var(--ink)}
+.c-tw td:first-child{font:600 19px/1.3 var(--serif);color:var(--ink);padding-bottom:4px}
+.c-tw td:first-child::before{content:none}
+}
+@media (prefers-reduced-motion:reduce){.c-art.draw path,.c-art.draw circle,.c-stepbody.in,.c-sitems>li.got{animation:none}.c-ring .c-ring-v,.c-pbar i{transition:none}}
+@media print{
+body *{visibility:hidden}
+}
+
+button.btn{font:500 16px var(--sans);border:0;cursor:pointer;line-height:1.6}
+.c-acts .c-b2{min-height:44px;padding:0 16px}
+.c-q .c-why{font-weight:400;color:var(--body)}
+.c-opts button.right::after{content:" ✓";color:var(--accent);font-weight:600}
+.c-opts button.wrong::after{content:" ✗";color:#A3402B;font-weight:600}
+/* glossary */
+.c-gl{margin-top:14px;font-size:15px;color:var(--muted)}
+.g-sec{padding-top:28px}
+.g-bar{position:sticky;top:63px;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;padding:12px 0 14px;background:#fff;border-bottom:1px solid var(--line);font-size:15px}
+.g-bar label{display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.g-bar .g-q{flex:1 1 300px}
+.g-bar input,.g-bar select{font:400 16px var(--sans);color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padding:9px 12px;min-height:44px;width:100%}
+.g-bar input:focus,.g-bar select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.g-bar .g-tsel{display:none}
+.g-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;margin-top:8px}
+.g-side{position:sticky;top:150px;align-self:start;max-height:calc(100vh - 170px);overflow-y:auto;scrollbar-width:thin;padding:14px 8px 24px 0}
+.g-side ul{list-style:none;margin:0;padding:0}
+.g-side button{display:flex;justify-content:space-between;gap:10px;width:100%;padding:7px 10px;font:inherit;font-size:15px;text-align:left;color:var(--body);background:none;border:0;border-left:2px solid transparent;cursor:pointer}
+.g-side button span{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.g-side button:hover{color:var(--accent)}
+.g-side button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-left-color:var(--accent);background:var(--soft)}
+.g-side button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.g-count{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-top:14px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.g-az{display:flex;flex-wrap:wrap;gap:2px 4px;margin:10px 0 6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.g-az a{display:inline-block;min-width:32px;padding:6px 0;text-align:center;font-weight:500;text-decoration:none}
+.g-az a:hover{text-decoration:underline}
+.g-l{font-size:26px;margin:34px 0 4px;color:var(--accent);scroll-margin-top:150px}
+.g-e{padding:18px 0;border-bottom:1px solid var(--line);max-width:760px;scroll-margin-top:150px}
+.g-e h3{font-size:20px;line-height:1.3}
+.g-e p{margin-top:6px}
+.g-aka{font-size:14.5px;color:var(--muted)}
+.g-ex{font-size:15.5px;color:var(--body);overflow-wrap:anywhere}
+.g-ex span{font-weight:600;color:var(--ink);margin-right:4px}
+.g-meta{font-size:14px;color:var(--muted)}
+.g-e:target{background:linear-gradient(90deg,rgba(11,110,79,.07),transparent);padding-left:12px;margin-left:-12px}
+@media (max-width:900px){.g-layout{display:block}.g-side{display:none}.g-bar .g-tsel{display:flex;flex:1 1 100%}.g-bar{gap:8px 10px;padding:10px 0}.g-e,.g-l{scroll-margin-top:210px}}
+/* frameworks page */
+.f-tabs{display:flex;flex-wrap:wrap;gap:2px 22px;border-bottom:1px solid var(--line)}
+.f-tabs button{font:500 15.5px var(--sans);color:var(--body);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 0;min-height:44px;cursor:pointer}
+.f-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.f-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:0 40px;margin-top:8px}
+.f-card{border-bottom:1px solid var(--line);padding:24px 0 26px;min-width:0;scroll-margin-top:90px}
+.f-job{font-size:13px;color:var(--accent);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.f-card h2{font-size:24px;margin-top:4px}
+.f-use{margin-top:6px;font-size:16px}
+.f-parts{list-style:none;padding:0;margin-top:10px;font-size:15px}
+.f-parts li{padding:3px 0}
+.f-parts b{color:var(--ink);margin-right:4px}
+.f-tpl{margin:14px 0 0;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 16px 16px}
+.f-tpl figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--muted)}
+.f-tpl pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:14.5px/1.6 var(--sans);color:var(--ink)}
+.f-tpl mark{background:#E2EFE9;color:var(--accent-2);border-radius:3px;padding:0 2px}
+.f-meta{margin-top:12px;font-size:14px;color:var(--muted)}
+.c-fwband .c-maph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px}
+.c-fwlist{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 28px;border-top:1px solid var(--line)}
+.c-fwlist a{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--body)}
+.c-fwlist b{font:600 16.5px/1.35 var(--serif);color:var(--ink)}
+.c-fwlist span{font-size:14px;color:var(--muted)}
+.c-fwlist a:hover b{color:var(--accent);text-decoration:underline}
+@media (max-width:640px){.c-fwlist{grid-template-columns:1fr 1fr;gap:0 16px}.c-fwlist b{font-size:15px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the list</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a>
+<nav aria-label="Site">
+<details class="dd"><summary>Jobs</summary><div class="dd-p"><p class="dd-h">Job lists by role</p><ul class="dd-j"><li><a href="../../technical-writing/"><svg class="ico" viewBox="0 0 38 38" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h14l6 6v20H9z"/><path d="M23 6v6h6M14 18h10M14 23h10M14 28h6"/></svg><span>Technical Writing &amp; Documentation</span></a></li><li><a href="../../product/"><svg class="ico" viewBox="0 0 38 38" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="12"/><circle cx="19" cy="19" r="6"/><path d="M19 3v6M19 29v6M3 19h6M29 19h6"/></svg><span>Product</span></a></li><li><a href="../../qa-testing/"><svg class="ico" viewBox="0 0 38 38" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h24v20H7z"/><path d="M12 19l5 5 9-10"/></svg><span>QA &amp; Testing</span></a></li><li><a href="../../ai-ml/"><svg class="ico" viewBox="0 0 38 38" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="10" r="3"/><circle cx="9" cy="28" r="3"/><circle cx="29" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 11l5 6M12 27l5-6M22 19h4"/></svg><span>AI &amp; ML</span></a></li><li><a href="../../developer/"><svg class="ico" viewBox="0 0 38 38" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 11l-8 8 8 8M24 11l8 8-8 8M21 7l-4 24"/></svg><span>Developer</span></a></li></ul>
+<p class="dd-f"><a href="../../#editions">Latest lists</a><a href="../../#archive">Earlier issues</a></p></div></details>
+<details class="dd dd-w"><summary>Learn</summary><div class="dd-p"><p class="dd-h">Courses and references, no account needed</p><div class="dd-g"><details class="ls" name="ls" open><summary>AI</summary><ul><li class="lg">Courses</li><li><a href="../../ai-course/"><b>Everyday AI</b><span>An AI course in 22 ten-minute lessons, from your first prompt to real work</span></a></li><li><a href="../../ai-tools/"><b>AI Toolkit</b><span>Six short lessons on skills, plugins and connectors, plus 457 open-source projects</span></a></li><li><a href="../../ai-courses/"><b>Course Atlas</b><span>197 AI courses from universities and AI labs, filtered by level, time and certificate</span></a></li><li class="lg">Reference</li><li><a href="../../ai-course/glossary/"><b>Glossary</b><span>217 AI terms in plain English, each with an example</span></a></li><li><a href="../../ai-course/frameworks/"><b>Prompt frameworks</b><span>Fill-in templates for asking AI well, ready to copy into any chat</span></a></li><li class="lg">Tools</li><li><a href="../../ai-tool-directory/"><b>AI tools directory</b><span>4,946 AI tools sorted by the task they do</span></a></li></ul></details><details class="ls" name="ls"><summary>SEO, AEO and GEO</summary><ul><li class="lg">Courses</li><li><a href="../../seo-course/"><b>SEO course</b><span>31 lessons, from crawling to being cited by AI</span></a></li><li><a href="../../seo-toolkit/"><b>SEO Toolkit</b><span>Five short lessons on AI assistants for SEO, plus 109 open-source projects</span></a></li><li><a href="../../seo-courses/"><b>Course Atlas</b><span>88 free SEO courses and official guides</span></a></li><li class="lg">Reference</li><li><a href="../../seo-course/glossary/"><b>Glossary</b><span>181 SEO terms in plain English, each with a source</span></a></li><li><a href="../../seo-course/templates/"><b>SEO templates</b><span>10 templates to copy: briefs, audits, schema and more</span></a></li><li class="lg">Tools</li><li><a href="../../seo-tools/"><b>Free SEO tools</b><span>93 free SEO tools and free tiers, sorted by job</span></a></li></ul></details><details class="ls" name="ls"><summary>UI/UX and Design</summary><ul><li class="lg">Courses</li><li><a href="../../design-course/"><b>Design course</b><span>40 lessons, from user research to accessible, tested screens</span></a></li><li><a href="../../design-toolkit/"><b>Design Toolkit</b><span>Six short lessons on AI in design work, plus 758 open-source projects</span></a></li><li><a href="../../design-courses/"><b>Course Atlas</b><span>167 free UX, UI and accessibility courses</span></a></li><li class="lg">Reference</li><li><a href="../../design-course/glossary/"><b>Glossary</b><span>490 design terms in plain English, each with a source</span></a></li><li><a href="../../design-course/templates/"><b>Design templates</b><span>25 templates to copy: research plans, test scripts, audits and more</span></a></li><li class="lg">Tools</li><li><a href="../../design-tools/"><b>Free design tools</b><span>180 free design tools and free tiers, sorted by job</span></a></li></ul></details><details class="ls" name="ls"><summary>Paid ads</summary><ul><li class="lg">Courses</li><li><a href="../../ads-course/"><b>Paid ads course</b><span>32 lessons on Google, Meta, Microsoft and LinkedIn ads, tracking and AI</span></a></li><li><a href="../../ads-toolkit/"><b>Ads Toolkit</b><span>Five short lessons on AI assistants for ad work, plus 157 open-source projects</span></a></li><li><a href="../../ads-courses/"><b>Course Atlas</b><span>130 free ad courses, certifications and official guides</span></a></li><li class="lg">Reference</li><li><a href="../../ads-course/glossary/"><b>Glossary</b><span>216 ad terms in plain English, each with a source</span></a></li><li><a href="../../ads-course/templates/"><b>Ads templates</b><span>18 templates to copy: media plans, UTMs, test grids and reports</span></a></li><li class="lg">Tools</li><li><a href="../../ads-tools/"><b>Free ad tools</b><span>120 free ad tools and free tiers, sorted by job</span></a></li></ul></details><details class="ls" name="ls"><summary>Writing</summary><ul><li class="lg">Courses</li><li><a href="../../writing-course/"><b>Writing course</b><span>49 lessons on plain language, content, technical writing, copywriting, editing, AI and ghostwriting</span></a></li><li><a href="../../writing-toolkit/"><b>Writing Toolkit</b><span>Five short lessons on AI assistants for writing work, plus 228 open-source projects</span></a></li><li><a href="../../writing-courses/"><b>Course Atlas</b><span>182 free writing courses, style guides and official training</span></a></li><li class="lg">Reference</li><li><a href="../../writing-course/glossary/"><b>Glossary</b><span>306 writing terms in plain English, each with a source</span></a></li><li><a href="../../writing-course/templates/"><b>Writing templates</b><span>29 templates to copy: briefs, outlines, READMEs, copy briefs, pitches and ghostwriting contracts</span></a></li><li class="lg">Tools</li><li><a href="../../writing-tools/"><b>Free writing tools</b><span>197 free writing tools and free tiers, sorted by job</span></a></li></ul></details><details class="ls" name="ls"><summary>Product management</summary><ul><li class="lg">Courses</li><li><a href="../../pm-course/"><b>Product management course</b><span>41 lessons from discovery and strategy to metrics, AI products and PM interviews</span></a></li><li><a href="../../pm-toolkit/"><b>PM Toolkit</b><span>Five short lessons on AI assistants for PM work, plus 242 open-source projects</span></a></li><li><a href="../../pm-courses/"><b>Course Atlas</b><span>175 free PM courses, guides and lecture series</span></a></li><li class="lg">Reference</li><li><a href="../../pm-course/glossary/"><b>Glossary</b><span>298 PM terms in plain English, each with a source</span></a></li><li><a href="../../pm-course/templates/"><b>PM templates</b><span>35 templates to copy: PRDs, interview guides, roadmaps, OKRs and launch plans</span></a></li><li class="lg">Tools</li><li><a href="../../pm-tools/"><b>Free PM tools</b><span>127 free PM tools and free plans, sorted by job</span></a></li></ul></details><details class="ls" name="ls"><summary>Video editing</summary><ul><li class="lg">Courses</li><li><a href="../../video-course/"><b>Video editing course</b><span>44 lessons on cutting, sound, colour, captions, delivery specs, short-form, AI and getting paid</span></a></li><li><a href="../../video-toolkit/"><b>Video Toolkit</b><span>Five short lessons on AI assistants for editing work, plus 257 open-source projects</span></a></li><li><a href="../../video-courses/"><b>Course Atlas</b><span>123 free editing courses, official training and guides</span></a></li><li class="lg">Reference</li><li><a href="../../video-course/glossary/"><b>Glossary</b><span>259 editing terms in plain English, each with a source</span></a></li><li><a href="../../video-course/templates/"><b>Video templates</b><span>23 templates to copy: briefs, shot lists, export presets, QC sheets and quotes</span></a></li><li class="lg">Tools</li><li><a href="../../video-tools/"><b>Free video tools</b><span>157 free video tools and free tiers, sorted by job</span></a></li></ul></details></div><p class="dd-f"><a href="../../learn/">All courses and references</a></p></div></details>
+<a class="opt3" href="../../tools/">Tools</a><a class="opt2" href="../../about/">About</a></nav><a class="cta" href="../../#subscribe">Subscribe</a>
+</div></header>
+<main id="main">
+<nav class="lnav" aria-label="Learn"><div class="wrap"><a href="../../learn/">Overview</a><a href="../../video-course/" aria-current="page">Video editing course</a><a href="../../video-toolkit/">Video Toolkit</a><a href="../../video-courses/">Video Course Atlas</a><a href="../../video-course/templates/">Video Templates</a><a href="../../video-course/glossary/">Video Glossary</a><a href="../../video-tools/">Video Tools</a></div></nav>
+<div class="c-read" aria-hidden="true"><i id="c-readbar"></i></div>
+<article class="c-lesson" data-id="v6.5"><div class="wrap c-col">
+<p class="crumb"><a href="../">Video editing</a><i>/</i><a href="../#part-6">Part 6: Formats and delivery</a></p>
+<header class="c-lh"><svg class="c-art c-art-s" viewBox="0 0 110 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="20" width="74" height="64" rx="4"/><path pathLength="100" d="M40 52l12 12 20-26"/></svg><div>
+<p class="c-kick">Lesson 30 of 44 · 14 min</p>
+<h1>Delivering to clients: masters, deliverables and QC</h1>
+<p class="c-goal">Build a deliverables list, export a master and its versions, and run a quality control pass before anything leaves your hands.</p></div></header>
+<div class="c-text"><p>A finished edit is not a finished job. The client needs a set of <strong>deliverables</strong>, and you need a <strong>master</strong> you can return to in a year.</p><ul><li><strong>Master:</strong> the highest-quality export of the finished programme, usually in an intermediate codec such as Apple ProRes 422 HQ or Avid DNxHR HQX, at full resolution and frame rate. Every other version is made from this, never from each other.</li><li><strong>Versions:</strong> web H.264, vertical cut-downs, a version without captions, a textless version (no titles) for foreign-language use, shorter edits.</li><li><strong>Sidecar files:</strong> caption files (SRT or VTT), audio stems if agreed (see lesson 3.5), thumbnails or stills.</li><li><strong>Paperwork:</strong> a delivery note listing every file, its specs and its duration, plus the music and stock licences used.</li></ul></div><div class="c-w" data-w="table" data-b="1" id="v6-5-b1"><p class="c-intro">A typical deliverables list for a small corporate job (sample).</p></div><div class="c-text"><p><strong>Choosing the master codec.</strong> Apple&#x27;s white paper gives ProRes 422 HQ at about 220 Mbps for 1920 x 1080 at 29.97 fps and calls it visually lossless through many generations. ProRes 4444 and 4444 XQ are the only ProRes types with an alpha channel, so use them for graphics that need transparency. Avid&#x27;s figures put DNxHR HQ and HQX at 1080p 29.97 at about 26 MB/s. Both are standard professional choices; pick the one the client&#x27;s editors and systems use.</p><p><strong>QC (quality control)</strong> is a full, uninterrupted watch-through of every deliverable, with notes against time code. Problems a client spots after delivery cost you twice: once in reputation and once in redelivery time.</p></div><div class="c-w" data-w="stepper" data-b="3" id="v6-5-b3"><p class="c-intro">A QC pass you can run with free tools.</p></div><div class="c-w" data-w="spot" data-b="4" id="v6-5-b4"><p class="c-intro">Lines from a QC report. Click the ones that show a bad practice.</p></div><aside class="c-note"><p><strong>Worked example: a QC pass that saved a redelivery</strong></p><p>Sample figures. An editor delivers a 6-minute product film to a client: ProRes 422 HQ master, H.264 web version, 1080 x 1920 cut-down and an SRT.</p><p>ffprobe shows the web version at 29.97 fps while the master and timeline are 25 fps. The export preset had been left on a previous job&#x27;s setting. That one line would have meant stutter on every pan.</p><p>The watch-through finds two more issues: a flash frame at 00:03:12:04 where a clip end was left one frame long, and a caption reading &#x27;Model X200&#x27; where the narrator says &#x27;X300&#x27;. All three are fixed, the web version is re-exported from the timeline at 25 fps, and the fixed sections are re-checked. The QC took 25 minutes. A redelivery after the client found them would have cost half a day and some trust.</p></aside><aside class="c-note"><p><strong>Common mistakes</strong></p><ul><li>Delivering without a written deliverables list agreed in advance.</li><li>Making versions from other versions instead of from the master.</li><li>Doing QC on the timeline instead of the exported files.</li><li>Skipping the spec check and finding the wrong frame rate after delivery.</li><li>Forgetting the textless version and the caption files.</li><li>Not archiving the master and project before clearing the drive.</li></ul></aside><div class="c-w" data-w="checklist" data-b="7" id="v6-5-b7"><p class="c-intro">Before you send anything to a client.</p></div><figure class="c-prompt"><figcaption>Draft a delivery note<button type="button" class="c-copy">Copy</button></figcaption><pre>Act as a senior post-production coordinator. Draft a short, plain delivery note to a client for project <mark>[name]</mark>. Files delivered: <mark>[paste file list with the specs from ffprobe or MediaInfo]</mark>. Music and stock licences: <mark>[list]</mark>. Known limits or notes: <mark>[notes]</mark>. List each file with its codec, resolution, frame rate, duration and purpose. Use only the specs I paste; if a spec is missing, mark it &#x27;to confirm&#x27; rather than guessing. Keep it under 200 words.</pre></figure>
+<section class="c-quiz" id="quiz" aria-labelledby="qh"><h2 id="qh">Check yourself</h2><p class="c-intro">Three quick questions. Answer all three to mark this lesson done.</p><div id="c-quiz"></div></section>
+<details class="c-src"><summary>Sources for this lesson</summary><ul><li><a href="https://www.apple.com/final-cut-pro/docs/Apple_ProRes.pdf" target="_blank" rel="noopener">Apple ProRes White Paper (Apple)</a></li><li><a href="https://kb.avid.com/pkb/articles/en_US/White_Paper/DNxHR-Codec-Bandwidth-Specifications" target="_blank" rel="noopener">DNxHR Codec Bandwidth Specifications (Avid Knowledge Base)</a></li><li><a href="https://tech.ebu.ch/publications/r095" target="_blank" rel="noopener">Safe areas for 16:9 television production, EBU R 095 (EBU Technology and Innovation)</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html" target="_blank" rel="noopener">Understanding SC 2.3.1 Three Flashes or Below Threshold (W3C WAI)</a></li></ul></details>
+<p class="c-gl">Terms in this lesson: <a href="../glossary/#term-alpha-channel">Alpha channel</a>, <a href="../glossary/#term-master">Master</a>, <a href="../glossary/#term-textless-version">Textless version</a>. More in the <a href="../glossary/">video editing glossary</a>.</p>
+<p class="c-gl">Template to copy: <a href="../templates/#tpl-deliverables-qc">Deliverables list and QC sign-off</a>, on the <a href="../templates/">templates page</a>.</p>
+<nav class="c-pn" aria-label="Lessons"><a class="c-prev" href="../shorts-reels-and-tiktok-specs-and-safe-zones/"><small>Previous</small>Shorts, Reels and TikTok: specs and safe zones</a><a class="c-nextl" href="../hooks-the-first-three-seconds/"><small>Next</small>Hooks: the first three seconds</a></nav>
+</div></article>
+<script type="application/json" id="c-data">{"lessons": [{"id": "v1.1", "n": 1, "part": 1, "title": "What an editor actually does: story and structure", "slug": "what-an-editor-actually-does-story-and-structure", "minutes": 12, "goal": "Explain the editor's job in plain terms and turn a pile of footage into a paper edit with a clear beginning, middle and end."}, {"id": "v1.2", "n": 2, "part": 1, "title": "Shot types, angles and coverage", "slug": "shot-types-angles-and-coverage", "minutes": 13, "goal": "Name the common shot sizes and angles, say what each one does to the viewer, and write a shot list that gives you enough coverage to edit."}, {"id": "v1.3", "n": 3, "part": 1, "title": "Cuts, transitions and continuity", "slug": "cuts-transitions-and-continuity", "minutes": 15, "goal": "Keep viewers oriented with the 180-degree rule and eyeline matches, and choose between a straight cut, match cut, cutaway and jump cut on purpose."}, {"id": "v1.4", "n": 4, "part": 1, "title": "Pacing and rhythm", "slug": "pacing-and-rhythm", "minutes": 12, "goal": "Control how fast a video feels by changing shot length, pauses and where you cut, and match the pace to the purpose of the piece."}, {"id": "v1.5", "n": 5, "part": 1, "title": "Organising footage: ingest, folders, naming and backup", "slug": "organising-footage-ingest-folders-naming-and-backup", "minutes": 14, "goal": "Copy camera cards safely with verification, name and file everything so you can find it in a year, and keep a 3-2-1 backup."}, {"id": "v2.1", "n": 6, "part": 2, "title": "Choosing your editing software", "slug": "choosing-your-editing-software", "minutes": 14, "goal": "Pick an editor that fits your computer, your footage and your budget, and know what the free version will not do."}, {"id": "v2.2", "n": 7, "part": 2, "title": "The timeline: tracks, three-point edits and trimming", "slug": "the-timeline-tracks-three-point-edits-and-trimming", "minutes": 15, "goal": "Place clips with three-point edits and fix their timing with ripple, roll, slip and slide trims without breaking sync."}, {"id": "v2.3", "n": 8, "part": 2, "title": "Your first edit in DaVinci Resolve (free)", "slug": "your-first-edit-in-davinci-resolve-free", "minutes": 16, "goal": "Set up a Resolve project correctly, cut a one-minute edit on the Edit page and render it from the Deliver page."}, {"id": "v2.4", "n": 9, "part": 2, "title": "Editing in CapCut on desktop and phone", "slug": "editing-in-capcut-on-desktop-and-phone", "minutes": 12, "goal": "Cut a short vertical video on your phone, finish it on the desktop app, and know which tools need a paid plan."}, {"id": "v2.5", "n": 10, "part": 2, "title": "Premiere Pro and Final Cut Pro: the essentials", "slug": "premiere-pro-and-final-cut-pro-the-essentials", "minutes": 13, "goal": "Find your way round Adobe Premiere and Final Cut Pro well enough to take a client job, and carry your skills between editors."}, {"id": "v2.6", "n": 11, "part": 2, "title": "Proxies, optimised media and a smooth timeline", "slug": "proxies-optimised-media-and-a-smooth-timeline", "minutes": 14, "goal": "Make heavy footage play smoothly with proxies or optimised media, and export at full quality from the originals."}, {"id": "v2.7", "n": 12, "part": 2, "title": "Multicam editing", "slug": "multicam-editing", "minutes": 15, "goal": "Sync two or more camera angles into a multicam clip and cut between them live, then fine-tune the cuts."}, {"id": "v3.1", "n": 13, "part": 3, "title": "Why sound carries the edit: J-cuts, L-cuts and room tone", "slug": "why-sound-carries-the-edit-j-cuts-l-cuts-and-room-tone", "minutes": 12, "goal": "Use J-cuts, L-cuts and room tone so your cuts feel smooth and your dialogue never drops into dead silence."}, {"id": "v3.2", "n": 14, "part": 3, "title": "Cleaning up dialogue: noise, EQ and de-essing", "slug": "cleaning-up-dialogue-noise-eq-and-de-essing", "minutes": 14, "goal": "Clean noisy, boomy or harsh dialogue with free tools, in the right order, without making voices sound processed."}, {"id": "v3.3", "n": 15, "part": 3, "title": "Music: licensing, cutting to the beat and ducking", "slug": "music-licensing-cutting-to-the-beat-and-ducking", "minutes": 15, "goal": "Choose music you are allowed to use, cut it so the edits are invisible, and duck it under dialogue automatically."}, {"id": "v3.4", "n": 16, "part": 3, "title": "Mixing: levels, compression and track layout", "slug": "mixing-levels-compression-and-track-layout", "minutes": 15, "goal": "Lay out a clean track structure, balance dialogue, music and effects, and use compression and a limiter without squashing the mix."}, {"id": "v3.5", "n": 17, "part": 3, "title": "Loudness standards: LUFS, true peak and delivery targets", "slug": "loudness-standards-lufs-true-peak-and-delivery-targets", "minutes": 16, "goal": "Measure integrated loudness and true peak, and deliver a mix to the right target for broadcast, streaming or online video."}, {"id": "v4.1", "n": 18, "part": 4, "title": "Colour correction versus grading", "slug": "colour-correction-versus-grading", "minutes": 12, "goal": "Tell correction from grading, and correct a shot to a neutral starting point before you add any look."}, {"id": "v4.2", "n": 19, "part": 4, "title": "Reading scopes: waveform, parade and vectorscope", "slug": "reading-scopes-waveform-parade-and-vectorscope", "minutes": 15, "goal": "Read a waveform, RGB parade and vectorscope to judge exposure, colour balance and skin tone without trusting your screen."}, {"id": "v4.3", "n": 20, "part": 4, "title": "Log footage, colour spaces and LUTs", "slug": "log-footage-colour-spaces-and-luts", "minutes": 16, "goal": "Understand log footage and colour spaces, and convert log to Rec. 709 correctly with a colour space transform or the right LUT."}, {"id": "v4.4", "n": 21, "part": 4, "title": "Matching shots, skin tones and building a look", "slug": "matching-shots-skin-tones-and-building-a-look", "minutes": 15, "goal": "Match shots across a scene, keep skin tones natural, and build and save a consistent look you can reuse."}, {"id": "v5.1", "n": 22, "part": 5, "title": "Titles and lower thirds that read well", "slug": "titles-and-lower-thirds-that-read-well", "minutes": 13, "goal": "Design a title and a lower third that stay inside the safe area, pass a contrast check and stay up long enough to read."}, {"id": "v5.2", "n": 23, "part": 5, "title": "Motion graphics basics: keyframes and easing", "slug": "motion-graphics-basics-keyframes-and-easing", "minutes": 12, "goal": "Animate a title or logo with two keyframes and the right easing so it moves like a real object, not a slide in a presentation."}, {"id": "v5.3", "n": 24, "part": 5, "title": "Captions and subtitles: formats, accuracy and access", "slug": "captions-and-subtitles-formats-accuracy-and-access", "minutes": 15, "goal": "Write an accurate caption file in SRT or WebVTT that follows reading-speed and line-length guidance and covers sound as well as speech."}, {"id": "v5.4", "n": 25, "part": 5, "title": "Social captions: burned-in styles that help, not hurt", "slug": "social-captions-burned-in-styles-that-help-not-hurt", "minutes": 12, "goal": "Style burned-in captions for vertical video that stay readable, clear the platform buttons and still serve viewers who rely on them."}, {"id": "v6.1", "n": 26, "part": 6, "title": "Codecs, containers and bitrate", "slug": "codecs-containers-and-bitrate", "minutes": 14, "goal": "Tell a codec from a container, pick the right codec for editing, mastering or upload, and work out a file size from a bitrate."}, {"id": "v6.2", "n": 27, "part": 6, "title": "Resolution, frame rate and aspect ratio", "slug": "resolution-frame-rate-and-aspect-ratio", "minutes": 12, "goal": "Set up a timeline with the right resolution, frame rate and aspect ratio for the job, and convert between them without damaging the picture."}, {"id": "v6.3", "n": 28, "part": 6, "title": "Exporting for YouTube: specs and settings", "slug": "exporting-for-youtube-specs-and-settings", "minutes": 15, "goal": "Export a YouTube upload that follows YouTube's own recommended settings and check it before it goes live."}, {"id": "v6.4", "n": 29, "part": 6, "title": "Shorts, Reels and TikTok: specs and safe zones", "slug": "shorts-reels-and-tiktok-specs-and-safe-zones", "minutes": 14, "goal": "Export one vertical edit that meets the published specs for YouTube Shorts, Instagram Reels and TikTok, with text kept clear of each app's interface."}, {"id": "v6.5", "n": 30, "part": 6, "title": "Delivering to clients: masters, deliverables and QC", "slug": "delivering-to-clients-masters-deliverables-and-qc", "minutes": 14, "goal": "Build a deliverables list, export a master and its versions, and run a quality control pass before anything leaves your hands."}, {"id": "v7.1", "n": 31, "part": 7, "title": "Hooks: the first three seconds", "slug": "hooks-the-first-three-seconds", "minutes": 13, "goal": "Cut three different openings for the same video, choose the one that best matches the title and thumbnail, and know what YouTube does and does not measure about it."}, {"id": "v7.2", "n": 32, "part": 7, "title": "Editing for retention: pace, pattern breaks and B-roll", "slug": "editing-for-retention-pace-pattern-breaks-and-b-roll", "minutes": 14, "goal": "Tighten a talking-head edit with trims, pattern breaks and B-roll so it holds attention without feeling rushed, and know which advice comes from YouTube and which from editors."}, {"id": "v7.3", "n": 33, "part": 7, "title": "Reading retention data in YouTube Analytics", "slug": "reading-retention-data-in-youtube-analytics", "minutes": 14, "goal": "Open the audience retention report in YouTube Studio, read spikes, dips and the intro figure correctly, and turn them into specific edit notes."}, {"id": "v7.4", "n": 34, "part": 7, "title": "Turning long videos into clips", "slug": "turning-long-videos-into-clips", "minutes": 14, "goal": "Find moments in a long video that stand on their own, reframe them to vertical in a free editor, and publish them within each platform's limits."}, {"id": "v8.1", "n": 35, "part": 8, "title": "Editing by transcript", "slug": "editing-by-transcript", "minutes": 14, "goal": "Transcribe an interview, build a rough cut by selecting text in a free editor, then fix the cut points by ear on the timeline."}, {"id": "v8.2", "n": 36, "part": 8, "title": "Auto-captions and AI audio clean-up", "slug": "auto-captions-and-ai-audio-clean-up", "minutes": 14, "goal": "Generate captions automatically, correct them to a publishable standard, and clean up noisy dialogue with free tools without damaging the voice."}, {"id": "v8.3", "n": 37, "part": 8, "title": "AI voice and voice cloning: uses and consent", "slug": "ai-voice-and-voice-cloning-uses-and-consent", "minutes": 13, "goal": "Decide when a synthetic or cloned voice is acceptable in an edit, get and record consent properly, and know when platforms require a label."}, {"id": "v8.4", "n": 38, "part": 8, "title": "Generative B-roll and AI video: what it is good for", "slug": "generative-b-roll-and-ai-video-what-it-is-good-for", "minutes": 13, "goal": "Decide shot by shot whether to film, license, design or generate B-roll, and know when generated footage needs a label or creates a rights problem."}, {"id": "v8.5", "n": 39, "part": 8, "title": "Rights, copyright and AI disclosure rules", "slug": "rights-copyright-and-ai-disclosure-rules", "minutes": 15, "goal": "Apply YouTube, TikTok and Meta AI labelling rules to a real edit, explain the copyright position of AI material to a client, and keep an AI use log."}, {"id": "v9.1", "n": 40, "part": 9, "title": "A professional workflow: briefs, versions and archives", "slug": "a-professional-workflow-briefs-versions-and-archives", "minutes": 13, "goal": "Start every job with a written brief, number and track every version you send, and close the job with an archive you can reopen years later."}, {"id": "v9.2", "n": 41, "part": 9, "title": "Client feedback and revisions", "slug": "client-feedback-and-revisions", "minutes": 12, "goal": "Collect feedback by timecode, turn vague notes into clear tasks, and keep revisions inside the rounds you agreed."}, {"id": "v9.3", "n": 42, "part": 9, "title": "Building a portfolio and showreel", "slug": "building-a-portfolio-and-showreel", "minutes": 12, "goal": "Choose and present work that wins the jobs you want, with permission to show it, as a short showreel and two or three case studies."}, {"id": "v9.4", "n": 43, "part": 9, "title": "Rates, quotes and contracts", "slug": "rates-quotes-and-contracts", "minutes": 15, "goal": "Work out a rate that pays your bills, write a quote that sets the scope, and know which contract terms protect you."}, {"id": "v9.5", "n": 44, "part": 9, "title": "Finding work and growing as an editor", "slug": "finding-work-and-growing-as-an-editor", "minutes": 12, "goal": "Find your first paying clients with a clear offer and a weekly outreach habit, and plan how to grow your skills and rates."}], "lesson": {"id": "v6.5", "part": 6, "title": "Delivering to clients: masters, deliverables and QC", "minutes": 14, "goal": "Build a deliverables list, export a master and its versions, and run a quality control pass before anything leaves your hands.", "blocks": [{"type": "text", "md": "A finished edit is not a finished job. The client needs a set of **deliverables**, and you need a **master** you can return to in a year.\n\n- **Master:** the highest-quality export of the finished programme, usually in an intermediate codec such as Apple ProRes 422 HQ or Avid DNxHR HQX, at full resolution and frame rate. Every other version is made from this, never from each other.\n- **Versions:** web H.264, vertical cut-downs, a version without captions, a textless version (no titles) for foreign-language use, shorter edits.\n- **Sidecar files:** caption files (SRT or VTT), audio stems if agreed (see lesson 3.5), thumbnails or stills.\n- **Paperwork:** a delivery note listing every file, its specs and its duration, plus the music and stock licences used."}, {"type": "table", "intro": "A typical deliverables list for a small corporate job (sample).", "columns": ["File", "Spec", "Why the client needs it"], "rows": [["Master", "ProRes 422 HQ or DNxHR HQX, MOV, 1920 x 1080, 25p, PCM stereo", "Archive and future re-edits"], ["Web version", "H.264 MP4, 1920 x 1080, 25p, 8 Mbps or more, AAC 384 kbps", "Website and YouTube"], ["Vertical cut-down", "H.264 MP4, 1080 x 1920, 25p", "Reels, Shorts and TikTok"], ["Textless master", "Same as master, no titles or captions", "Translations and future updates"], ["Captions", "SRT, UTF-8", "Closed captions on every platform"], ["Delivery note", "PDF or text", "What was sent, specs, licences, date"]]}, {"type": "text", "md": "**Choosing the master codec.** Apple's white paper gives ProRes 422 HQ at about 220 Mbps for 1920 x 1080 at 29.97 fps and calls it visually lossless through many generations. ProRes 4444 and 4444 XQ are the only ProRes types with an alpha channel, so use them for graphics that need transparency. Avid's figures put DNxHR HQ and HQX at 1080p 29.97 at about 26 MB/s. Both are standard professional choices; pick the one the client's editors and systems use.\n\n**QC (quality control)** is a full, uninterrupted watch-through of every deliverable, with notes against time code. Problems a client spots after delivery cost you twice: once in reputation and once in redelivery time."}, {"type": "stepper", "intro": "A QC pass you can run with free tools.", "steps": [{"title": "Check the file, not the timeline", "md": "QC the exported file, played in a separate player such as VLC. Timeline playback can hide render errors."}, {"title": "Read the specs", "md": "Run ffprobe or MediaInfo on every file. Write down codec, resolution, frame rate, duration, audio channels and sample rate, and compare with the deliverables list."}, {"title": "Picture", "md": "Watch at full screen. Note flash frames, black frames, dropped or repeated frames, banding, wrong grades, and any graphic outside the 5% graphics safe area (EBU R 95)."}, {"title": "Flashing", "md": "Check fast cuts and effects against WCAG 2.3.1: nothing should flash more than three times in any one second."}, {"title": "Sound", "md": "Listen on headphones and on small speakers. Note sync drift, clicks, gaps, music cut-offs and loudness against the target from lesson 3.5."}, {"title": "Text", "md": "Read every title and caption aloud. Check names, numbers, spelling and that captions match speech."}, {"title": "Log and fix", "md": "Write each issue with time code, fix it in the timeline, re-export and re-check the fixed section plus 10 seconds either side."}]}, {"type": "spot", "intro": "Lines from a QC report. Click the ones that show a bad practice.", "sentences": [{"text": "01:02:14:08 one white flash frame between shots 12 and 13. Fixed and re-exported.", "bad": false, "why": "Time code, issue and action. A good QC note."}, {"text": "Web version made by re-encoding the vertical cut-down.", "bad": true, "why": "Every version should come from the master or the timeline, never from another compressed version."}, {"text": "QC done by watching the timeline in the editor at half resolution.", "bad": true, "why": "QC the exported file at full resolution in a separate player."}, {"text": "ffprobe shows the master at 25 fps, matching the deliverables list.", "bad": false, "why": "Checking specs on the actual file is correct."}, {"text": "Captions not checked because they were auto-generated.", "bad": true, "why": "Auto-captions are the ones most likely to be wrong. Check every line."}]}, {"type": "note", "md": "**Worked example: a QC pass that saved a redelivery**\n\nSample figures. An editor delivers a 6-minute product film to a client: ProRes 422 HQ master, H.264 web version, 1080 x 1920 cut-down and an SRT.\n\nffprobe shows the web version at 29.97 fps while the master and timeline are 25 fps. The export preset had been left on a previous job's setting. That one line would have meant stutter on every pan.\n\nThe watch-through finds two more issues: a flash frame at 00:03:12:04 where a clip end was left one frame long, and a caption reading 'Model X200' where the narrator says 'X300'. All three are fixed, the web version is re-exported from the timeline at 25 fps, and the fixed sections are re-checked. The QC took 25 minutes. A redelivery after the client found them would have cost half a day and some trust."}, {"type": "note", "md": "**Common mistakes**\n\n- Delivering without a written deliverables list agreed in advance.\n- Making versions from other versions instead of from the master.\n- Doing QC on the timeline instead of the exported files.\n- Skipping the spec check and finding the wrong frame rate after delivery.\n- Forgetting the textless version and the caption files.\n- Not archiving the master and project before clearing the drive."}, {"type": "checklist", "intro": "Before you send anything to a client.", "items": ["Deliverables list agreed with the client in writing", "Master exported from the timeline in an intermediate codec", "Every version made from the master or the timeline", "ffprobe or MediaInfo specs match the list for every file", "Full watch-through of every file, issues logged with time code", "Captions, titles and names checked aloud", "Delivery note and licences included", "Master, project and assets archived (see lesson 1.5)"]}, {"type": "prompt", "label": "Draft a delivery note", "text": "Act as a senior post-production coordinator. Draft a short, plain delivery note to a client for project [name]. Files delivered: [paste file list with the specs from ffprobe or MediaInfo]. Music and stock licences: [list]. Known limits or notes: [notes]. List each file with its codec, resolution, frame rate, duration and purpose. Use only the specs I paste; if a spec is missing, mark it 'to confirm' rather than guessing. Keep it under 200 words."}], "quiz": [{"q": "Why should every deliverable be made from the master or the timeline?", "options": ["It is faster", "Encoding from one compressed version to another loses quality at each step", "Platforms refuse files made any other way"], "answer": 1, "why": "Each extra generation of long-GOP compression adds damage. The master keeps quality high for every version."}, {"q": "Which ProRes types support an alpha channel?", "options": ["ProRes 422 Proxy and LT", "ProRes 4444 and ProRes 4444 XQ", "All ProRes types"], "answer": 1, "why": "Apple's white paper says ProRes 4444 and 4444 XQ are the only ProRes codecs that support alpha channels."}, {"q": "Where should you watch the file for QC?", "options": ["In the editor's timeline", "The exported file, full screen, in a separate player", "As a thumbnail in the file browser"], "answer": 1, "why": "The exported file is what the client receives. Timeline playback can hide render errors."}], "sources": [{"title": "Apple ProRes White Paper (Apple)", "url": "https://www.apple.com/final-cut-pro/docs/Apple_ProRes.pdf"}, {"title": "DNxHR Codec Bandwidth Specifications (Avid Knowledge Base)", "url": "https://kb.avid.com/pkb/articles/en_US/White_Paper/DNxHR-Codec-Bandwidth-Specifications"}, {"title": "Safe areas for 16:9 television production, EBU R 095 (EBU Technology and Innovation)", "url": "https://tech.ebu.ch/publications/r095"}, {"title": "Understanding SC 2.3.1 Three Flashes or Below Threshold (W3C WAI)", "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html"}], "n": 30, "slug": "delivering-to-clients-masters-deliverables-and-qc"}, "key": "vidw"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Delivering to clients: masters, deliverables and QC", "description": "Build a deliverables list, export a master and its versions, and run a quality control pass before anything leaves your hands.", "url": "https://rolegig.com/video-course/delivering-to-clients-masters-deliverables-and-qc/", "isPartOf": {"@id": "https://rolegig.com/video-course/#course"}, "learningResourceType": "Lesson", "isAccessibleForFree": true, "timeRequired": "PT14M", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learn", "item": "https://rolegig.com/learn/"}, {"@type": "ListItem", "position": 2, "name": "Video editing", "item": "https://rolegig.com/video-course/"}, {"@type": "ListItem", "position": 3, "name": "Delivering to clients: masters, deliverables and QC", "item": "https://rolegig.com/video-course/delivering-to-clients-masters-deliverables-and-qc/"}]}]}</script>
+<script src="../course.js" defer></script>
+
+</main>
+<footer class="foot"><div class="wrap f-cols">
+<div class="f-brand"><a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a><p>Jobs for your role, checked and sent every Friday. Put together by <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">Udaay Alney</a>.</p>
+<p><a class="f-cta" href="../../#subscribe">Get the Friday email</a></p></div>
+<div><p class="f-h">Jobs</p><ul><li><a href="../../technical-writing/">Technical writing</a></li><li><a href="../../product/">Product</a></li><li><a href="../../qa-testing/">QA &amp; Testing</a></li><li><a href="../../ai-ml/">AI &amp; ML</a></li><li><a href="../../developer/">Developer</a></li><li><a href="../../#archive">Earlier issues</a></li></ul></div>
+<div><p class="f-h">Learn AI</p><ul><li><a href="../../ai-course/">Everyday AI</a></li><li><a href="../../ai-tools/">AI Toolkit</a></li><li><a href="../../ai-courses/">Course Atlas</a></li><li><a href="../../ai-course/glossary/">Glossary</a></li><li><a href="../../ai-course/frameworks/">Prompt frameworks</a></li><li><a href="../../ai-tool-directory/">AI tools directory</a></li></ul></div><div><p class="f-h">Learn SEO</p><ul><li><a href="../../seo-course/">SEO course</a></li><li><a href="../../seo-toolkit/">SEO Toolkit</a></li><li><a href="../../seo-courses/">Course Atlas</a></li><li><a href="../../seo-course/glossary/">Glossary</a></li><li><a href="../../seo-course/templates/">SEO templates</a></li><li><a href="../../seo-tools/">Free SEO tools</a></li></ul></div><div><p class="f-h">Learn UI/UX and Design</p><ul><li><a href="../../design-course/">Design course</a></li><li><a href="../../design-toolkit/">Design Toolkit</a></li><li><a href="../../design-courses/">Course Atlas</a></li><li><a href="../../design-course/glossary/">Glossary</a></li><li><a href="../../design-course/templates/">Design templates</a></li><li><a href="../../design-tools/">Free design tools</a></li></ul></div><div><p class="f-h">Learn Paid ads</p><ul><li><a href="../../ads-course/">Paid ads course</a></li><li><a href="../../ads-toolkit/">Ads Toolkit</a></li><li><a href="../../ads-courses/">Course Atlas</a></li><li><a href="../../ads-course/glossary/">Glossary</a></li><li><a href="../../ads-course/templates/">Ads templates</a></li><li><a href="../../ads-tools/">Free ad tools</a></li></ul></div><div><p class="f-h">Learn Writing</p><ul><li><a href="../../writing-course/">Writing course</a></li><li><a href="../../writing-toolkit/">Writing Toolkit</a></li><li><a href="../../writing-courses/">Course Atlas</a></li><li><a href="../../writing-course/glossary/">Glossary</a></li><li><a href="../../writing-course/templates/">Writing templates</a></li><li><a href="../../writing-tools/">Free writing tools</a></li></ul></div><div><p class="f-h">Learn Product management</p><ul><li><a href="../../pm-course/">Product management course</a></li><li><a href="../../pm-toolkit/">PM Toolkit</a></li><li><a href="../../pm-courses/">Course Atlas</a></li><li><a href="../../pm-course/glossary/">Glossary</a></li><li><a href="../../pm-course/templates/">PM templates</a></li><li><a href="../../pm-tools/">Free PM tools</a></li></ul></div><div><p class="f-h">Learn Video editing</p><ul><li><a href="../../video-course/">Video editing course</a></li><li><a href="../../video-toolkit/">Video Toolkit</a></li><li><a href="../../video-courses/">Course Atlas</a></li><li><a href="../../video-course/glossary/">Glossary</a></li><li><a href="../../video-course/templates/">Video templates</a></li><li><a href="../../video-tools/">Free video tools</a></li></ul></div>
+<div><p class="f-h">RoleGig</p><ul><li><a href="../../about/">About</a></li><li><a href="../../learn/">All free courses</a></li><li><a href="../../tools/">Free tools</a></li><li><a href="../../privacy/">Privacy</a></li>
+<li><a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+</div><div class="wrap f-base"><p>Hiring? Send the role on <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">LinkedIn</a> or to <a href="mailto:hello@rolegig.com">hello@rolegig.com</a> and I'll add it.</p>
+<p>Your email address is kept with Sender, the service that sends the list, and is used for nothing else.</p></div></footer>
+<script>document.addEventListener("click",function(v){document.querySelectorAll(".top details[open]").forEach(function(d){if(!d.contains(v.target))d.open=false})});
+document.addEventListener("keydown",function(v){if(v.key==="Escape")document.querySelectorAll(".top details[open]").forEach(function(d){d.open=false;d.querySelector("summary").focus()})});</script>
+<script>(()=>{const w=document.querySelector(".hw-wall");if(!w||matchMedia("(prefers-reduced-motion:reduce),(hover:none)").matches)return;addEventListener("pointermove",e=>{w.style.setProperty("--px",(e.clientX/innerWidth-.5)*-28+"px");w.style.setProperty("--py",(e.clientY/innerHeight-.5)*-18+"px")},{passive:true})})();</script><script>document.querySelectorAll(".ls").forEach(d=>{const s=d.firstElementChild,w=()=>matchMedia("(min-width:641px)").matches;if(!w())d.open=false;s.addEventListener("mouseenter",()=>{if(w()&&matchMedia("(hover:hover)").matches)d.open=true});s.addEventListener("click",v=>{if(w()&&d.open)v.preventDefault()});d.addEventListener("toggle",()=>{if(d.open)document.querySelectorAll(".ls").forEach(o=>{if(o!==d)o.open=false})})})</script>
+</body>
+</html>
