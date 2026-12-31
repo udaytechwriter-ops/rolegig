@@ -20,6 +20,10 @@ RoleGig is put together by Udaay Alney and comes out every Friday. Each list is 
 - [AI and machine learning jobs, week of 2 November 2026](https://rolegig.com/ai-ml/issue-4/): 55 jobs and 5 hiring posts from LinkedIn.
 - [Software developer jobs, week of 2 November 2026](https://rolegig.com/developer/issue-4/): 57 jobs, 5 hiring posts from LinkedIn and 1 freelance and contract leads.
 
+## Remote work
+
+- [Work from home job sites by country](https://rolegig.com/work-from-home/): job boards, freelance networks and companies with remote jobs, with the day each was checked and what it costs job seekers where that was confirmed.
+
 ## Free AI courses
 
 - [Learn](https://rolegig.com/learn/): every free course on the site, AI, SEO and design, in the order to take them.
