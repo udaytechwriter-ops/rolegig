@@ -139,13 +139,13 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More ai tools</h2>
 <ul class="trel"><li><a href="../token-counter/">AI token counter</a></li><li><a href="../prompt-builder/">AI prompt builder</a></li><li><a href="../ai-cost-calculator/">AI API cost calculator</a></li><li><a href="../text-chunker/">Text chunker for AI</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../tools.js?v=9a593ef63e9d"></script>
+<script src="../tools.js?v=9a593ef64c90"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{// order matters: emoji go before zero-width joiners are stripped
 const R=[["em","Emoji removed",[[/(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}️)(?:[\u{1F3FB}-\u{1F3FF}️]|‍(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}️?))*/gu,""]]],
  ["sp","Odd spaces replaced",[[/[   ]/g," "],[/[​‌‍⁠﻿]/g,""]]],
  ["q","Curly quotes straightened",[[/[‘’‚‛]/g,"'"],[/[“”„‟]/g,'"']]],
- ["md","Markdown marks removed",[[/^[ \t]*#{1,6}[ \t]+/gm,""],[/(\*\*|__)(?=\S)([\s\S]*?\S)\1/g,"$2"],[/(^|[^\w*])([*_])(?=\S)([^*_\n]*?\S)\2(?![\w*])/g,"$1$3"]]],
- ["tr","Lines with spaces at the end",[[/[ \t]+$/gm,""]]],
+ ["md","Markdown marks removed",[[/^[ \t]*#{1,6}[ \t]+/gm,""],[/(\*\*|__)(?=\S)([\s\S]{0,2000}?\S)\1/g,"$2"],[/(^|[^\w*])([*_])(?=\S)([^*_\n]*?\S)\2(?![\w*])/g,"$1$3"]]],
+ ["tr","Lines with spaces at the end",[[/(?<![ \t])[ \t]+$/gm,""]]],
  ["bl","Runs of blank lines collapsed",[[/\n(?:[ \t]*\n){2,}/g,"\n\n"]]]];
 function run(){const src=T.$("#t").value;let t=src.replace(/\r\n?/g,"\n");const li=[];
  for(const [id,label,rules] of R){if(!T.$("#"+id).checked)continue;let n=0;

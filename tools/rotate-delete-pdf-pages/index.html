@@ -134,16 +134,55 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More pdf tools</h2>
 <ul class="trel"><li><a href="../merge-pdf/">Merge PDF files</a></li><li><a href="../split-pdf/">Split PDF and extract pages</a></li><li><a href="../images-to-pdf/">Images to PDF</a></li><li><a href="../sign-pdf/">Sign a PDF</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../lib/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI"></script><script src="../tools.js?v=9a593ef63e9d"></script>
-<script>document.addEventListener("DOMContentLoaded",()=>{let bytes,name,pg=[],url;
+<script src="../lib/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI"></script><script src="../tools.js?v=9a593ef64c90"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{// a new PDF with only these pages. Copying or removing pages alone leaves the other pages' text and images in the file
+// (through links, form fields and shared resources), so every trace of them is cut out before it is saved
+async function keepPages(src,idx){const L=PDFLib,N=L.PDFName.of;
+ for(const u of [true,false])try{src.getForm().flatten({updateFieldAppearances:u});break}catch(e){}  // true first: it draws filled fields that have no stored picture
+ const o=await L.PDFDocument.create();(await o.copyPages(src,idx)).forEach(p=>o.addPage(p));
+ const cx=o.context,mine=new Set(o.getPages().map(p=>p.ref)),get=x=>x instanceof L.PDFRef?cx.lookup(x):x;
+ const type=d=>d instanceof L.PDFDict?String(get(d.get(N("Type")))):"";
+ const stray=v=>{if(!(v instanceof L.PDFRef)||mine.has(v)||v===o.catalog.get(N("Pages")))return false;const d=cx.lookup(v);return !d||d instanceof L.PDFPageLeaf||d instanceof L.PDFPageTree||/^\/Pages?$/.test(type(d))};
+ const leads=v=>{const s=[v],seen=new Set();while(s.length){const x=s.pop();if(stray(x))return true;const y=get(x);if(!y||seen.has(y))continue;seen.add(y);
+  if(y instanceof L.PDFArray)s.push(...y.asArray());else if(y instanceof L.PDFDict&&!mine.has(x))s.push(...y.values())}return false};
+ // text of a content stream, or null when it cannot be read (then its resources are left as they are)
+ const body=c=>{c=get(c);if(c instanceof L.PDFArray){const a=c.asArray().map(body);return a.includes(null)?null:a.join("\n")}
+  if(!c)return "";try{return new TextDecoder("latin1").decode(c instanceof L.PDFRawStream?L.decodePDFRawStream(c).decode():c.getUnencodedContents())}catch(e){return null}};
+ const KINDS=["XObject","Pattern","Shading","ExtGState","Properties"].map(N),done=new Map();
+ const names=t=>new Set((t.match(/\/[^\s\/<>\[\](){}%]+/g)||[]).map(n=>N(n.slice(1))));
+ // the resources that the content draws, and no others
+ function trim(res,text,depth){res=get(res);if(!(res instanceof L.PDFDict)||text===null||depth>20)return res;
+  const used=names(text),r=res.clone(cx),forms=[];
+  for(const [k,v] of (get(res.get(N("XObject")))||new Map()).entries()){const f=get(v);if(used.has(k)&&f&&f.dict&&String(get(f.dict.get(N("Subtype"))))==="/Form")forms.push(f)}
+  for(const f of forms){const t=body(f);if(f.dict.has(N("Resources"))){if(!done.has(f)){done.set(f,1);f.dict.set(N("Resources"),trim(f.dict.get(N("Resources")),t,depth+1))}}
+   else if(t===null)return res;else names(t).forEach(n=>used.add(n))}
+  for(const kind of KINDS){const d=get(res.get(kind));if(!(d instanceof L.PDFDict))continue;const c=d.clone(cx);for(const k of c.keys())if(!used.has(k))c.delete(k);r.set(kind,c)}
+  return r}
+ for(const p of o.getPages()){const d=p.node;["B","PieceInfo","StructParents","Metadata","Thumb"].forEach(k=>d.delete(N(k)));
+  const an=get(d.get(N("Annots")));if(an instanceof L.PDFArray){const live=an.asArray().filter(x=>get(x) instanceof L.PDFDict);d.set(N("Annots"),cx.obj(live));for(const x of live){const a=get(x);
+   if(String(get(a.get(N("Subtype"))))==="/Widget")["Parent","V","DV"].forEach(k=>a.delete(N(k)));
+   a.delete(N("StructParent"));a.set(N("P"),p.ref);["A","AA","PA","Dest"].forEach(k=>{if(leads(a.get(N(k))))a.delete(N(k))})}}
+  if(d.has(N("AA"))&&leads(d.get(N("AA"))))d.delete(N("AA"));
+  const r=d.get(N("Resources"));if(r)d.set(N("Resources"),trim(r,body(d.get(N("Contents"))),0))}
+ // cut any reference left to another page, then drop everything that nothing uses
+ await o.flush();const seen=new Set(),s=Object.values(cx.trailerInfo).filter(Boolean);
+ while(s.length){const v=s.pop();if(v instanceof L.PDFRef){if(!seen.has(v)){seen.add(v);s.push(cx.lookup(v))}continue}
+  const d=v instanceof L.PDFDict?v:v&&v.dict;
+  if(d)for(const [k,x] of d.entries())stray(x)?d.delete(k):s.push(x);
+  else if(v instanceof L.PDFArray)v.asArray().forEach((x,i)=>stray(x)?v.set(i,L.PDFNull):s.push(x))}
+ for(const [ref] of cx.enumerateIndirectObjects())if(!seen.has(ref))cx.delete(ref);
+ return o}
+let bytes,name,pg=[],url;
 const mm=p=>Math.round(p*25.4/72);
 function draw(){T.$("#list").innerHTML=pg.map((p,i)=>{const r=(p.rot+p.add+360)%360,sw=r%180!==0;
  return `<li><span>Page ${i+1} <small>${p.del?"will be deleted":`${mm(sw?p.h:p.w)} × ${mm(sw?p.w:p.h)} mm, ${r}°${p.add?` (was ${p.rot}°)`:""}`}</small></span>
 <span><button class="btn2" data-a="${i},-90" aria-label="Rotate page ${i+1} left" ${p.del?"disabled":""}>↺ Left</button><button class="btn2" data-a="${i},90" aria-label="Rotate page ${i+1} right" ${p.del?"disabled":""}>↻ Right</button><button class="btn2" data-a="${i},0" aria-pressed="${p.del}" aria-label="${p.del?"Keep":"Delete"} page ${i+1}">${p.del?"Keep":"Delete"}</button></span></li>`}).join("");
  T.$("#go").disabled=!pg.length}
 T.$("#f").onchange=async e=>{const f=e.target.files[0];if(!f)return;pg=[];draw();T.$("#out").hidden=true;
+ if(T.over([f])){T.$("#info").textContent=T.over([f]);return}
  try{const b=await f.arrayBuffer(),d=await PDFLib.PDFDocument.load(b,{ignoreEncryption:true});
   if(d.isEncrypted){T.$("#info").textContent=f.name+" is password-protected. Remove the password first, then try again.";return}
+  if(d.getPageCount()>2000){T.$("#info").textContent=`${f.name} has ${T.num(d.getPageCount())} pages. This tool lists up to 2,000.`;return}
   bytes=b;name=f.name.replace(/[.]pdf$/i,"");
   pg=d.getPages().map(p=>{const s=p.getSize();return {w:s.width,h:s.height,rot:((p.getRotation().angle%360)+360)%360,add:0,del:false}});
   T.$("#info").textContent=`${f.name}: ${pg.length} page${pg.length>1?"s":""}.`;draw()}
@@ -151,11 +190,11 @@ T.$("#f").onchange=async e=>{const f=e.target.files[0];if(!f)return;pg=[];draw()
 T.$("#list").onclick=e=>{const a=e.target.dataset.a;if(!a)return;const [i,d]=a.split(",").map(Number);
  if(d)pg[i].add=(pg[i].add+d+360)%360;else pg[i].del=!pg[i].del;draw()};
 T.$("#go").onclick=async()=>{if(!pg.some(p=>!p.del)){T.say("#out","Keep at least one page.");return}const go=T.$("#go");go.disabled=true;
- try{const d=await PDFLib.PDFDocument.load(bytes,{ignoreEncryption:true});
+ try{let d=await PDFLib.PDFDocument.load(bytes,{ignoreEncryption:true});
   pg.forEach((p,i)=>{if(p.add)d.getPage(i).setRotation(PDFLib.degrees((p.rot+p.add)%360))});
-  for(let i=pg.length-1;i>=0;i--)if(pg[i].del)d.removePage(i);
+  const keep=pg.flatMap((p,i)=>p.del?[]:[i]),cut=keep.length<pg.length;if(cut)d=await keepPages(d,keep);
   const b=new Blob([await d.save()],{type:"application/pdf"}),fn=name+"-edited.pdf";if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);
-  T.say("#out",`<p class="tbig">${d.getPageCount()} page${d.getPageCount()>1?"s":""} <small>${T.size(b.size)}</small></p><p class="tact"><a class="btn" href="${url}" download="${T.esc(fn)}">Download ${T.esc(fn)}</a></p>`,true)}
+  T.say("#out",`<p class="tbig">${d.getPageCount()} page${d.getPageCount()>1?"s":""} <small>${T.size(b.size)}</small></p><p class="tact"><a class="btn" href="${url}" download="${T.esc(fn)}">Download ${T.esc(fn)}</a></p>${cut?'<p class="tnote">Bookmarks and attachments are left out, and form fields become plain text.</p>':""}`,true)}
  catch(err){T.say("#out","The PDF could not be saved. It may be damaged.")}
  go.disabled=false};});</script>
 </main>

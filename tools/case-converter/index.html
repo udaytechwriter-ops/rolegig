@@ -133,13 +133,14 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More text tools</h2>
 <ul class="trel"><li><a href="../word-counter/">Word counter</a></li><li><a href="../remove-duplicate-lines/">Remove duplicate lines</a></li><li><a href="../sort-lines/">Sort lines</a></li><li><a href="../text-compare/">Text compare</a></li><li><a href="../find-and-replace/">Find and replace</a></li><li><a href="../slug-generator/">URL slug generator</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../tools.js?v=9a593ef63e9d"></script>
+<script src="../tools.js?v=9a593ef64c90"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{const SMALL=new Set("a an and as at but by en for from if in into nor of on onto or per so the to up via vs with yet".split(" "));
 // words for the code cases: split camelCase and ACRONYMWords, drop apostrophes and punctuation
 const ws=s=>s.replace(/['’]/g,"").replace(/(\p{Ll}|\p{N})(\p{Lu})/gu,"$1 $2").replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu,"$1 $2").match(/[\p{L}\p{N}]+/gu)||[];
 const cap=w=>w.charAt(0).toUpperCase()+w.slice(1),per=f=>t=>t.split("\n").map(f).join("\n");
 const C={up:t=>t.toUpperCase(),lo:t=>t.toLowerCase(),
- se:t=>t.toLowerCase().replace(/(^\s*|[.!?]\s+|\n\s*)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\bi\b/g,"I"),
+ se:t=>{let up=true,dot=false;return t.toLowerCase().replace(/./gsu,c=>{if(/\s/.test(c)){if(dot||c==="\n")up=true;return c}
+  const r=up&&/\p{L}/u.test(c)?c.toUpperCase():c;dot=/[.!?]/.test(c);up=false;return r}).replace(/\bi\b/g,"I")},
  ti:per(l=>{let k=0;return l.toLowerCase().replace(/[\p{L}\p{N}][\p{L}\p{N}'’]*/gu,w=>k++&&SMALL.has(w)?w:cap(w))}),
  ca:per(l=>ws(l).map((w,i)=>i?cap(w.toLowerCase()):w.toLowerCase()).join("")),
  sn:per(l=>ws(l).join("_").toLowerCase()),ke:per(l=>ws(l).join("-").toLowerCase()),co:per(l=>ws(l).join("_").toUpperCase())};

@@ -134,16 +134,18 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More ai tools</h2>
 <ul class="trel"><li><a href="../token-counter/">AI token counter</a></li><li><a href="../prompt-builder/">AI prompt builder</a></li><li><a href="../ai-cost-calculator/">AI API cost calculator</a></li><li><a href="../prompt-cleaner/">AI text cleaner</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../tools.js?v=9a593ef63e9d"></script>
+<script src="../tools.js?v=9a593ef64c90"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{let urls=[];
 const est=n=>Math.ceil(n/4);
 // cut a piece longer than max, at a space where there is one in the second half
 const hard=(s,max)=>{const o=[];while(s.length>max){let k=s.lastIndexOf(" ",max);k=k<max/2?max:k+1;o.push(s.slice(0,k));s=s.slice(k)}if(s)o.push(s);return o};
+// sentences, each with the space after it
+const sents=p=>{const o=[];let c="";for(const w of p.split(/(?<=\s)(?=\S)/)){c+=w;if(/[.!?]["'”’)\]]*$/.test(w.trimEnd())){o.push(c);c=""}}if(c)o.push(c);return o};
 function run(){const t=T.$("#t").value,k=T.$("#un").value==="t"?4:1,max=Math.floor(+T.$("#sz").value*k),ov=Math.floor(+T.$("#ov").value*k);
  if(!t.trim()){T.say("#out","Paste some text to split.");return}
  if(!(max>=1)||!(ov>=0)||ov>=max){T.say("#out","Enter a chunk size above 0 and an overlap smaller than the chunk size.");return}
  const room=max-ov;
- const parts=t.split(/(?<=\n[ \t]*\n)/).flatMap(p=>p.length<=room?[p]:p.split(/(?<=[.!?]["'”’)\]]*\s+)/).flatMap(s=>s.length<=room?[s]:hard(s,room)));
+ const parts=t.split(/(?<=\n[ \t]*\n)/).flatMap(p=>p.length<=room?[p]:sents(p).flatMap(s=>s.length<=room?[s]:hard(s,room)));
  const raw=[];let cur="";for(const p of parts){if(cur&&cur.length+p.length>room){raw.push(cur);cur=""}cur+=p}if(cur.trim())raw.push(cur);
  // the overlap is the end of the previous piece, started at a word where possible
  const tail=s=>{if(!ov)return "";const x=s.slice(-ov),i=x.search(/\s/);return i>=0&&i<x.length-1?x.slice(i+1):x};

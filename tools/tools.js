@@ -12,7 +12,15 @@ var T = (function () {
     say: function (sel, h, raw) { var el = T.$(sel); el.innerHTML = raw ? h : '<p>' + h + '</p>'; el.hidden = false; },
     on: function (ev, fn, sels) {
       (sels ? sels.map(T.$) : document.querySelectorAll('.tbox input,.tbox select,.tbox textarea')).forEach(function (el) {
-        ev.split(' ').forEach(function (n) { el.addEventListener(n, fn); });
+        var ran;
+        ev.split(' ').forEach(function (n) {
+          el.addEventListener(n, function (e) {
+            // typing has already run it: running again on leaving the box would redraw the result under a click on it
+            var now = el.value + el.checked, again = n === 'change' && ran === now;
+            ran = n === 'input' ? now : null;
+            if (!again) fn(e);
+          });
+        });
       });
     },
     copy: function (text, btn) {
@@ -22,6 +30,11 @@ var T = (function () {
         var ok = document.execCommand('copy'); a.remove(); if (ok) done();
       };
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, old); else old();
+    },
+    // a message when the files are together too big to open in a tab, else ''
+    over: function (files) {
+      var n = [].reduce.call(files, function (a, f) { return a + f.size; }, 0);
+      return n > 209715200 ? 'That is ' + T.size(n) + '. This tool opens up to 200 MB at a time.' : '';
     },
     // a file list with up, down and Remove buttons; it reorders `files` in place and returns its draw function
     list: function (sel, files, after) {
@@ -135,7 +148,7 @@ var T = (function () {
         sug.hidden = false;
         [].forEach.call(sug.querySelectorAll('button'), function (b) {
           b.onclick = function () {
-            var save = function (v) { return idb('readwrite', function (st) { st.put(v, 'handoff'); }); };
+            var save = function (v) { return idb('readwrite', function (st) { st.put({at: Date.now(), files: v}, 'handoff'); }); };
             // the files themselves, so big ones are not loaded into memory; Safari refuses Files, so it gets the bytes
             save(files).catch(function () {
               return Promise.all(files.map(function (f) { return f.arrayBuffer().then(function (d) { return {name: f.name, type: f.type, data: d}; }); })).then(save);
@@ -151,13 +164,19 @@ var T = (function () {
     ['dragleave', 'drop'].forEach(function (n) { drop.addEventListener(n, function () { drop.classList.remove('on'); }); });
     drop.addEventListener('drop', function (ev) { ev.preventDefault(); take(ev.dataTransfer.files); });
   }
+  var fresh = function (v) { return Date.now() - v.at < 60000; };
+  if (me && !/[?&]from=drop/.test(location.search)) {
+    // a file whose tool page never opened it goes at the next visit to any tool
+    idb('readwrite', function (st) { var g = st.get('handoff'); g.onsuccess = function () { if (g.result && !fresh(g.result)) st.delete('handoff'); }; }).catch(function () {});
+  }
   if (me && /[?&]from=drop/.test(location.search)) {
     // after the tool's own script has set itself up
     window.addEventListener('load', function () {
       var got;
-      idb('readwrite', function (st) { got = st.get('handoff'); st.delete('handoff'); return got; }).then(function (recs) {
+      idb('readwrite', function (st) { got = st.get('handoff'); st.delete('handoff'); return got; }).then(function (v) {
         history.replaceState(null, '', location.pathname);
-        if (!recs || !recs.length) return;
+        if (!v || !fresh(v)) return;
+        var recs = v.files;
         var files = recs.map(function (r) { return r instanceof Blob ? r : new File([r.data], r.name, {type: r.type}); });
         var input = document.querySelector('.tbox input[type=file]'), area = document.querySelector('.tbox textarea');
         var note = function () { var n = document.createElement('p'); n.className = 'tnote'; n.textContent = 'Opened ' + files[0].name + (files.length > 1 ? ' and ' + (files.length - 1) + ' more' : '') + ' from the drop box.'; document.querySelector('.tbox').prepend(n); };

@@ -124,7 +124,8 @@ color:var(--ink);background:#fff;border:1px solid #BFC8C3;border-radius:8px;padd
 </div></section>
 <section class="sec"><div class="wrap"><div class="tbox"><div class="tg3"><label>Convert<select id="md"><option value="cj">CSV to JSON</option><option value="jc">JSON to CSV</option></select></label>
 <label>CSV delimiter<select id="dl"><option value="auto">Detect</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option></select></label>
-<label class="tchk"><input type="checkbox" id="hd" checked> First row is a header</label></div>
+<label class="tchk"><input type="checkbox" id="hd" checked> First row is a header</label>
+<label class="tchk"><input type="checkbox" id="fx" checked> In CSV, turn formulas into text (adds an apostrophe)</label></div>
 <label class="tfile">Open a CSV or JSON file<input type="file" id="f" accept=".csv,.tsv,.txt,.json,text/csv,application/json"></label>
 <label>CSV or JSON<textarea id="t" rows="10" class="mono" spellcheck="false" placeholder="Paste CSV or JSON, or open a file"></textarea></label>
 <div id="out" class="tout" aria-live="polite" hidden></div></div>
@@ -135,7 +136,7 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More data tools</h2>
 <ul class="trel"><li><a href="../markdown-table-generator/">Markdown table generator</a></li><li><a href="../csv-cleaner/">CSV cleaner</a></li><li><a href="../csv-to-chart/">CSV to chart maker</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../tools.js?v=9a593ef63e9d"></script>
+<script src="../tools.js?v=9a593ef64c90"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{function csv(s,d){s=s.replace(/^﻿/,"");const rows=[];let row=[],f="",q=false;
  for(let i=0;i<s.length;i++){const c=s[i];
   if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
@@ -150,6 +151,9 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 function guess(s){const l=(s.replace(/^﻿/,"").match(/^[^\r\n]*/)||[""])[0];let best=",",n=0;
  for(const d of ["\t",",",";"]){let c=0,q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===d&&!q)c++}if(c>n){n=c;best=d}}return best}
 const cell=(v,d)=>/[",\r\n]/.test(v)||v.includes(d)?'"'+v.replace(/"/g,'""')+'"':v;
+// a cell a spreadsheet would run as a formula gets an apostrophe in front; plain numbers and phone numbers do not
+const live=v=>{const x=v.trimStart();return (/^[=+\-@]/.test(x)||/^[\t\r]/.test(v))&&!/^\+?[\d\s().,%-]*$/.test(x)};
+const grid=(n,w)=>{if(n*w>5e6)throw new Error(`That would make ${T.num(n)} rows of ${T.num(w)} columns. This tool works up to 5 million cells.`)};
 let name="data",url;
 function show(text,type,ext,note){if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([text],{type}));
  T.say("#out",`<p>${note}</p><label>Result<textarea id="r" rows="10" class="mono" readonly></textarea></label>
@@ -159,6 +163,8 @@ function run(){const s=T.$("#t").value,dv=T.$("#dl").value,hd=T.$("#hd").checked
  if(!s.trim()){T.say("#out","Paste CSV or JSON, or open a file.");return}
  try{if(T.$("#md").value==="cj"){const d=dv==="auto"?guess(s):dv==="tab"?"\t":dv;
    const rows=csv(s,d).filter(r=>r.length>1||r[0]!=="");if(!rows.length)throw new Error("No rows found.");
+   const w=rows.reduce((m,r)=>Math.max(m,r.length),0);grid(rows.length,w);
+   if(hd&&rows.length*rows[0].join("").length>3e8)throw new Error("The header names are too long for this many rows.");
    let out=rows;
    if(hd){const keys=[],seen={};rows[0].forEach((h,i)=>{let k=h.trim()||"column_"+(i+1);if(seen[k])k+="_"+(++seen[k]);else seen[k]=1;keys.push(k)});
     out=rows.slice(1).map(r=>{const o={};for(let i=0;i<Math.max(r.length,keys.length);i++)o[keys[i]||"column_"+(i+1)]=r[i]??"";return o})}
@@ -169,13 +175,14 @@ function run(){const s=T.$("#t").value,dv=T.$("#dl").value,hd=T.$("#hd").checked
    if(v.every(x=>Array.isArray(x)))rows=v.map(r=>r.map(str));
    else{const keys=[],has=new Set();v.forEach(o=>{if(o&&typeof o==="object"&&!Array.isArray(o))Object.keys(o).forEach(k=>{if(!has.has(k)){has.add(k);keys.push(k)}})});
     if(!keys.length)throw new Error('Expected a list of objects, such as [{"name": "Ana"}], or a list of lists.');
-    rows=v.map(o=>keys.map(k=>str(o&&typeof o==="object"?o[k]:"")));if(hd)rows.unshift(keys)}
-   show(rows.map(r=>r.map(c=>cell(c,d)).join(d)).join("\r\n"),"text/csv","csv",`${T.num(v.length)} rows converted. Nested values are written as JSON text in one cell.`)}}
+    grid(v.length,keys.length);rows=v.map(o=>keys.map(k=>str(o&&typeof o==="object"?o[k]:"")));if(hd)rows.unshift(keys)}
+   let n=0;const fx=T.$("#fx").checked,safe=c=>fx&&live(c)?(n++,"'"+c):c;
+   show(rows.map(r=>r.map(c=>cell(safe(c),d)).join(d)).join("\r\n"),"text/csv","csv",`${T.num(v.length)} rows converted. Nested values are written as JSON text in one cell.${n?` ${T.num(n)} ${n===1?"cell":"cells"} got an apostrophe in front, so a spreadsheet shows ${n===1?"it":"them"} as text.`:""}`)}}
  catch(e){T.say("#out",T.esc(e.message))}}
 T.$("#f").onchange=async e=>{const f=e.target.files[0];if(!f)return;name=f.name.replace(/\.[^.]+$/,"")||"data";
  try{const s=await f.text();T.$("#t").value=s;T.$("#md").value=/\.json$/i.test(f.name)||/^\s*[\[{]/.test(s)?"jc":"cj";run()}
  catch(err){T.say("#out","That file could not be read as text.")}};
-T.on("input change",run,["#t","#md","#dl","#hd"]);});</script>
+T.on("input change",run,["#t","#md","#dl","#hd","#fx"]);});</script>
 </main>
 <footer class="foot"><div class="wrap f-cols">
 <div class="f-brand"><a class="mark" href="../../" aria-label="RoleGig home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M25 49V33a13 13 0 0 1 13-13h5" fill="none" stroke="#fff" stroke-width="9"/></svg><span>RoleGig</span></a><p>Jobs for your role, checked against the original listing. Put together by <a href="https://www.linkedin.com/in/alneyuday/" target="_blank" rel="noopener">Udaay Alney</a>.</p>

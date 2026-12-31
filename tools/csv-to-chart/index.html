@@ -135,7 +135,7 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More data tools</h2>
 <ul class="trel"><li><a href="../csv-json-converter/">CSV to JSON converter</a></li><li><a href="../markdown-table-generator/">Markdown table generator</a></li><li><a href="../csv-cleaner/">CSV cleaner</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../tools.js?v=9a593ef63e9d"></script>
+<script src="../tools.js?v=9a593ef64c90"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{function csv(s,d){s=s.replace(/^﻿/,"");const rows=[];let row=[],f="",q=false;
  for(let i=0;i<s.length;i++){const c=s[i];
   if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
@@ -150,6 +150,9 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 function guess(s){const l=(s.replace(/^﻿/,"").match(/^[^\r\n]*/)||[""])[0];let best=",",n=0;
  for(const d of ["\t",",",";"]){let c=0,q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===d&&!q)c++}if(c>n){n=c;best=d}}return best}
 const cell=(v,d)=>/[",\r\n]/.test(v)||v.includes(d)?'"'+v.replace(/"/g,'""')+'"':v;
+// a cell a spreadsheet would run as a formula gets an apostrophe in front; plain numbers and phone numbers do not
+const live=v=>{const x=v.trimStart();return (/^[=+\-@]/.test(x)||/^[\t\r]/.test(v))&&!/^\+?[\d\s().,%-]*$/.test(x)};
+const grid=(n,w)=>{if(n*w>5e6)throw new Error(`That would make ${T.num(n)} rows of ${T.num(w)} columns. This tool works up to 5 million cells.`)};
 let name="chart",rows=[],head="",sv,pn,gen=0;
 const num=s=>{const x=String(s).trim().replace(/[\s,£$€¥₹%]/g,"");return x!==""&&isFinite(x)?+x:NaN};
 function load(){const s=T.$("#t").value;rows=[];

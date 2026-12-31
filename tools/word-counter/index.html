@@ -132,7 +132,7 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More text tools</h2>
 <ul class="trel"><li><a href="../case-converter/">Case converter</a></li><li><a href="../remove-duplicate-lines/">Remove duplicate lines</a></li><li><a href="../sort-lines/">Sort lines</a></li><li><a href="../text-compare/">Text compare</a></li><li><a href="../find-and-replace/">Find and replace</a></li><li><a href="../slug-generator/">URL slug generator</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../tools.js?v=9a593ef63e9d"></script>
+<script src="../tools.js?v=9a593ef64c90"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{const STOP=new Set(("a about above after again against all also am an and any are as at be because been before being below "+
 "between both but by can could did do does doing down during each few for from further had has have having he her here hers "+
 "herself him himself his how i if in into is it its itself just me more most my myself no nor not now of off on once only or "+
@@ -140,7 +140,7 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 "through to too under until up very was we were what when where which while who whom why will with would you your yours").split(" "));
 const tm=m=>{const s=Math.round(m*60);return s<60?s+" sec":Math.floor(s/60)+" min"+(s%60?" "+s%60+" sec":"")};
 function run(){const t=T.$("#t").value,w=t.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+|[.,]\p{N}+)*/gu)||[],n=w.length;
- const sen=t.split(/[.!?]+["'”’)\]]*(?:\s+|$)/).filter(s=>/[\p{L}\p{N}]/u.test(s)).length,par=t.split(/\n[ \t]*\n/).filter(s=>s.trim()).length;
+ const sen=t.split(/(?<![.!?])[.!?]+["'”’)\]]*(?:\s+|$)/).filter(s=>/[\p{L}\p{N}]/u.test(s)).length,par=t.split(/\n[ \t]*\n/).filter(s=>s.trim()).length;
  T.$("#s1").innerHTML=`<div><b>${T.num(n)}</b>words</div><div><b>${T.num([...t].length)}</b>characters</div><div><b>${T.num([...t.replace(/\s/g,"")].length)}</b>characters without spaces</div><div><b>${T.num(sen)}</b>sentences</div>`;
  T.$("#s2").innerHTML=`<div><b>${T.num(par)}</b>paragraphs</div><div><b>${n?tm(n/230):"0 sec"}</b>reading time (estimate, 230 words a minute)</div><div><b>${n?tm(n/130):"0 sec"}</b>speaking time (estimate, 130 words a minute)</div>`;
  if(!n){T.$("#out").hidden=true;return}

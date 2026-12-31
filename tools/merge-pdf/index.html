@@ -133,10 +133,10 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More pdf tools</h2>
 <ul class="trel"><li><a href="../split-pdf/">Split PDF and extract pages</a></li><li><a href="../images-to-pdf/">Images to PDF</a></li><li><a href="../rotate-delete-pdf-pages/">Rotate and delete PDF pages</a></li><li><a href="../sign-pdf/">Sign a PDF</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../lib/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI"></script><script src="../tools.js?v=9a593ef63e9d"></script>
+<script src="../lib/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI"></script><script src="../tools.js?v=9a593ef64c90"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{const files=[],draw=T.list("#list",files,()=>T.$("#go").disabled=files.length<2);
 T.$("#f").onchange=e=>{files.push(...e.target.files);e.target.value="";draw()};
-T.$("#go").onclick=async()=>{T.say("#out","Merging…",true);
+T.$("#go").onclick=async()=>{if(T.over(files)){T.say("#out",T.over(files));return}T.say("#out","Merging…",true);
  try{const out=await PDFLib.PDFDocument.create();
   for(const f of files){let d;try{d=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true})}
    catch(err){throw new Error(f.name+" could not be read as a PDF. If it has a password, remove it first.")}

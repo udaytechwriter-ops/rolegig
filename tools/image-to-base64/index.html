@@ -131,15 +131,15 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More images tools</h2>
 <ul class="trel"><li><a href="../image-compressor/">Image compressor and resizer</a></li><li><a href="../image-converter/">Image converter (PNG, JPG, WebP)</a></li><li><a href="../profile-photo-cropper/">Profile photo cropper</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../tools.js?v=9a593ef63e9d"></script>
+<script src="../tools.js?v=9a593ef64c90"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{T.$("#f").onchange=e=>{const f=e.target.files[0];if(!f)return;
- if(!/^image[/]/.test(f.type)){T.say("#out","That file is not an image. Choose a PNG, JPEG, GIF, SVG or WebP file.");return}
+ if(!/^image[/][-+.a-z0-9]+$/i.test(f.type)){T.say("#out","That file is not an image. Choose a PNG, JPEG, GIF, SVG or WebP file.");return}
  const r=new FileReader();r.onerror=()=>T.say("#out","That file could not be read.");
  r.onload=()=>{const d=r.result,raw=d.slice(d.indexOf(",")+1),vals=[d,raw,`<img src="${d}" alt="">`,`background-image: url("${d}");`],
   names=["Data URL","Raw Base64","HTML img tag","CSS background-image"];
   T.say("#out",`<p class="tbig">${T.size(f.size)} → ${T.size(d.length)} <small>the image, then its data URL (Base64 is about a third larger)</small></p>
 ${f.size>102400?`<p><b>This image is over 100 KB.</b> Inlining it makes your HTML or CSS that much heavier, and the browser cannot cache it on its own. For large images a normal file is usually better.</p>`:""}
-<img class="tprev" src="${d}" alt="Preview of ${T.esc(f.name)}">
+<img class="tprev" src="${T.esc(d)}" alt="Preview of ${T.esc(f.name)}">
 ${vals.map((v,i)=>`<label>${names[i]}<textarea rows="3" class="mono" readonly>${T.esc(v)}</textarea></label><p class="tact"><button class="btn2" data-i="${i}">Copy ${names[i].toLowerCase()}</button></p>`).join("")}`,true);
   T.$("#out").onclick=ev=>{const i=ev.target.dataset.i;if(i!=null)T.copy(vals[i],ev.target)}};
  r.readAsDataURL(f)};});</script>

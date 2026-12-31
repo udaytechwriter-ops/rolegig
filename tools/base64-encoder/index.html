@@ -134,10 +134,10 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More developer tools</h2>
 <ul class="trel"><li><a href="../json-formatter/">JSON formatter and validator</a></li><li><a href="../url-encoder/">URL encoder and decoder</a></li><li><a href="../jwt-decoder/">JWT decoder</a></li><li><a href="../uuid-generator/">UUID generator</a></li><li><a href="../hash-generator/">Hash generator (SHA-256 and more)</a></li><li><a href="../regex-tester/">Regex tester</a></li><li><a href="../timestamp-converter/">Unix timestamp converter</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../tools.js?v=9a593ef63e9d"></script>
+<script src="../tools.js?v=9a593ef64c90"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{let link;
 const b64=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));
- const r=btoa(s);return T.$("#url").checked?r.replace(/[+]/g,"-").replace(/[/]/g,"_").replace(/=+$/,""):r};
+ const r=btoa(s);return T.$("#url").checked?r.replace(/[+]/g,"-").replace(/[/]/g,"_").replace(/={1,2}$/,""):r};
 function show(label,text,extra){if(link)URL.revokeObjectURL(link);link=null;
  T.say("#out",`<label>${label}<textarea id="r" rows="8" class="mono" readonly>${T.esc(text)}</textarea></label>
 <p class="tact"><button class="btn2" id="cp">Copy</button></p>${extra||""}`,true);T.$("#cp").onclick=e=>T.copy(text,e.target)}
@@ -145,11 +145,11 @@ T.$("#enc").onclick=()=>{const t=T.$("#t").value;if(!t){T.say("#out","Type or pa
  const r=b64(new TextEncoder().encode(t));show("Base64",r,`<p class="tnote">${T.num(r.length)} characters.</p>`)};
 T.$("#dec").onclick=()=>{let s=T.$("#t").value.trim();if(!s){T.say("#out","Paste the Base64 you want to decode.");return}
  if(/^data:[^,]*;base64,/i.test(s))s=s.slice(s.indexOf(",")+1);
- s=s.replace(/\s+/g,"").replace(/-/g,"+").replace(/_/g,"/").replace(/=+$/,"");
+ s=s.replace(/\s+/g,"").replace(/-/g,"+").replace(/_/g,"/").replace(/(?<!=)=+$/,"");
  if(!/^[A-Za-z0-9+/]*$/.test(s)||s.length%4===1){T.say("#out","That is not valid Base64. It can only hold A to Z, a to z, 0 to 9, + and / (or - and _), with up to two = signs at the end.");return}
  const bytes=Uint8Array.from(atob(s+"=".repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
  try{show("Decoded text",new TextDecoder("utf-8",{fatal:true}).decode(bytes))}
- catch(e){link=URL.createObjectURL(new Blob([bytes]));
+ catch(e){link=URL.createObjectURL(new Blob([bytes],{type:"application/octet-stream"}));
   T.say("#out",`<p>The decoded data is not text, so it is probably a file (${T.size(bytes.length)}).</p><p class="tact"><a class="btn" href="${link}" download="decoded.bin">Download decoded.bin</a></p><p class="tnote">Rename it with the right extension, eg .png or .pdf, to open it.</p>`,true)}};
 T.$("#f").onchange=async e=>{const f=e.target.files[0];if(!f)return;
  try{const r=b64(new Uint8Array(await f.arrayBuffer()));

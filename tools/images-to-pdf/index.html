@@ -136,7 +136,7 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More pdf tools</h2>
 <ul class="trel"><li><a href="../merge-pdf/">Merge PDF files</a></li><li><a href="../split-pdf/">Split PDF and extract pages</a></li><li><a href="../rotate-delete-pdf-pages/">Rotate and delete PDF pages</a></li><li><a href="../sign-pdf/">Sign a PDF</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../lib/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI"></script><script src="../tools.js?v=9a593ef63e9d"></script>
+<script src="../lib/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI"></script><script src="../tools.js?v=9a593ef64c90"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{let url;const files=[],draw=T.list("#list",files,()=>T.$("#go").disabled=!files.length);
 T.$("#f").onchange=e=>{files.push(...e.target.files);e.target.value="";draw()};
 const load=f=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error(f.name+" could not be read as an image."))};i.src=u});
@@ -146,14 +146,28 @@ function orient(buf){try{const v=new DataView(buf);if(v.getUint16(0)!==0xFFD8)re
   if(m===0xFFE1&&v.getUint32(o+4)===0x45786966){const t=o+10,le=v.getUint16(t)===0x4949,ifd=t+v.getUint32(t+4,le);
    for(let i=0,n=v.getUint16(ifd,le);i<n;i++){const e=ifd+2+i*12;if(v.getUint16(e,le)===0x0112)return v.getUint16(e+8,le)}return 1}
   o+=2+len}}catch(e){}return 1}
+// the JPEG without EXIF (which can hold the GPS position), XMP, comments and anything after its end; colour data stays.
+// null when it cannot be read
+function clean(b){const keep=[b.subarray(0,2)];let o=2;
+ while(o+4<=b.length){if(b[o]!==0xFF)return null;const m=b[o+1];if(m===0xFF){o++;continue}
+  if(m===0xD9){keep.push(b.subarray(o,o+2));return new Blob(keep).arrayBuffer()}
+  const end=o+2+b[o+2]*256+b[o+3];if(end>b.length||end<o+4)return null;
+  const icc=m===0xE2&&String.fromCharCode(...b.subarray(o+4,o+15))==="ICC_PROFILE";
+  if(m===0xE0||m===0xEE||icc||((m<0xE0||m>0xEF)&&m!==0xFE))keep.push(b.subarray(o,end));
+  o=end;if(m===0xDA){const s=o;while(o<b.length&&!(b[o]===0xFF&&b[o+1]!==0&&b[o+1]!==0xFF&&(b[o+1]<0xD0||b[o+1]>0xD7)))o++;keep.push(b.subarray(s,o))}
+  if(b[o]===0xFF&&b[o+1]===0xD9){keep.push(b.subarray(o,o+2));return new Blob(keep).arrayBuffer()}}
+ return null}
+const huge=(f,w,h)=>{if(w*h>1e8)throw new Error(`${f.name} is ${T.num(w)} × ${T.num(h)} pixels. This tool takes images up to 100 megapixels.`)};
 async function embed(o,f){const buf=await f.arrayBuffer(),b=new Uint8Array(buf);
  const jpg=b[0]===0xFF&&b[1]===0xD8,png=b[0]===0x89&&b[1]===0x50&&b[2]===0x4E;
- try{if(jpg&&orient(buf)===1)return await o.embedJpg(buf);if(png)return await o.embedPng(buf)}catch(e){}
- const img=await load(f),c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext("2d").drawImage(img,0,0);
+ if(png&&b.length>24){const v=new DataView(buf);huge(f,v.getUint32(16),v.getUint32(20))}
+ try{const c=jpg&&orient(buf)===1&&await clean(b);if(c)return await o.embedJpg(c);if(png)return await o.embedPng(buf)}catch(e){}
+ const img=await load(f),c=document.createElement("canvas");huge(f,img.naturalWidth,img.naturalHeight);c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext("2d").drawImage(img,0,0);
  const bl=await new Promise(r=>c.toBlob(r,jpg?"image/jpeg":"image/png",0.92));if(!bl)throw new Error(f.name+" is too large for this browser to convert.");
  return jpg?o.embedJpg(await bl.arrayBuffer()):o.embedPng(await bl.arrayBuffer())}
 T.$("#go").onclick=async()=>{const mm=+T.$("#mg").value,ps=T.$("#ps").value,go=T.$("#go");
  if(!(mm>=0&&mm<=50)){T.say("#out","Enter a margin from 0 to 50 mm.");return}
+ if(T.over(files)){T.say("#out",T.over(files));return}
  const m=mm*72/25.4,SIZE={a4:[595.28,841.89],letter:[612,792]};go.disabled=true;T.say("#out","Making the PDF…");
  try{const o=await PDFLib.PDFDocument.create();
   for(const f of files){const im=await embed(o,f),wide=im.width>im.height;

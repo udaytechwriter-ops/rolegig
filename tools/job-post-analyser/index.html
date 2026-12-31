@@ -132,7 +132,7 @@ page cannot send data anywhere. <a href="../#privacy">How that works</a>.</p></d
 <h2 class="h2b">More career tools</h2>
 <ul class="trel"><li><a href="../resume-keyword-checker/">Resume keyword checker</a></li><li><a href="../notice-period-calculator/">Notice period calculator</a></li><li><a href="../resume-bullet-checker/">Resume bullet point checker</a></li><li><a href="../cover-letter-builder/">Cover letter builder</a></li><li><a href="../salary-converter/">Salary converter: hourly to yearly</a></li><li><a href="../job-offer-comparison/">Job offer comparison calculator</a></li><li><a href="../pay-rise-calculator/">Pay rise calculator</a></li><li><a href="../experience-calculator/">Work experience calculator</a></li><li><a href="../">All tools</a></li></ul>
 </div></section>
-<script src="../tools.js?v=9a593ef63e9d"></script>
+<script src="../tools.js?v=9a593ef64c90"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{const SK=("javascript|typescript|java|kotlin|scala|ruby|php|c++|c#|.net|asp.net|golang|rust|swift|objective-c|python|html|css|sass|"+
 "sql|nosql|graphql|rest|node.js|express|django|flask|fastapi|spring boot|rails|laravel|react|angular|vue|next.js|svelte|redux|"+
 "tailwind|jquery|webpack|vite|jest|mocha|pytest|junit|mongodb|postgresql|mysql|redis|elasticsearch|kafka|rabbitmq|dynamodb|"+
@@ -155,10 +155,10 @@ const NS="<p>Not stated.</p>";
 const kw=a=>a.length?`<ul class="tkw">${a.map(([k,n])=>`<li>${T.esc(k)}<span>${n}×</span></li>`).join("")}</ul>`:NS;
 const ul=a=>a.length?`<ul>${a.map(x=>`<li>${T.esc(x)}</li>`).join("")}</ul>`:NS;
 const CUR="(?:[$\u00a3\u20ac\u20b9\u00a5]|\\b(?:USD|GBP|EUR|INR|AED|SAR|QAR|KWD|CAD|AUD|NZD|SGD|CHF|JPY|CNY)\\b|\\bRs\\.?)";
-const AMT="\\d[\\d,.]*\\s?(?:k|K|m|M|lakhs?|crores?|LPA)?";
+const AMT="\\d[\\d,.]{0,20}\\s?(?:k|K|m|M|lakhs?|crores?|LPA)?";
 const PAY1=new RegExp(CUR+"\\s?"+AMT+"(?:\\s?(?:-|to|\u2013)\\s?"+CUR+"?\\s?"+AMT+")?","g");
-const PAY2=/\b\d[\d,.]*\s?(?:k|K)?\s?(?:USD|GBP|EUR|INR|AED|SAR|QAR|CAD|AUD|SGD|LPA|lakhs?|per annum|per hour|an hour|a year)\b/g;
-T.$("#go").onclick=()=>{const raw=T.$("#jd").value,t=raw.toLowerCase();
+const PAY2=/\b\d[\d,.]{0,20}\s?(?:k|K)?\s?(?:USD|GBP|EUR|INR|AED|SAR|QAR|CAD|AUD|SGD|LPA|lakhs?|per annum|per hour|an hour|a year)\b/g;
+T.$("#go").onclick=()=>{const raw=T.$("#jd").value.replace(/[^\S\n]+/g," ").replace(/\n\s*\n/g,"\n"),t=raw.toLowerCase();
  if(raw.trim().length<40){T.say("#out","Paste the whole job post. That is too short to analyse.");return}
  const sent=raw.split(/\n+|[.!?]\s+/).map(s=>s.trim()).filter(Boolean);
  const yrs=uniq(raw.match(/\b(?:minimum of |at least |over )?\d{1,2}\s*(?:\+|plus)?\s*(?:(?:-|to|\u2013)\s*\d{1,2}\s*\+?\s*)?(?:years?|yrs?)\b(?:\s+[A-Za-z]+){0,3}/gi)||[]).slice(0,8);
